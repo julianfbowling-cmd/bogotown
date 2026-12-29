@@ -233,11 +233,13 @@ export function flotaTM(capa,crear,altura,offsetPuente){
    if(t===q||abs(dz)>52||!mismoNivel(q,t))continue
    const adelante=dx*u+dz*v,ancho=dz*u-dx*v,c=cos(t.a-q.a)
    if(adelante<=0)continue
-   // Con el paso ganado solo cuenta quien va delante por el mismo carril.
-   if(q.paso>0&&(c<.96||abs(ancho)>1.5))continue
+   const vuelve=t.p<=0&&t.v>.4&&adelante>9?t.corrido||0:0
+   // Con el paso ganado solo cuenta quien va delante por el mismo carril, o vuelve a él:
+   // la cola de un biarticulado que sale del andén tarda en dejarlo libre.
+   if(q.paso>0&&(c<.96||abs(ancho)>(vuelve>.1?2.66+vuelve:1.5)))continue
    // Con 2,71 m entre ejes un bus adelanta al que está arrimado en el andén.
    // Al que ya arrancó y vuelve al carril no se le pasa: se le sigue.
-   if(c>.69){if(abs(ancho)<2.66+(t.p<=0&&t.v>.4&&adelante>9?t.corrido||0:0))espacio=min(espacio,max(0,adelante-21.2-sobrante(t)))}
+   if(c>.69){if(abs(ancho)<2.66+vuelve)espacio=min(espacio,max(0,adelante-21.2-sobrante(t)))}
    // Cruce entre troncales: cede el de turno mayor, sin trabarse.
    else if(c>-.6&&adelante<34&&abs(ancho)<1.6+10.5*sqrt(1-c*c)&&q.terca<(q.turno>t.turno?9:2.5))cruce=min(cruce,max(0,adelante-15))
   }
