@@ -67,8 +67,9 @@ for(const [id,que,color,hacia,ancho] of m.letreros){
 
 // La 3_18 comparte cuadra con los hitos del centro: sola quedaba en 11753 y 28547.
 // Triángulos de la celda armada, de lejos a cerca: antes (casas genéricas) y topes del encargo: 3 %, 3 % y 20 %.
+// (-4_13, con los repuestos del Siete de Agosto de campinComercio.js.)
 const antes={'4_14':[9025,19655,89566],'4_15':[12752,26000,113754],'7_16':[12581,25650,91285],'7_17':[7755,15585,56310],'0_8':[7833,22418,72322],'1_8':[9149,22847,62783],'3_9':[11429,25157,104608],'3_18':[11830,28780,100235],'2_20':[10940,25181,69123],'2_6':[5413,13223,69909],
- '-4_13':[9414,24690,92695],'-3_13':[7234,20119,68234],'6_18':[7959,17689,71275],'6_14':[11483,23545,87484],'2_13':[18646,38938,87914],'0_10':[7183,15751,81401],'4_23':[12848,28652,95708]}
+ '-4_13':[9414,24690,108000],'-3_13':[7234,20119,68234],'6_18':[7959,17689,71275],'6_14':[11483,23545,87484],'2_13':[18646,38938,87914],'0_10':[7183,15751,81401],'4_23':[12848,28652,95708]}
 globalThis.createImageBitmap??=async()=>({width:2048,height:512,close(){}})
 globalThis.OffscreenCanvas??=class{getContext(){return {drawImage(){},getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)})}}}
 const {preparar}=await import('./prueba_carga.mjs'),{construirSector}=await preparar(false),cuenta={}

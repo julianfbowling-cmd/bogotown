@@ -23,7 +23,7 @@ const centro=()=>carpeta('dist/ciudad',CELDA),norte=()=>carpeta('dist/ciudad/nor
 const celdas=()=>[...centro(),...norte(),...urbanas()]
 const GEO='shapely,numpy,scipy',py=(...a)=>['uv','run','-q','--with',GEO,'python',...a]
 // Quienes dibujan torres y edificios con volumen propio.
-const MODELOS=['edificios','torres','autoNorte','autoSur','autoCentro','noroccidente','clinicaCountry','obraQuince','frentes85','andino','unilago','santafe','hacienda','bonnaventto'].map(n=>'dist/'+n+'.js')
+const MODELOS=['edificios','torres','autoNorte','autoSur','autoCentro','noroccidente','clinicaCountry','obraQuince','frentes85','andino','unilago','santafe','hacienda','bonnaventto','alrededorPortal','campinBarrio','fontibonSitios'].map(n=>'dist/'+n+'.js')
 // El orden importa: cada paso puede leer lo que dejó el anterior.
 const PASOS=[
  {id:'pasto',que:'Pasto y tierra pintados',corre:[['node','source/vacios/pintar.mjs']],
@@ -47,8 +47,10 @@ const PASOS=[
   deja:()=>['dist/lejosIndice.js','source/lejania/bloques.json',...carpeta('dist/ciudad/lejos',/^(?!colores)/)]},
  {id:'mariposa',que:'La Mariposa vista de lejos',corre:[['node','source/lejania/mariposa.mjs']],
   de:()=>['dist/casasLadera.js','source/lejania/mariposa.mjs',...celdas()],deja:()=>['dist/mariposaDatos.js']},
+ {id:'arbolesVecinos',que:'Árboles bajo techos de la cuadra vecina',corre:[['node','source/arboles_vecinos.mjs']],
+  de:()=>[...celdas(),'source/arboles_vecinos.mjs'],deja:()=>['dist/arbolesVecinos.js']},
  {id:'arboles',que:'Copas lejanas',corre:[['node','source/lejania/arboles.mjs']],
-  de:()=>[...celdas(),'dist/arborizacion.js','dist/arbolesLibres.js','dist/canchasDatos.js','source/lejania/arboles.mjs'],
+  de:()=>[...celdas(),'dist/arborizacion.js','dist/arbolesLibres.js','dist/arbolesVecinos.js','dist/canchasDatos.js','source/lejania/arboles.mjs'],
   deja:()=>['dist/arbolesIndice.js',...carpeta('dist/ciudad/arboles',/./)]},
  {id:'telefono',que:'Imágenes para celular',corre:[['uv','run','-q','--with','pillow','python','source/telefono.py']],
   de:()=>[...carpeta('dist/casas',/\.webp$/),...carpeta('dist/edificios',/\.webp$/),'source/telefono.py'],

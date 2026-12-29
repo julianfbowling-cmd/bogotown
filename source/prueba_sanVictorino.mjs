@@ -11,7 +11,7 @@ const inicio=performance.now(),fallas=[],falla=(c,t)=>{if(!c)fallas.push(t)}
 const dentro=(x,z,r)=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const [a,b]=r[i],[e,f]=r[j];if((b>z)!==(f>z)&&x<(e-a)*(z-b)/(f-b)+a)c=!c}return c}
 
 // Triángulos por celda en backlog/centro2, sin este trabajo: lejos, media y cerca. De cerca, +20 %; lo demás, +2 %.
-const antes={'4_34':[12643,34795,113665],'5_34':[9696,23095,87932],'5_35':[11720,28734,94840],'4_35':[16390,40473,126869],'4_36':[11307,23152,90325],'5_36':[15068,29088,106882]}
+const antes={'4_34':[12976,35598,113665],'5_34':[9696,23095,87932],'5_35':[11720,28734,94840],'4_35':[16390,40473,126869],'4_36':[11307,23152,90325],'5_36':[15068,29088,106882]}
 const d={},peso={}
 for(let x=900;x<1700;x+=200)for(let z=8400;z<9400;z+=200)await cargarPagina(x,z)
 for(const id of Object.keys(antes)){

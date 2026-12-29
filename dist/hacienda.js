@@ -49,13 +49,11 @@ function* textura(T,size,pintar){
 function* crearMateriales(T,mats){
  const nuevos={}
  const material=(map,opciones={})=>new T.MeshPhongMaterial({map,vertexColors:true,specular:0x201c18,shininess:11,...opciones})
- nuevos.adoquinUsaquen=material(yield* textura(T,128,(x,y)=>{
-  const fila=y>>4,xx=(x+(fila%2)*16)%128,col=xx>>5
-  const u=xx%32,v=y%16,arista=min(u,31-u,v,15-v)
-  const gris=azar(col,fila)
-  const base=arista===0||arista===1&&(u<2||v<2)?0x726860:arista===1?0xaaa299:
-   [0xbcb5ad,0xb1aca7,0xc1bab4,0xaaa5a0,0xc7bdb2][floor(gris*5)]
-  return tono(base,.96+azar(x,y)*.079)
+ // Ladrillo de piso a soga, de unos 26 por 13 cm (la retícula repite la lámina cada 4,2 m).
+ nuevos.adoquinUsaquen=material(yield* textura(T,256,(x,y)=>{
+  const fila=y>>3,xx=(x+(fila%2)*8)%256,col=xx>>4,u=xx%16,v=y%8,junta=u===0||v===0,g=azar(col,fila)
+  const base=junta?0x8d7d70:[0xb27562,0xaa6d5a,0xb87f6a,0xad705d,0xbd8872,0xa26856][floor(g*6)]
+  return tono(base,.94+azar(x,y)*.1+(u===1||v===1?.05:0))
  }))
  yield
  nuevos.tejaUsaquen=material(yield* textura(T,128,(x,y)=>{
@@ -544,7 +542,7 @@ function* edificioUsaquen(T,mats,b,id,pisos,ring,nivel,frentes){
  }
 }
 export function pavimentoUsaquen(nombre,x,z){
- return x>1120&&x<1390&&z< -2645&&z> -2980&&/^(Calle 11[6-9]|Carrera [56])/.test(nombre)
+ return x>1120&&x<1372&&z< -2645&&z> -3058&&/^(Calle 11[6-9]|Carrera 6)/.test(nombre)
 }
 export function* usaquen(T,mats,b,d,nivel,i,j){
  if(!nivel||i!==4||j!==-10)return

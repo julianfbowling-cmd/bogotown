@@ -307,6 +307,20 @@ function bloqueoFijo(x,z,r,nivel,soloFijos,vehiculo=false,salvar=false){
  }
  return 0
 }
+// Cosas sueltas del andén (puestos y cercos de obra): chocan con todos desde el mismo índice de los predios, así que
+// no cuestan nada a quien pasa lejos. Devuelve cómo quitarla. Con sueltos.fuera el sitio de otra se busca como si no
+// estuvieran: la elección no depende de cuál llegó primero.
+export const sueltos={fuera:false}
+export function solidoSuelto(x,z,ancho,largo,giro=0){
+ const c={puntos:[],poligonos:[],claves:[],objetos:[]},u=cos(giro)*.5,v=sin(giro)*.5
+ poligono(c,[[-1,-1],[1,-1],[1,1],[-1,1]].map(([s,d])=>[x+u*s*ancho-v*d*largo,z+v*s*ancho+u*d*largo]),false,0,false,sueltos)
+ for(const o of c.poligonos)o.lados=c.puntos
+ return ()=>{
+  ultimoSolido=undefined
+  for(const [i,k] of c.claves.entries()){const q=solidos.get(k);q?.delete(c.objetos[i]);if(q&&!q.size)solidos.delete(k)}
+  c.claves.length=c.objetos.length=0
+ }
+}
 // Las patrullas no pertenecen al parque de vehículos conducibles.
 export const patrullas=[]
 function tocaPatrulla(x,z,r,nivel,except){

@@ -66,7 +66,7 @@ export const oficinas={
  cocaCola:{nombre:'Coca-Cola, Calle 25D con Carrera 96',alto:[10,13],tope:[1100,190,70],celda:'-29_14',oficinas:oficinasCC,planta:plantaCC,caras:'-ccfccccc',anexos:anexosCC,reja:rejaCC,muro:muroCC,lindero:[rejaCC,muroCC],
   huellas:{2206057984:({cc})=>[oficinasCC,plantaCC,...anexosCC.map(a=>a[0]),r4(cc,67.4,3,80.6,17)]}},
  postobon:{nombre:'Postobón, Autopista Sur',alto:[14,20],tope:[900,60,60],celda:'-21_50',nave:navePostobon,caras:'cccccFFFFFF',huellas:{2209871405:[navePostobon]}},
- quala:{nombre:'Quala, Calle 40 Sur',alto:[12,16],tope:[1300,120,60],celda:'-19_47',naves:navesQuala,oficinas:oficinasQuala,muro:muroQuala,garita:garitaQuala,porton:portonQuala,lindero:[...muroQuala,portonQuala,garitaQuala],muros:[[-4831.3,12087.5,4.5,3.5,.4636]],
+ quala:{nombre:'Quala, Calle 40 Sur',alto:[12,16],tope:[1300,120,60],celda:'-19_47',celdas:['-19_48'],naves:navesQuala,oficinas:oficinasQuala,muro:muroQuala,garita:garitaQuala,porton:portonQuala,lindero:[...muroQuala,portonQuala,garitaQuala],muros:[[-4831.3,12087.5,4.5,3.5,.4636]],
   huellas:{2210866698:[...navesQuala.map(q=>q[0]),oficinasQuala]}},
  alpina:{nombre:'Alpina, Calle 14 con Carrera 123',alto:[13,20],tope:[1400,60,60],celda:'-45_23',naves:[[alpinaN,'cccFFFFFc'],[alpinaS,'cFFFFFc']],reja:rejaAlpina,lindero:[rejaAlpina],huellas:{2200970757:[alpinaN],2200970759:[alpinaS]}},
  bavaria:{nombre:'Antigua Bavaria, tanque y naves',alto:[26,31],tope:[800,110,110],celda:'-23_32',naves:bavariaN,tanque:[-5836.5,7936.5],huellas:{2208806409:[bavariaN[0][0]],2208806405:bavariaN.slice(1).map(q=>q[0])},muros:[[-5836.5,7936.5,3.2,3.2,0]]},

@@ -7,6 +7,7 @@
 import {torres,casas,cierres,porterias,asfaltos,adoquines,parques,cupos,arboles} from './colinaDatos.js'
 import {piezas} from './casasPiezas.js'
 import {pieles} from './casasPieles.js'
+import {chocarCierre} from './colinaChoque.js'
 import {prepararFamilias,materialesFamilia,hayLamina} from './casasPopulares.js'
 import {prepararCelda as prepararRejas} from './cerramientos.js'
 import {cupo} from './cupos.js'
@@ -25,7 +26,7 @@ export function arboladoOnce(id,d){
  if(!d[2].some(z=>z[3]==='colina'))for(const [l,piso] of [[asfaltos,'asfalto'],[adoquines,'colina']])for(const r of l[id]??[]){const p=[];for(let i=0;i<r.length;i+=2)p.push([r[i],r[i+1]]);d[2].push([5,p,piso,'colina'])}
 }
 export function murosInstitucionales(id,rect){
- for(const [,x,z,X,Z] of cierres[id]??[])rect((x+X)/2,(z+Z)/2,hypot(X-x,Z-z),.3,atan2(Z-z,X-x),0,false)
+ for(const l of cierres[id]??[])chocarCierre(rect,l)
  for(const [,x,z,u,v,caseta] of porterias[id]??[])if(caseta)rect(x+u*5-v*2.6,z+v*5+u*2.6,2.6,2.6,atan2(v,u),0,false)
 }
 

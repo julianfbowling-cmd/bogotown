@@ -21,16 +21,22 @@ LISTA=[
   [('footway',2.6,[[-8077,14194.1],[-8110.6,14206],[-8109.6,14209],[-8079.9,14198.5]]),('steps',2.4,[[-8109.1,14106.9],[-8113.2,14095.6]])]),
  ('Autopista Sur · pasarela de Bosa occidental','tipica',(0,0),[[-8846.3,14552.1],[-8821.9,14573.5],[-8781.7,14609]],  # 430125581
   [('footway',2.6,[[-8846.3,14552.1],[-8828.2,14532],[-8830.6,14530],[-8850.2,14551.9]]),('footway',2.6,[[-8781.7,14609],[-8783.1,14610.5],[-8793.2,14601.6],[-8795.3,14604],[-8785.2,14613],[-8787.1,14615.1],[-8800.8,14603]])]),
+ # Soacha: las que no llegan a ninguna estación. Las demás las hace transmilenio/accesos.py.
+ ('Autopista Sur · puente del Hospital','tipica',(0,0),[[-9858.2,15864.3],[-9814.2,15895.6]],  # 1011880102
+  [('footway',2.6,[[-9858.2,15864.3],[-9851.2,15854.5],[-9852.8,15853.3],[-9867.7,15874.1],[-9864.8,15876.2],[-9859.4,15868.6]]),('footway',2.6,[[-9814.2,15895.6],[-9824.8,15910.4],[-9822.6,15912],[-9811.4,15896.4]])]),
+ ('Autopista Sur · pasarela de Mariscal Sucre','tipica',(0,0),[[-10782.3,17099.9],[-10717.6,17149.4]],  # 1010359139 y 1222913385
+  [('footway',2.6,[[-10782.3,17099.9],[-10770.6,17085.8],[-10774,17082.9],[-10786.3,17097.3]]),('steps',2.4,[[-10782.3,17099.9],[-10783.8,17101.7],[-10790.1,17096.7]]),('footway',2.6,[[-10717.6,17149.4],[-10701.4,17160.9],[-10703.9,17164.4],[-10718.2,17154.2]])]),
 ]
 vias=[];predios=[]
 quitados={int(k) for k in re.findall(r'(\d{10}):null',open(os.path.join(RAIZ,'autopistaSurDatos.js')).read())}
-for i in range(-36,-10):
-    for j in range(45,60):
+for i in range(-44,-10):
+    for j in range(45,69):
         f=os.path.join(RAIZ,'ciudad','urbana',f'{i}_{j}.bin')
         if not os.path.exists(f):continue
         d=json.loads(gzip.open(f).read())
         vias+=[(v[2],LineString([(x/10,z/10) for x,z in v[3]]),v[0]/100) for v in d[0]];predios+=[(p[0],Polygon([(x/10,z/10) for x,z in p[3]]).buffer(0)) for p in d[1] if p[0] not in quitados]
 tm=[LineString(p).buffer(w+.4) for p,w in T['tm'] if len(p)>1]
+tm+=[LineString(p).buffer(2.09) for p,_ in json.loads(re.search(r'calzadasSoacha=(\[.*\])',open(os.path.join(RAIZ,'soachaVial.js')).read(),re.S)[1])]
 R=lambda p:[round(p[0],2),round(p[1],2)]
 sale=[]
 for nombre,familia,(cx,cz),eje,bajan in LISTA:

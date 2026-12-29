@@ -31,4 +31,6 @@ export function pisoCerroCerca(x,z,suelo){
  for(let d=0;d<=3.6;d+=.4)for(const s of d?[1,-1]:[1]){const h=pisoCerro(x,z,suelo+s*d);if(h!==null)return h}
  return null
 }
+// Cota de los pies de quien está puesto a mano sobre una de estas capas; fuera de ellas, la del terreno.
+export const pieEnCapa=(x,z,suelo,alza=.2)=>pisoCerroCerca(x,z,suelo)??suelo+alza
 export const chocaCerro=(x,z,r,y)=>pisosCerro.some(c=>dentro(c,x,z,r)&&c.choca(x,z,r,y))

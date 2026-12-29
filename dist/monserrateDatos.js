@@ -25,6 +25,9 @@ export const caminos=[
  {id:869740571,ancho:2.6,tipo:'piedra',baranda:'muro',p:[[3431.2,7333],[3434.6,7336.6],[3444,7342.6],[3452.4,7349.4]]},
  // Terraza de Santa Clara y salida del funicular.
  {id:1055550027,ancho:2.4,tipo:'piedra',baranda:'muro',puerta:[3478.5,7351.5],p:[[3430.8,7327],[3426.8,7334.6],[3422.6,7339],[3420.8,7345.5],[3417.6,7353.4],[3418.6,7358],[3424,7361.6],[3431,7363.4],[3443,7364.6],[3452,7364.4],[3460,7362],[3470,7356.4],[3478.2,7351.3],[3487,7348.2],[3497,7345.4],[3501.2,7338.2]]},
+ // Terraza de mesas al frente de San Isidro, a nivel con el jardín.
+ {id:7002,ancho:2.2,firme:true,tipo:'ladrillo',baranda:'roja',p:[[3427.4,7306.9],[3431,7307],[3435.2,7307.4]]},
+ {id:7001,ancho:5.6,tipo:'ladrillo',baranda:'roja',p:[[3434.6,7308],[3445.8,7300.6]]},
  {id:28555108,ancho:2,tipo:'piedra',baranda:'muro',p:[[3501.2,7338.2],[3502.6,7343.6],[3507,7346.6]]}
 ]
 // Viacrucis: quince grupos de bronce sobre pedestal (nodos 7300330971 a 7300727751).

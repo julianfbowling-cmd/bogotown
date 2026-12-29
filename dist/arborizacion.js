@@ -9,7 +9,7 @@ import {ambiente,anillo,amoblar} from './corredores.js'
 import {T,mats,addMat,mobile} from './render.js'
 import {altura} from './relieve.js'
 import {hojaGLSL} from './patina.js'
-import {franjasEn,barrioDe,celdaDe} from './casasBarrios.js'
+import {franjasEn,conAcometidas} from './casasFranjas.js'
 import {brillo} from './brillo.js'
 import {entornoNorteVia} from './fachadasNorte.js'
 import {semaforo} from './semaforos.js'
@@ -779,6 +779,8 @@ const paresAnden=lista=>new Map(lista.map(([x,z,a,b])=>[x*1e6+z,[a/100,b/100]]))
 const moverPuesto=paresAnden([
  // El poste de la Calle 22 va en el lindero oriental del Teatro Faenza, no frente a su puerta.
  [187443,771894,1507,108],
+ // Parque Eduardo Santos: tres bancas que caían sobre la pista de patinaje y la cancha.
+ [25037,966055,20,560],[24407,964745,-230,-60],[26498,962670,-210,20],
  [-246735,-260718,-34,-21],[-245390,-264136,258,-80],[-250239,-15674,13,59],[-259637,240470,6,-29],
  [-260082,103084,-19,47],[-254715,114425,-9,49],[-260590,118681,-6,29],[-265216,137285,49,9],
  [-244108,148884,-9,49],[-244257,160424,5,-30],[-246166,190310,27,14],[-249216,190383,14,-27],
@@ -1101,7 +1103,7 @@ function* jardines(b,zonas,arboles,limites,calles,puestos){
  }
 }
 function* equipar(b,[vias,predios,zonas,arboles,bordes,nodos,,pasos=[]],nivel,edificios=frentes(predios)){
- const calles=segmentos(vias),limites=segmentos(bordes.map(p=>[0,0,'',p])),puestos=[]
+ const calles=segmentos(vias),limites=segmentos(bordes.map(p=>[0,0,'',p])),puestos=b.postes=[]
  const metalicos=[],redes=[]
  const pavimento=b.chunks?.paving
  let indice,consultas=0
@@ -1328,7 +1330,7 @@ function* equipar(b,[vias,predios,zonas,arboles,bordes,nodos,,pasos=[]],nivel,ed
  for(const [x,z,nx,nz,nombre,A] of redes){
   if(lote++===6){yield;lote=1}
   // En los barrios con receta, del poste salen las acometidas en abanico hasta las casas.
-  if(barrioDe(celdaDe(x,z))?.acometidas){
+  if(conAcometidas(x,z)){
    for(let k=0;k<9;k++){
     const lado=k<5?1:-1,s=[-9,-5.5,2.5,6,10.5,-7,-1.5,4,9][k]+((x*7+z*3+k*5)%3),ax=x+nz*s,az=z-nx*s
     // Buscar la fachada de ese lado de la calle; si hay un lote vacío, no hay cable.

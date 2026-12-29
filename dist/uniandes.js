@@ -995,9 +995,10 @@ export function murosInstitucionales(id,rect){
 }
 export function huellasUniandes(id,sector){
  const lista=reemplazosUniandes[sector]
- if(sector!=='10_32'||!lista.includes(id))return
+ if(!lista?.includes(id))return
  // El catastro fusiona la portería, sus escaleras y los cuerpos del W.
- // Registrar las huellas dibujadas deja libres los corredores entre bloques.
+ // Registrar las huellas dibujadas deja libres los corredores entre bloques. En las demás celdas el catastro va corrido
+ // hasta 4 m de lo que se ve: se atravesaban el Mario Laserna, el Santo Domingo y las casas del costado oriental.
  return id===lista[0]?Object.values(campus).filter(([celda,h,tipo])=>celda===sector&&h>0&&tipo!=='ll').map(r=>r[3]):[]
 }
 export function arboladoOnce(id,d){

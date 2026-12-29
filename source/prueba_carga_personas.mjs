@@ -30,7 +30,7 @@ try{
  }
  const codigoVida=await readFile(new URL('vida.js',fuente),'utf8')
  const actual=codigoVida.includes('modeloPersona')
- const personas=['personajes','protagonista',...(actual?['modelosPersonas','telefono','soltar','turnos','jinete','cicloviaPoses']:[])]
+ const personas=['personajes','protagonista',...(actual?['modelosPersonas','telefono','soltar','techos','turnos','jinete','cicloviaPoses']:[])]
  await Promise.all([
   writeFile(join(tmp,'package.json'),'{"type":"module"}'),
   writeFile(join(tmp,'vida.js'),codigoVida+'\nexport {cargar,plantillas,unir}'+(referencia?'':';export {pasoOcupado}')),

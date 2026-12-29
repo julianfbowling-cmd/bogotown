@@ -2,7 +2,7 @@
 // Veraniego, las casas de ladrillo de Ciudad Jardín y las de antejardín de Niza. Ver source/casas/README.md.
 import {popular} from './casasBase.js'
 import {pieles} from './casasPieles.js'
-const {min,max,floor,round,hypot,abs,sin,PI}=Math
+const {min,max,floor,ceil,round,hypot,abs,sin,PI}=Math
 const FAM='-norte',L4=[0,0,0,1,1,1,1,0]
 const azarDe=k=>{let s=Math.imul(k|0,0x9e3779b1)>>>0;return()=>{s=s+0x6d2b79f5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const toma=(r,l)=>l[floor(r()*l.length)]
@@ -36,13 +36,13 @@ function aguas(tipo,a,e,alto,vanos){
 }
 // Cubierta de verdad, con pendiente: suben los muros hasta el techo y los dientes de sierra llevan vidrio.
 // base(i) es la altura hasta donde ya hay muro en el lado i.
-function tejado({b,n,T,ring,principal,H,plano,col},{tipo,eje,alto,vano,piel,tinte,y0,base,muro,vidrio,remate}){
+function tejado({b,n,T,ring,principal,H,plano,col},{tipo,eje,alto,vano,piel,tinte,y0,base,muro,vidrio,remate,tope=9}){
  const N=ring.length,p=max(0,principal),[ox,oz]=ring[p],[ex,ez]=ring[(p+1)%N],l=hypot(ex-ox,ez-oz)||1,u=(ex-ox)/l,v=(ez-oz)/l
  // a cruza las cumbreras y c va a lo largo; fondo es hacia adentro del predio.
  const de=eje==='frente'?(x,z)=>[(x-ox)*u+(z-oz)*v,-(x-ox)*v+(z-oz)*u]:(x,z)=>[-(x-ox)*v+(z-oz)*u,-(x-ox)*u-(z-oz)*v]
  const a_=eje==='frente'?(a,c)=>[ox+u*a-v*c,oz+v*a+u*c]:(a,c)=>[ox-v*a-u*c,oz+u*a-v*c]
  const R=ring.map(([x,z])=>de(x,z));let A=1e9,E=-1e9;for(const [a] of R){A=min(A,a);E=max(E,a)}
- const m=min(9,max(1,round((E-A)/vano))),S=aguas(tipo,A,E,alto,m),c=col(tinte)
+ const m=min(tope,max(1,round((E-A)/vano))),S=aguas(tipo,A,E,alto,m),c=col(tinte)
  for(const [s,h,e,g] of S){
   let q=cortar(cortar(R,s,1),e,-1);q=q.filter((k,i)=>{const w=q[(i+1)%q.length];return hypot(k[0]-w[0],k[1]-w[1])>.03});if(q.length<3)continue
   for(const t of T.ShapeUtils.triangulateShape(q.map(k=>new T.Vector2(k[0],k[1])),[])){
@@ -54,7 +54,7 @@ function tejado({b,n,T,ring,principal,H,plano,col},{tipo,eje,alto,vano,piel,tint
   // El salto del diente: una franja de vidrio por cada tramo de la nave que cruza.
   const x=[];for(let i=0,j=N-1;i<N;j=i++){const B=R[j],D=R[i],k=e-.02;if(B[0]<k!==D[0]<k)x.push(B[1]+(D[1]-B[1])*(k-B[0])/(D[0]-B[0]))}
   x.sort((i,j)=>i-j)
-  for(let i=0;i+1<x.length;i+=2){const F=(k,y)=>{const [X,Z]=a_(e-.01,k);return [X,H(y),Z]},w=x[i+1]-x[i];if(w>.6)plano(vidrio,[F(x[i],y0+.1),F(x[i],y0+g-.08),F(x[i+1],y0+g-.08),F(x[i+1],y0+.1)],col('#ffffff'),[0,0,0,1.5,w,1.5,w,0])}
+  for(let i=0;i+1<x.length;i+=2){const F=(k,y)=>{const [X,Z]=a_(e-.01,k);return [X,H(y),Z]},w=x[i+1]-x[i];if(w>.6)for(let j=0,m=ceil(w/90);j<m;j++){const p=x[i]+w*j/m,r=x[i]+w*(j+1)/m;plano(vidrio,[F(p,y0+.1),F(p,y0+g-.08),F(r,y0+g-.08),F(r,y0+.1)],col('#ffffff'),[0,0,0,1.5,w/m,1.5,w/m,0])}}
  }
  const alturaEn=a=>{for(const [s,h,e,g] of S)if(a>=s-.001&&a<=e+.001)return h+(g-h)*(a-s)/(e-s);return 0}
  for(let i=0;i<N;i++){
@@ -158,7 +158,7 @@ function casaBodega(ctx){
  const {n,q,ring,frentes,techo,plano,H,b,col,altura,piso}=ctx,N=q.nave;if(!N)return false
  const lar=i=>{const [x,z]=ring[i],[X,Z]=ring[(i+1)%ring.length];return hypot(X-x,Z-z)},hecho=i=>frentes.includes(i)&&lar(i)>=(n?1.5:3)
  const m=[q.muro[0],col(q.muro[1])],f=[N.lamina?'no_lamina':q.alto[0],col(N.lamina??q.alto[1])]
- tejado(ctx,{tipo:N.forma==='lado'?'aguas':N.forma,eje:N.forma==='lado'||N.forma==='una'?'fondo':'frente',alto:N.monte,vano:N.vano,piel:N.teja,tinte:N.tinte,y0:N.h,base:i=>hecho(i)?N.h:techo,muro:i=>hecho(i)?f:m,vidrio:'no_vidrio',remate:n===2&&!N.lamina?hecho:null})
+ tejado(ctx,{tipo:N.forma==='lado'?'aguas':N.forma,eje:N.forma==='lado'||N.forma==='una'?'fondo':'frente',alto:N.monte,vano:N.vano,piel:N.teja,tinte:N.tinte,y0:N.h,base:i=>hecho(i)?N.h:techo,muro:i=>hecho(i)?f:m,vidrio:'no_vidrio',remate:n===2&&!N.lamina?hecho:null,tope:N.tope})
  if(n===2&&!N.taller){// extractores eólicos en la cumbrera
   let x=0,z=0;for(const p of ring){x+=p[0];z+=p[1]}x/=ring.length;z/=ring.length;const y=H(N.h+N.monte*.8);b.rod('solid',0xa9adac,[x,y-.6,z],[x,y+.55,z],.2,.2,6);b.rod('solid',0xc3c6c4,[x,y+.55,z],[x,y+1,z],.36,.22,7)
  }

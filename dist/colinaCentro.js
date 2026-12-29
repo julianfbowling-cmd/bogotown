@@ -4,6 +4,7 @@
 // convierte en colinaCentroDatos.js.
 import {torres,cierres,porterias,asfaltos,adoquines,parques,prados,cupos,arboles} from './colinaCentroDatos.js'
 import {tipos,estilosCierre,torre,cerca,porteria,juegos,alturaPiso,prepararCelda} from './colina.js'
+import {chocarCierre} from './colinaChoque.js'
 import {materialesFamilia,hayLamina} from './casasPopulares.js'
 import {pieles} from './casasPieles.js'
 import {cupo} from './cupos.js'
@@ -17,7 +18,7 @@ export function arboladoOnce(id,d){
  if(!d[2].some(z=>z[3]==='colinaCentro'))for(const [t,l,piso] of [[1,prados,'prado'],[5,asfaltos,'asfalto'],[5,adoquines,'colina']])for(const r of l[id]??[]){const p=[];for(let i=0;i<r.length;i+=2)p.push([r[i],r[i+1]]);d[2].push([t,p,piso,'colinaCentro'])}
 }
 export function murosInstitucionales(id,rect){
- for(const [,x,z,X,Z] of cierres[id]??[])rect((x+X)/2,(z+Z)/2,hypot(X-x,Z-z),.3,atan2(Z-z,X-x),0,false)
+ for(const l of cierres[id]??[])chocarCierre(rect,l)
  for(const [,x,z,u,v,caseta] of porterias[id]??[])if(caseta)rect(x+u*5-v*2.6,z+v*5+u*2.6,2.6,2.6,atan2(v,u),0,false)
  if(id===carpa.celda)for(const [x,z] of carpa.apoyos)rect(x,z,.5,.5,0,0,false)
 }

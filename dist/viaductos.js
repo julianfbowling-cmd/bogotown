@@ -3,6 +3,7 @@ import {tableros as baseVial} from './tableros.js'
 import {tablerosTitan} from './titanVial.js'
 import {tablerosPortalNorte} from './portalVial.js'
 import {tablerosBorde} from './bordeVial.js'
+import {tablerosSoacha} from './soachaVial.js'
 import {ferrocarrilPorSector} from './crucesEspecialesDatos.js'
 import {altura as terreno} from './relieve.js'
 import {cargaVial,geometriaVial} from './cargaVial.js'
@@ -65,7 +66,7 @@ function salidasDorado(){
  return ['Aeropuerto El Dorado','Salidas',6,12.3,1,false,true,eje,pilares]
 }
 export const claveTablero=([grupo,nombre,,,,,,eje])=>grupo+'|'+nombre+'|'+eje[0][0]+','+eje[0][1]
-export const tablerosOriginales=[...baseVial.filter(t=>reemplazosZonas[claveTablero(t)]!==null).map(t=>reemplazosZonas[claveTablero(t)]??reemplazos[claveTablero(t)]??t),salidasDorado(),...tablerosBoyaca,...tablerosTitan,...tablerosPortalNorte,...tablerosBorde,...tablerosTM.filter(t=>ajenaTM(t[7])),...tablerosOrejas,...tablerosNuevos,...tablerosZonas]
+export const tablerosOriginales=[...baseVial.filter(t=>reemplazosZonas[claveTablero(t)]!==null).map(t=>reemplazosZonas[claveTablero(t)]??reemplazos[claveTablero(t)]??t),salidasDorado(),...tablerosBoyaca,...tablerosTitan,...tablerosPortalNorte,...tablerosBorde,...tablerosSoacha,...tablerosTM.filter(t=>ajenaTM(t[7])),...tablerosOrejas,...tablerosNuevos,...tablerosZonas]
 // Rasante suavizada, accesos y estribos (source/rasante_tableros.mjs). Si el
 // eje cambió y ya no coincide con el posproceso se conserva el perfil original.
 const estribos=[]

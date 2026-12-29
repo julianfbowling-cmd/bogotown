@@ -2,9 +2,10 @@
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {gunzipSync} from 'node:zlib'
-import {dibujar,sustituye} from '../dist/campin.js'
+import {dibujar,sustituye,murosInstitucionales} from '../dist/campin.js'
 import {altura,cargarPagina} from '../dist/relieve.js'
-import {Ray,Vector3} from '../dist/three.module.min.js'
+import * as T from '../dist/three.module.min.js'
+const {Ray,Vector3}=T
 
 const carpeta=new URL('../dist/',import.meta.url)
 const leer=path=>readFile(new URL(path,carpeta))
@@ -47,7 +48,7 @@ try{
    }
    function validar(m,color){
     assert(materiales.has(m),m)
-    assert(/^#[0-9a-f]{6}$/i.test(color),color)
+    assert(typeof color==='number'||/^#[0-9a-f]{6}$/i.test(color),color)
     elementos++
    }
    const lote={
@@ -61,10 +62,10 @@ try{
      if(m==='paving'&&p.every(v=>v[1]>=.16&&v[1]<=.23))plaza++
      if(j===0&&m==='grass'&&p.every(v=>Math.hypot(v[0]-x,v[2]-z)<75)){
       assert(areaVertical(p)>0)
-      assert(h.every(y=>Math.abs(y-3.16)<.001),'El césped perdió su cota horizontal')
+      assert(p.every(v=>v[1]>.15&&v[1]<1.2),'El césped no va pegado al terreno')
       campo++
      }
-     if(j===0&&m==='solid'&&c==='#e4e8df'&&h.every(y=>Math.abs(y-3.195)<.001)){
+     if(j===0&&m==='solid'&&c==='#e4e8df'&&p.every(v=>v[1]>.2&&v[1]<1.2)&&Math.abs(areaVertical(p))>.01){
       assert(areaVertical(p)>0,'Una línea queda del revés')
       lineas++
      }
@@ -89,15 +90,15 @@ try{
      if(m==='steel')perfiles++
     }
    }
-   for(const _ of dibujar(lote,{id},n,datos,altura)){
+   for(const _ of dibujar(lote,{id},n,datos,altura,T)){
     pasos++;maximo=Math.max(maximo,elementos-antes);antes=elementos
    }
-   assert(pasos>20&&maximo<500&&elementos>250,{id,n,elementos,pasos,maximo})
+   assert(pasos>20&&maximo<500&&elementos>250,JSON.stringify({id,n,elementos,pasos,maximo}))
    assert(altoMedido>=alto&&altoMedido<43)
    assert(puertas>0&&plaza>=10,`${id} LOD ${n}: puertas ${puertas}, plaza ${plaza}`)
    if(j===0){
-    assert.equal(campo,16)
-    assert(lineas>=50&&luces>=70&&perfiles>=32)
+    assert(campo>=(n?20:2),'falta prado: '+campo)
+    assert((n===0||lineas>=50)&&luces>=70&&perfiles>=32)
     if(n===2)assert.equal(escalones,180)
     assert.equal(tapas,4)
     for(const [vx,vz] of [[-738,4265],[-1012,4392]]){
@@ -120,6 +121,14 @@ try{
   informes.push({id,predio,lod})
  }
  assert.deepEqual([...dibujar(null,{id:'-4_17'},2)],[])
+ // Se entra a pie: de la plazoleta al centro del campo, por las puertas y las bocas; por la gradería no se pasa.
+ {
+  const muros=[];for(const id of ['-3_17','-4_17','-3_18','-4_18'])murosInstitucionales(id,(x,z,w,f,a)=>muros.push([x,z,w/2,f/2,Math.cos(a),Math.sin(a)]))
+  const choca=(x,z,r=.35)=>muros.some(([a,b,w,f,c,s])=>{const u=(x-a)*c+(z-b)*s,v=(z-b)*c-(x-a)*s;return Math.abs(u)<w+r&&Math.abs(v)<f+r})
+  const llega=tapadas=>{const visto=new Set(['0,0']),cola=[[0,0]];while(cola.length){const [i,j]=cola.pop(),x=-870.5+i*.5,z=4335.7+j*.5;if(Math.hypot(i,j)>264)return true;for(const [e,f] of [[1,0],[-1,0],[0,1],[0,-1]]){const k=(i+e)+','+(j+f);if(!visto.has(k)&&!choca(x+e*.5,z+f*.5)&&!tapadas?.(i+e,j+f)){visto.add(k);cola.push([i+e,j+f])}}}return false}
+  assert(llega(),'nadie puede entrar al estadio')
+  assert(choca(-870.5+45*Math.cos(-.417),4335.7+45*Math.sin(-.417)),'la gradería no detiene')
+ }
  console.log(JSON.stringify(informes,null,2))
 }finally{
  globalThis.fetch=fetchAnterior

@@ -644,11 +644,11 @@ function coche(k,w,[t,c,l],i){
   if(n)for(const e of [-.62,.62])k.caja(w,'solid','#26282a',min(u,u+g*.3),max(u,u+g*.3),y+1.05,y+3.1,s+e-.17,s+e+.17,{fondo:true,bajo:true})
  }
  k.hacia(w,'solid','#22262a',[[t0,y+.96,s-a],[t1,y+.96,s-a],[t1,y+.96,s+a],[t0,y+.96,s+a]],0,-1,0)
- if(n)for(const u of [t0+2.7,t1-2.7]){k.caja(w,'solid','#24282b',u-1.45,u+1.45,y+.35,y+.75,s-.95,s+.95,{fondo:true,bajo:true});if(n&&c)for(const e of [-.95,.95])k.lamina({o:en(w,u+e,s-.98),d:[-w.d[0],-w.d[1]],n:[-w.n[0],-w.n[1]],y:w.y},'solid','#5d5a56',arco(0,y+.42,.42,.42,0,360,8).slice(0,-1),0)}
+ if(n)for(const u of [t0+2.7,t1-2.7]){k.caja(w,'solid','#24282b',u-1.45,u+1.45,y+.35,y+.75,s-.95,s+.95,{fondo:true,bajo:true});if(n&&c)for(const e of [-.95,.95])k.lamina({o:en(w,u+e,s-.98),d:[-w.d[0],-w.d[1]],n:[-w.n[0],-w.n[1]],y:w.y},'solid','#5d5a56',arco(0,y+.42,.42,.42,0,360,n===2?16:8).slice(0,-1),0)}
 }
 // Locomotora de vapor con su ténder, en verde oscuro.
 function vapor(k,w){
- const {n}=k,s=carrilesAnden[locomotora[1]][0],t=locomotora[0],y=k.altura(...en(w,t,s))-w.y+.2,ve='#23443c',ne='#1f2426',ox='#6b4433',N=n?12:6
+ const {n}=k,s=carrilesAnden[locomotora[1]][0],t=locomotora[0],y=k.altura(...en(w,t,s))-w.y+.2,ve='#23443c',ne='#1f2426',ox='#6b4433',N=n===2?22:n?12:6
  // La caldera mira al vestíbulo (t menor).
  k.vara(w,ve,[t-7.2,y+2.15,s],[t+1.2,y+2.15,s],.78,N);k.vara(w,ne,[t-8.2,y+2.15,s],[t-7.2,y+2.15,s],.84,N);k.lamina({o:en(w,t-8.21,s),d:[w.n[0],w.n[1]],n:[-w.d[0],-w.d[1]],y:w.y},'solid','#2d3335',arco(0,y+2.15,.84,.84,0,360,N).slice(0,-1),0)
  k.vara(w,ne,[t-7.7,y+2.8,s],[t-7.7,y+3.95,s],.24,N);if(n)k.vara(w,ne,[t-7.7,y+3.85,s],[t-7.7,y+4,s],.32,N);for(const u of [-5.4,-2.6])k.vara(w,ve,[t+u,y+2.7,s],[t+u,y+3.35,s],.36,N)
@@ -656,7 +656,10 @@ function vapor(k,w){
  k.caja(w,'solid',ve,t+4.2,t+8.6,y+1.05,y+2.75,s-1.25,s+1.25,{fondo:true,bajo:true});k.caja(w,'solid',ne,t+4.4,t+8.4,y+2.75,y+3.05,s-1.05,s+1.05,{fondo:true})
  if(!n)return
  for(const g of [-1,1]){k.hacia(w,'glass','#303a3f',[[t+1.7,y+2.3,s+g*1.26],[t+3,y+2.3,s+g*1.26],[t+3,y+3.2,s+g*1.26],[t+1.7,y+3.2,s+g*1.26]],0,0,g);k.caja(w,'solid',ne,t-7.9,t-6.6,y+.5,y+1.1,s+g*1.05-.25,s+g*1.05+.25,{fondo:true,bajo:true});k.vara(w,'#8b8b86',[t-6.6,y+.72,s+g*1.2],[t+.2,y+.66,s+g*1.2],.05,4)
-  for(const [u,r] of [[-5,.58],[-3.5,.58],[-2,.58],[-.5,.58],[-7.6,.34],[5.2,.4],[6.4,.4],[7.6,.4]])k.vara(w,ox,[t+u,y+r+.02,s+g*.6],[t+u,y+r+.02,s+g*.78],r,n?8:8)}
+  for(const [u,r] of [[-5,.58],[-3.5,.58],[-2,.58],[-.5,.58],[-7.6,.34],[5.2,.4],[6.4,.4],[7.6,.4]]){const N=n===2?r>.5?18:12:8,m={o:en(w,t+u,s+g*.78),d:[w.d[0]*g,w.d[1]*g],n:[w.n[0]*g,w.n[1]*g],y:w.y}
+   // Aro, disco y maza: el tubo solo dejaba ver a través de la rueda.
+   k.vara(w,ox,[t+u,y+r+.02,s+g*.6],[t+u,y+r+.02,s+g*.78],r,N);k.lamina(m,'solid','#4a3129',arco(0,y+r+.02,r,r,0,360,N).slice(0,-1),0)
+   if(n===2&&r>.5)k.lamina(m,'solid','#8a6a55',arco(0,y+r+.02,r*.26,r*.26,0,360,8).slice(0,-1),.012)}}
  k.hacia(w,'solid',ne,[[t-8.6,y+1.05,s-1.2],[t-8.6,y+1.05,s+1.2],[t-9.4,y+.25,s+.5],[t-9.4,y+.25,s-.5]],-1,.3,0);k.vara(w,'#d8d3bd',[t-8.3,y+3.15,s],[t-8.55,y+3.15,s],.2,8)
 }
 function* andenes(k,s){

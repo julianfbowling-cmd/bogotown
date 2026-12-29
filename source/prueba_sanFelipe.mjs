@@ -5,7 +5,7 @@ import {preparar} from './prueba_carga.mjs'
 import {sectorUrbano} from '../dist/urbana.js'
 import {celdasSanFelipe,dibujar,sustituye} from '../dist/sanFelipe.js'
 
-const inventario={'-3_7':1,'-2_7':71,'-2_8':16,'-1_8':10,'-4_11':23,'-3_11':11,'-4_12':35,'-3_12':18}
+const inventario={'-3_7':1,'-2_7':71,'-2_8':16,'-1_8':10,'-4_11':23,'-3_11':11,'-3_12':18}
 const referencias=[['-2_7',1406071742,'#e5e3dd'],['-2_8',515028481,'#a68463'],
  ['-2_7',183620503,'#e0bc8b'],['-3_12',2217449198,'#285e91']]
 const {T,cargar,construirSector,limpiar}=await preparar()

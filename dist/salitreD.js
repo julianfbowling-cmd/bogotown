@@ -342,13 +342,14 @@ export function murosInstitucionales(id,rect){murosTerminal(id,rect)}
 export {parqueaderos} from './salitreDBuses.js'
 // El patio es asfalto: sin andén de losa ni árboles de relleno donde van los buses.
 export function arboladoOnce(id,d){
- const p=planta.patio
- if(!p||!celdas.has(id))return
+ if(!planta.patio||!celdas.has(id))return
+ // Sólo los pedazos de patio que tocan la cuadra: con todos, abrirla tomaba 50 ms de un tirón.
+ const [ci,cj]=id.split('_').map(Number),toca=q=>q.some(v=>v[0]>ci*256-178)&&q.some(v=>v[0]<ci*256+178)&&q.some(v=>v[1]>cj*256-293)&&q.some(v=>v[1]<cj*256+63),p=planta.patio.filter(toca)
  // Árboles de relleno sobre el asfalto que la ortofoto no trae.
  d[3]=d[3].filter(([x,z])=>!planta.sinArbol.some(([u,v])=>hypot(x-u,z-v)<.3))
  const previo=d[0].sinAnden
  d[0].sinAnden=(x,z)=>previo?.(x,z)||p.some(q=>dentro([x,z],q))
- d[0].asfalto=(x,z)=>dentro([x,z],planta.interior)||p.some(q=>dentro([x,z],q))
+ d[0].asfalto=(x,z)=>dentro([x,z],planta.interior)||planta.patio.some(q=>dentro([x,z],q))
  // Las vías internas van a ras del asfalto, sin sardinel (los bordes aún vienen en decímetros).
  // Un borde largo se corta donde entra al patio: así la boca de la bahía de taxis queda abierta.
  const fuera=(x,z)=>!p.some(q=>dentro([x/10,z/10],q))

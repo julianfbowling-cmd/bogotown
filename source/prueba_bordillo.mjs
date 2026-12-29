@@ -113,7 +113,8 @@ try {
     const id=Math.round(x/256)+'_'+Math.round((z+115)/256)
     await cargarPagina(x,z)
     const carpeta=sectoresNorte.has(id)?'norte/':'urbana/'
-    const sector=await descomprimir(await readFile(new URL('ciudad/'+carpeta+id+'.bin',base)))
+    // Los cerros de Usaquén caen en las celdas del centro, que van sin carpeta.
+    const sector=await descomprimir(await readFile(new URL('ciudad/'+carpeta+id+'.bin',base)).catch(()=>readFile(new URL('ciudad/'+id+'.bin',base))))
     for(const puntos of [...sector[0].map(v=>v[3]),...sector[1].map(r=>r[3]),...sector[2].map(r=>r[1]),sector[3]]){
       for(const punto of puntos){punto[0]/=10;punto[1]/=10}
     }
@@ -130,7 +131,8 @@ try {
       assert.equal(bloqueo(cx,cz,.33,null,false,0),1,'cajón ocupado')
       assert.equal(bloqueo(cx,cz,.33,null,false,tablero),0,'cajón al nivel alto')
     }else{
-      assert.ok(calleCercana(x,z)[0]<-.9,tag)
+      // Al Monumento al Silencio se llega caminando, no por una calle.
+      if(tag!=='silencio')assert.ok(calleCercana(x,z)[0]<-.9,tag)
       assert.equal(bloqueo(x,z,.91,null,false),0,tag)
     }
     assert.ok(Number.isFinite(ubicar(x,z,a)),tag)

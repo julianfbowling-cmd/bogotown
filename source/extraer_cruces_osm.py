@@ -75,6 +75,9 @@ vias = {}
 
 
 def agregar(i, t, nodos, pts):
+    # Un pasillo de parqueadero cubierto va a ras bajo su edificio, aunque OSM lo marque túnel.
+    if t.get('service') == 'parking_aisle' and t.get('covered', 'no') != 'no' and t.get('tunnel') == 'yes':
+        t = {**t, 'tunnel': 'building_passage'}
     k = tipo(t)
     if not k or len(pts) < 2 or i in vias:
         return

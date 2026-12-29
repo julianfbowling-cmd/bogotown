@@ -10,6 +10,7 @@
 // seis InstancedMesh para todo el frente (palomas, llama, faroles de pared,
 // postes, bolardos, grafitis), con instancias solo cerca de la cámara. Las
 // personas son las Rocketbox de modelosPersonas.js con su clip Idle o Walk.
+import {genteCandelaria} from './candelariaGente.js'
 import {prediosHitos} from './centroHitos.js'
 import {prepararOcupacion} from './candelariaTejido.js'
 import {altura} from './relieve.js'
@@ -172,6 +173,25 @@ puesto('mujer07',[2377.5,8713.2],0,CHORRO,'sentado',{mueble:'tapete',m:[2377.5,8
 // Estudiantes subiendo por la Calle 12C hacia las universidades del oriente.
 corrillo([2296,8606.5],['hombre20','mujer08','hombre04'],.8,ANDEN)
 
+// Calle 10 frente a La Concepción: manteles con libros, ropa y cacharros contra el andén, y quien se detiene a mirar.
+for(const [x,z,m,t] of [[1489,8998.4,'hombre03','libros'],[1506,9000.4,'mujer07','tapete'],[1510.4,9000.9,'hombre17','libros']])
+ puesto(m,[x,z],PI*.04,.17,'sentado',{alto:.44,mueble:t,m:[x+.17,z+1.4],ma:PI*.04})
+puesto('oficinaf04',[1507.4,9004],hacia([1507.4,9004],[1506.2,9001.8]),.04,'pie')
+// Plaza Maza y gradas de Egipto, atrio de Belén y puerta de San Juan de Dios.
+puesto('mujer68',[2591.6,9057.4],-PI*.5,.17,'sentado',{alto:.44,mueble:'tapete',m:[2590.2,9057.4],ma:-PI*.5})
+corrillo([2592.6,9039.6],['hombre05','mujer11','obrero01'],.85,.17)
+corrillo([2142.6,9471],['mujer05','hombre07','mujer14'],.8,.17)
+puesto('mujer68',[1439.2,8771],PI*.94,.29,'pie',{mueble:'chicha',m:[1439.4,8770],ma:PI*.94})
+// Calle 10 peatonal: toldo de frutas y perchero de mochilas y sombreros, con quien atiende y quien compra.
+const toldos=[[2036,9043.3,PI,'frutas','mujer11','hombre20',.04],[2066,9047.6,PI,'mochilas','mujer68','oficinaf04',.04],[2150,9061.4,PI,'frutas','hombre05','mujer08',.27],[2268,9073,PI,'mochilas','mujer07','hombre04',.04]]
+for(const [x,z,a,t,m,c,y] of toldos){
+ puesto(m,[x-sin(a)*.62,z-cos(a)*.62],a,.04,'pie',{mueble:t,m:[x,z],ma:a})
+ puesto(c,[x+sin(a)*1.35+cos(a)*.4,z+cos(a)*1.35-sin(a)*.4],a+PI,y,'pie')
+}
+export function murosInstitucionales(id,rect){for(const [x,z,a] of toldos)if(celdaDe(x,z)===id)rect(x+sin(a)*.25,z+cos(a)*.25,2.3,.8,a)}
+// Quien atiende, espera o conversa en las puertas de La Candelaria y de los barrios de abajo.
+for(const [m,x,z,a,piso,pose] of genteCandelaria)puesto(m,[x,z],a,piso,pose)
+
 // Peatones que cruzan la plaza de un borde a otro (ida y vuelta).
 const cruces=[
  [plaza(101,8),plaza(6,60),'hombre17'],[plaza(96,102),plaza(10,24),'mujer07'],
@@ -227,6 +247,25 @@ function mueble(b,n,tipo,[x,z],a,piso){
   if(n){caja(-.08,1.0,.08,.3,.36,.01,'#7a6252');caja(.12,1.3,.08,.12,.12,.01,'#3a3a3a')}
   caja(0,.78,.12,.66,.03,.08,'#6d4a2c')
   break
+ case 'frutas':case 'mochilas':{
+  const lona=tipo==='frutas'?'#e2ddd0':'#3f6e66',q=(p,c)=>b.face('solid',p.map(e=>P(...e)),c)
+  for(const [l,f] of [[-1.2,-.95],[1.2,-.95],[-1.2,.75],[1.2,.75]])palo([l,0,f],[l,2.05,f],.02,'#d6d4cc')
+  // Toldo de cuatro aguas y falda corta.
+  const L=1.3,A=-1.05,B=.85,M=-.1;for(const p of [[[-L,2.05,B],[L,2.05,B],[0,2.6,M]],[[L,2.05,B],[L,2.05,A],[0,2.6,M]],[[L,2.05,A],[-L,2.05,A],[0,2.6,M]],[[-L,2.05,A],[-L,2.05,B],[0,2.6,M]],[[-L,1.86,B],[L,1.86,B],[L,2.05,B],[-L,2.05,B]],[[-L,1.86,A],[-L,1.86,B],[-L,2.05,B],[-L,2.05,A]],[[L,1.86,B],[L,1.86,A],[L,2.05,A],[L,2.05,B]]])q(p,lona)
+  if(tipo==='frutas'){
+   caja(0,0,.25,2.25,.74,.72,'#efe9da')
+   // Mantel de cuadros al frente.
+   if(n===2)for(let i=0;i<15;i++)for(let j=0;j<5;j++)if((i+j)%2)q([[-1.125+i*.15,.02+j*.144,.632],[-.975+i*.15,.02+j*.144,.632],[-.975+i*.15,.164+j*.144,.632],[-1.125+i*.15,.164+j*.144,.632]],'#b8463e')
+   else q([[-1.12,.02,.632],[1.12,.02,.632],[1.12,.74,.632],[-1.12,.74,.632]],'#c98a80')
+   const F=['#d9862c','#c9a23a','#b5382f','#6f9a3f','#d9b04a','#8a4a3a','#c96a8a'];for(let i=0;i<7;i++){const l=-.94+i*.31;caja(l,.74,.24,.28,.06,.62,'#8a6844');if(n===2)for(let k=0;k<8;k++)caja(l-.07+(k%2)*.14,.8+(k>5?.07:0),.02+floor(k/2)%3*.2,.12,.09,.13,F[(i*3+(k>5))%7]);else caja(l,.8,.24,.25,.1,.56,F[(i*3)%7])}
+   if(n===2)for(const [l,c] of [[-.9,'#b5382f'],[-.5,'#c9a23a'],[.6,'#d9862c']]){palo([l,.8,.56],[l,1.02,.56],.055,c);palo([l,1.02,.56],[l,1.05,.56],.06,'#f2efe6')}
+  }else{
+   caja(0,0,.25,2.25,.72,.62,'#6d4a34');palo([-1.2,1.75,.1],[1.2,1.75,.1],.016,'#d6d4cc')
+   const C=['#a8443a','#e0d3b4','#2f4f73','#c98a3a','#3a3633','#4f7f63'];for(let i=0;i<(n===2?9:5);i++){const l=-1+i*(n===2?.25:.5),c=C[(i*5)%6],y=1.08+.06*(i%2);palo([l-.06,1.75,.1],[l-.09,y+.25,.1],.008,c,3);palo([l+.06,1.75,.1],[l+.09,y+.25,.1],.008,c,3);caja(l,y,.1,.2,.27,.09,c);if(n===2){caja(l,y+.08,.1,.206,.035,.096,C[(i*5+1)%6]);caja(l,y+.17,.1,.206,.025,.096,C[(i*5+3)%6])}}
+   for(let i=0;i<(n===2?6:3);i++){const l=-.9+i*(n===2?.36:.8);palo([l,.72,.3],[l,.745,.3],.16,'#e2d3a8',n===2?9:6);palo([l,.745,.3],[l,.86,.3],.085,'#e2d3a8',n===2?8:5);if(n===2)palo([l,.75,.3],[l,.775,.3],.09,'#2f2a26',8)}
+  }
+  break
+ }
  case 'libros':case 'tapete':{
   // Banquito del vendedor detrás del puesto.
   const f0=tipo==='libros'?-1.6:-1.4
@@ -1170,7 +1209,7 @@ function cuadro(dt){
  const t=reloj+=dt
  const cx=camera.position.x,cz=camera.position.z
  // Lejos del centro no se hace nada.
- const cerca=cx>1500&&cx<2800&&cz>8200&&cz<9600||palomas.some(([[x,z]])=>hypot(x-cx,z-cz)<170)||palomasPueblos.some(([[x,z]])=>hypot(x-cx,z-cz)<170)
+ const cerca=cx>1370&&cx<2800&&cz>8200&&cz<9600||cx>1120&&cx<2660&&cz>=9400&&cz<10560||palomas.some(([[x,z]])=>hypot(x-cx,z-cz)<170)||palomasPueblos.some(([[x,z]])=>hypot(x-cx,z-cz)<170)
  if(cerca!==activo){
   activo=cerca
   for(const m of Object.values(lotes))m.visible=cerca

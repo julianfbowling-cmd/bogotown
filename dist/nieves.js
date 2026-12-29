@@ -198,7 +198,8 @@ function nombre(k,e,texto,u,y,h,v,c){
  for(const [i,letra] of [...texto].entries())for(const trazo of letras[letra]??[]){
   for(let j=1;j<trazo.length;j++){
    const [a,h0]=puntoLetra(trazo[j-1],i),[b,h1]=puntoLetra(trazo[j],i)
-   k.barra(c,punto(e,a,v),punto(e,b,v),h0,h1,h*.051)
+   // El borde se recorre de derecha a izquierda de quien mira: sin voltearlo, el aviso salía en espejo.
+   k.barra(c,punto(e,2*u-a,v),punto(e,2*u-b,v),h0,h1,h*.051)
   }
  }
 }

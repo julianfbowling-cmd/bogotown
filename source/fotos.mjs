@@ -28,6 +28,8 @@ const servidor=createServer(async(req,res)=>{try{
 await new Promise(r=>servidor.listen(0,'127.0.0.1',r))
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)),cdp=20000+Math.floor(Math.random()*20000),perfil=mkdtempSync(tmpdir()+'/fotos-')
 const chrome=spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',['--headless=new','--remote-debugging-port='+cdp,'--user-data-dir='+perfil,'--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--window-size='+win,'--no-first-run','about:blank'],{stdio:'ignore'})
+// Vigila desde afuera: si este guion muere de cualquier forma, aun con kill -9, su Chrome se cierra y el perfil se borra.
+spawn('/bin/sh',['-c',`while kill -0 ${process.pid} 2>/dev/null&&kill -0 ${chrome.pid} 2>/dev/null;do sleep 1;done;sleep 1;case "$(ps -o command= -p ${chrome.pid} 2>/dev/null)" in *"$0"*) kill ${chrome.pid};sleep 2;kill -9 ${chrome.pid} 2>/dev/null;;esac;rm -rf "$0"`,perfil],{detached:true,stdio:'ignore'}).unref()
 const cerrar=()=>{chrome.kill();servidor.close();servidor.closeAllConnections?.();try{rmSync(perfil,{recursive:true,force:true})}catch{}}
 for(const s of ['SIGTERM','SIGINT','SIGHUP','SIGALRM'])process.on(s,()=>{cerrar();process.exit(1)})
 setTimeout(()=>{console.error('Tope de 6 minutos');cerrar();process.exit(2)},360000).unref()

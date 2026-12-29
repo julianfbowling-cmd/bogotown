@@ -6,6 +6,8 @@ import {arbolesLibres,dentro,enCalzada,enCancha} from '../dist/arbolesLibres.js'
 import {arboladoOnce,prepararCelda} from '../dist/lotesParqueo.js'
 import {celdasParqueo} from '../dist/lotesParqueoIndice.js'
 import {canchas} from '../dist/canchasDatos.js'
+import {vecinos} from '../dist/arbolesVecinos.js'
+import {buscar} from './arboles_vecinos.mjs'
 
 // La regla: el tronco puede tocar el borde, no pasarse. Los puentes y los separadores dibujados no cuentan.
 const via=(ancho,nombre,nivel)=>[ancho,0,nombre,[[0,0],[100,0]],0,0,nivel]
@@ -15,6 +17,12 @@ const [celda,[[x,z,a,largo]]]=Object.entries(canchas)[0]
 assert.ok(enCancha(celda,x,z)&&!enCancha(celda,x+Math.cos(a)*(largo/2+1),z+Math.sin(a)*(largo/2+1)))
 const patio=[[0,0],[20,0],[20,20],[0,20]]
 assert.deepEqual(arbolesLibres('x',[[],[],[[5,patio,'asfalto'],[5,patio.map(([x,z])=>[x+50,z]),'losa']],[[10,10],[60,10],[30,10]]]),[[60,10],[30,10]])
+
+// El techo de la cuadra de al lado también cuenta: un árbol de la celda 0_0 dentro de un edificio de la 1_0.
+const techo=[[1200,0],[1300,0],[1300,100],[1200,100]]
+assert.deepEqual(buscar(new Map([['0_0',{edificios:[],arboles:[[1250,50,9],[1000,50,9]]}],['1_0',{edificios:[techo],arboles:[]}]])),{'0_0':[[125,5]]})
+const [ajena,[[ax,az]]]=Object.entries(vecinos)[0]
+assert.deepEqual(arbolesLibres(ajena,[[],[],[],[[ax,az],[ax+1,az]]]).some(([x,z])=>x===ax&&z===az),false)
 
 // La ciudad entera: lo que quita la regla es poco, y no queda nada donde no va.
 let habia=0,quedan=0

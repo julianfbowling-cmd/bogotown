@@ -4,6 +4,7 @@
 import {tr} from './idioma.js'
 import {usando,usar,glifo} from './leyendas.js'
 import {mandoTeclado} from './mandoTeclado.js'
+import {perfiles} from './mandoPerfiles.js'
 const {abs,hypot,max,min}=Math
 const A=0,B=1,X=2,Y=3,LB=4,RB=5,LT=6,RT=7,VISTA=8,MENU=9,L3=10,R3=11,ARRIBA=12,ABAJO=13,IZQ=14,DER=15
 // Zona muerta de las palancas; con teclado o ratón deben pasar de DESPIERTA, y así la deriva no cuenta.
@@ -50,7 +51,7 @@ export function mando(doc,a){
  let hay=true,raro=null,activo=-1,puesto=false,bloquear=false,montado=false,camino=0,cuando=0
  let menu=null,foco=null,clave=null,fx=0,fy=0,direccion=0,espera=0,sostenido=0,leyendo=null
  const s={f:0,side:0,correr:false,freno:false,vuelo,leer,soltar}
- const teclado=mandoTeclado(doc),creditos=doc.querySelector('#creditos')
+ const admite=perfiles(ventana.navigator),teclado=mandoTeclado(doc),creditos=doc.querySelector('#creditos')
  mapa.escribir=campo=>teclado.abrir(campo)
  ventana.addEventListener('gamepadconnected',()=>{hay=true})
 
@@ -118,7 +119,7 @@ export function mando(doc,a){
   for(let i=0;i<lista.length;i++){
    const g=lista[i]
    if(!g?.connected)continue
-   if(g.mapping!=='standard'){alguno=true;continue}
+   if(!admite(g)){alguno=true;continue}
    if(g.index===activo)actual=g
    else if(!otro||!aprieta(otro)&&aprieta(g))otro=g
   }
@@ -127,7 +128,7 @@ export function mando(doc,a){
   // Si se fue el que mandaba, este cuadro queda sin mando: suelta todo y pausa aunque haya otro.
   if(!actual&&activo>=0){activo=-1;return null}
   if(otro){activo=otro.index;return otro}
-  // Uno que no es estándar no va a serlo después: se avisa una vez y no se vuelve a buscar hasta que llegue otro.
+  // Uno que no se admite no va a servir después: se avisa una vez y no se vuelve a buscar hasta que llegue otro.
   hay=false;if(alguno)raro??=true
   return null
  }

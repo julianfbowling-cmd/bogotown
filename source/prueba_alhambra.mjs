@@ -27,6 +27,8 @@ assert.ok(cierres>1300&&entradas>1000,'pocos cierres '+cierres+' o entradas '+en
 for(const c in datos.arboles)for(const [x,z] of datos.arboles[c])assert.ok(libre(x,z)>.5,'árbol en la calzada '+x+','+z)
 // Peso frente a la V8.0.65 [lejos, media, cerca].
 const antes={'-10_-10':[9975,44300,116131],'-10_-9':[9433,21229,74823],'-10_-8':[10591,20753,71655],'-10_-7':[8625,19758,82307],'-10_-6':[9019,20896,80053],'-9_-10':[8180,15175,68994],'-9_-9':[11812,26484,79287],'-9_-8':[11969,25904,78341],'-9_-7':[8822,20271,63914],'-9_-6':[10572,22364,81676],'-8_-10':[11054,23829,87923],'-8_-9':[11026,27994,74402],'-8_-8':[11349,26559,72089],'-8_-7':[8051,20509,78227],'-8_-6':[12635,28202,74745],'-7_-10':[11106,26442,84670],'-7_-9':[11816,30362,88220],'-7_-8':[11271,26351,68114],'-7_-7':[9730,23367,79396],'-7_-6':[12340,26716,81333],'-6_-10':[17732,26879,71676],'-6_-9':[17632,32488,86535],'-6_-8':[12552,24064,75083],'-6_-7':[9552,22406,73431],'-6_-6':[10773,24505,74279]}
+// Los conjuntos, las casas y el comercio de alrededor (colinaConjuntos.js) llegaron después: lo que suman va aparte.
+{const q=JSON.parse(await (await import('node:fs/promises')).readFile(new URL('./colinaConjuntos/pesoSuma.json',import.meta.url),'utf8'));for(const c in q)if(antes[c])antes[c]=antes[c].map((v,n)=>v+q[c][n])}
 let peor=[-1,-1,-1]
 for(const c in antes)for(const n of [0,1,2]){let t=0;(await construirSector(c,n)).traverse(o=>{if(o.isMesh)t+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3*(o.isInstancedMesh?o.count:1)});const r=t/antes[c][n]-1;peor[n]=max(peor[n],r);assert.ok(r<=(n===2?.2:.02),`${c} se pasó del tope a nivel ${n}: ${t}`)}
 // Cancha de polvo: sin paños opacos de pie que tapen las líneas, y con las líneas por encima del piso.

@@ -5,6 +5,7 @@ import {conRecorte,recorteBase,recortesDe} from './recortes.js'
 import {calzadasDistritales} from './operacionTM.js'
 import {calzadasFaltantes} from './recorridosTM.js'
 import {calzadasRas} from './estructurasTM.js'
+import {calzadasSoacha} from './soachaVial.js'
 import {calzadasZonas,fueraDeCalzadas} from './crucesZonas.js'
 import {sobreAdoquin} from './avenidaJimenezDatos.js'
 import {altura as alturaMDT,cargarPagina} from './relieve.js'
@@ -90,7 +91,7 @@ function preparar(){
  }
  // El tercer dato de calzadasFaltantes marca ensanches y bahías: losa sin pintura.
  // El cuarto, sólo en las zonas, es la escala del semiancho en cada punto: una losa que se ensancha frente al andén.
- const viasNuevas=[...fueraDeCalzadas([...calzadasDistritales,...calzadasFaltantes,...calzadasRas]),...calzadasZonas].map(([puntos,carriles,lisa,escalas],i,todas)=>({
+ const viasNuevas=[...fueraDeCalzadas([...calzadasDistritales,...calzadasFaltantes,...calzadasRas,...calzadasSoacha]),...calzadasZonas].map(([puntos,carriles,lisa,escalas],i,todas)=>({
   puntos,lisa,escalas,faldon:i>=todas.length-calzadasZonas.length,tramos:[[puntos.length-1,carriles,'superficie']],
  }))
  // Junto a las estaciones de la Autonorte el carril se corre hacia afuera: ahí

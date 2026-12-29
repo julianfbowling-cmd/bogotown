@@ -15,6 +15,10 @@ const {hypot,cos,sin,PI,ceil,round,floor,max,min,abs,atan2}=Math
 const vidrio='#4a5c62',hierro='#4a4c4c',concreto='#c3bfb4',blanco='#e8e7e1',LAD='ladrilloFoto',ladrillo='#b0664a'
 const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],len=(a,b)=>hypot(a[0]-b[0],a[1]-b[1])
 const celdaDe=([x,z])=>floor((x+128)/256)+'_'+floor((z+243)/256)
+const marcos=new WeakMap()
+function marcoDe(r){let c=marcos.get(r);if(!c){c=[1e9,-1e9,1e9,-1e9];for(const [x,z] of r){if(x<c[0])c[0]=x;if(x>c[1])c[1]=x;if(z<c[2])c[2]=z;if(z>c[3])c[3]=z}marcos.set(r,c)}return c}
+/** Para quedarse sólo con los polígonos que tocan una cuadra. Al abrirla, sus árboles se comparaban con los de toda la localidad. */
+export function cercaDe(id,m=20){const [i,j]=id.split('_').map(Number),a=i*256-128-m,b=i*256+128+m,c=j*256-243-m,d=j*256+13+m;return r=>{const q=marcoDe(r);return q[0]<=b&&q[1]>=a&&q[2]<=d&&q[3]>=c}}
 export function dentro(r,x,z){
  let d=false
  for(let i=0,j=r.length-1;i<r.length;j=i++){const [a,b]=r[i],[c,e]=r[j];if((b>z)!==(e>z)&&x<(c-a)*(z-b)/(e-b)+a)d=!d}

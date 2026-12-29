@@ -194,7 +194,7 @@ def entre(w,v):
 
 # ---------------------------------------------------------------- servicios del GTFS
 ALIAS={'90004':9000,'90007':3011,'90008':9005,'90009':5010,'90010':5009,'90011':5008,'90012':9118,'90013':11007,'90014':11006,'90015':11008,'90016':11009,'4004':4100}
-FUERA={7503:'C.C. Santafé - Terreros',7504:'San Mateo',7505:'La Despensa',7506:'León XIII',10009:'Museo Nacional'}
+FUERA={10009:'Museo Nacional'}
 def servicios():
     from inventario import xy
     z=zipfile.ZipFile(DATOS/'gtfs/g.zip')
@@ -212,7 +212,7 @@ def servicios():
 # Dos estaciones enlazadas por túnel comparten nodo en el GTFS.
 GEMELAS={7111:12003,9110:14003}
 def aparte():
-    """Paradas sin planta: Museo Nacional (subterránea) y Soacha, fuera del mapa."""
+    """Paradas sin planta: Museo Nacional, subterránea."""
     for f in REF['estaciones']:
         if f['id'] not in FUERA: continue
         for x,z,a in f['paradas']:

@@ -161,7 +161,7 @@ export function material(T,{sombraNubesGLSL,aireSimpleGLSL,uniformes,arbol=0,rad
     }
     gl_FragColor=vec4(aireSimple(color,distancia),1.);
     // El mismo oscurecido de las copas de ladera que lleva la cercana (render.js).
-    if(arbol>.5)gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(vec3(.098,.165,.135),vec3(.041,.049,.069),noche),smoothstep(140.,365.,distancia)*luzV.x*(1.-ortoHay));
+    if(arbol>.5)gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(vec3(.040,.064,.018),vec3(.0016,.0029,.0015),noche),smoothstep(140.,365.,distancia)*luzV.x*(1.-ortoHay));
    }`})
 }
 // Reunir en búferes las piezas de un bloque. `teselas` son [desde, cuántas, caja] sobre el orden ya dado.

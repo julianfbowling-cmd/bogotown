@@ -29,8 +29,9 @@ const RADIO=mobile?52:72,RADIO_PARQUE=mobile?40:56
 // las de buzo o chaqueta liviana y tenis.
 const PERSONAS=mobile?['hombre17','mujer07','mujer14']:
  ['hombre17','mujer04','hombre04','mujer08','hombre12','mujer14','hombre07','mujer07']
-// Parque de la 93 (con sus andenes) y El Virrey, plano local en metros.
-const PARQUES=[[358,548,-234,-138],[-522,1160,425,547]]
+// Parque de la 93 (con sus andenes), El Virrey, el Simón Bolívar y la Virgilio Barco, plano local en metros.
+// Timiza y Villa del Río, en Kennedy.
+const PARQUES=[[358,548,-234,-138],[-522,1160,425,547],[-6860,-6280,11560,12240],[-7010,-6640,12500,12790],[-3440,-2690,3420,4420],[-2640,-2300,3700,4110]]
 const enParque=(x,z)=>PARQUES.some(([a,b,c,d])=>x>a&&x<b&&z>c&&z<d)
 
 // ---------- Rutas de trote ----------

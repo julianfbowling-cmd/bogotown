@@ -6,6 +6,7 @@
 // materiales compartidos, más un único material nuevo de teja de barro.
 import {conjuntoDe} from './sedes.js'
 import {altura} from './relieve.js'
+import {aviso,entrada,geranios,huesped,localesDe,placaCalle,placasEn,vitrina} from './candelariaComercio.js'
 const {abs,min,max,floor,ceil,round,hypot,sqrt,PI,sin}=Math
 
 // Piezas singulares de otros frentes (sobre todo `hitos`, centroHitos.js).
@@ -38,7 +39,9 @@ export const excluidosIds=new Set([2220623414,2220856880,2220619312,2220631563,2
  1206915163,1778507772,1443185531,211509797,1010847897,2113481379,1725094913,695383515,1323566001,1474177152,1423203290,1429183064,413919824,2221061735,2221061736,2221061737,
  2220623388,2220623389,2220848668,2220848670,2220848671,
  // Teatros y sus vecinos (teatrosHistorico.js).
- 2220631574,2220856832,2220856835,962823925,56652602])
+ 2220631574,2220856832,2220856835,962823925,56652602,
+ // Iglesias de Egipto y de Belén (candelariaIglesias.js) y Bomberos (candelariaEdificios.js).
+ 1519445681,2221065810,2221274882])
 export const region={x0:1860,x1:2720,z0:8525,z1:9425}
 // La Calle 12F, de la Carrera 4 a la 1, queda por fuera de la región: sólo las casas que dan a ella.
 const eje12F=[[2216,8379],[2273,8381],[2377,8384],[2399,8383],[2432,8392],[2483,8402]]
@@ -47,6 +50,8 @@ const a12F=(x,z)=>min(...eje12F.slice(1).map(([c,e],i)=>{
  return hypot(a+u*t-x,b+v*t-z)
 }))
 const en12F=(x,z)=>x>2212&&x<2486&&z<8425&&a12F(x,z)<26
+// Calles 12D y 12D Bis entre las Carreras 4 y 1: casas bajas; los edificios altos de esa franja siguen siendo los comunes.
+const en12D=(x,z,p)=>p<4&&x>2170&&x<2452&&z>=8425&&z<=8525
 // Casas vistas en foto junto al Externado: color, tipo y balcón.
 const retoques={
  // Bienestar Universitario y su vecina, frente a la portería.
@@ -58,6 +63,23 @@ const retoques={
  1736049403:{tipo:'colonial',balcon:'ventanas',muro:'#ECD79B',zocalo:'#A08A5E',carp:'#6B3A22'},
  // Curva de la Calle 12B con Carrera 1, junto a la Casa de las Mandolinas.
  404935940:{tipo:'republicana',balcon:'ninguno',muro:'#DFA446',zocalo:'#C98A1E',carp:'#2F6A4A',moldura:'#F2EEE4'},188816124:{tipo:'republicana',balcon:'ninguno',muro:'#DFA446',zocalo:'#C98A1E',carp:'#2F6A4A',moldura:'#F2EEE4'},985103715:{tipo:'colonial',balcon:'ventanas',muro:'#E3BB78',zocalo:'#22363C',carp:'#24343C'},
+ // Calle 10 entre las Carreras 3 y 2: piedra abajo y balcón oscuro largo; enfrente, crema, rojo y azul.
+ 2221061689:{tipo:'colonial',balcon:'corrido',muro:'#F1EFE8',zocalo:'#C2AE88',carp:'#23292B',hz:1.25},2221061637:{muro:'#EAD9A0',zocalo:'#7A4A33',carp:'#6A4028'},2221061636:{tipo:'republicana',balcon:'todos',muro:'#EFE6CF',zocalo:'#D8C9A4',carp:'#7A3322'},2221061634:{muro:'#BB4A3E',zocalo:'#7E2E28',carp:'#F0E8D8'},2221061633:{muro:'#D3DDE0',zocalo:'#3E5E7E',carp:'#33506E'},
+ // Calle 11 entre las Carreras 4 y 2.
+ 2220852745:{muro:'#C08A6C',zocalo:'#77726a',carp:'#4A2E1F',ladrillo:true},2220852747:{muro:'#CC8450',zocalo:'#7A3322',carp:'#4A2E1F'},580777710:{muro:'#C98662',zocalo:'#9A8C78',carp:'#3A342E',ladrillo:true},1348210052:{muro:'#D8C48E',zocalo:'#8E8068',carp:'#4A2E1F'},175933870:{muro:'#F0F0EC',zocalo:'#8A8F90',carp:'#2C3032'},414441043:{muro:'#D6B768',zocalo:'#A88A48',carp:'#31507A'},1066007489:{muro:'#D6B768',zocalo:'#A88A48',carp:'#31507A'},2221061652:{muro:'#F1EFE8',zocalo:'#5A3526',carp:'#5A3526'},
+ // Calle 12: la casa rosada de molduras blancas, y arriba las blancas de balcón negro.
+ '2220852780_17':{muro:'#CE8478',moldura:'#F2EEE4',zocalo:'#CFC7BA',carp:'#9A6A3A',ladrillo:false},'2220852780_26':{muro:'#CE8478',moldura:'#F2EEE4',zocalo:'#CFC7BA',carp:'#9A6A3A',ladrillo:false},
+ 807460467:{balcon:'todos',muro:'#E9EDEE',zocalo:'#C9B48A',carp:'#23292B'},1292621822:{balcon:'centro',muro:'#E9EDEE',zocalo:'#C9B48A',carp:'#23292B'},141724901:{muro:'#DDB590',zocalo:'#9A7A62',carp:'#4A3A30'},1276496189:{muro:'#DDD0AC',zocalo:'#B8AA88',carp:'#3A342E'},121931024:{balcon:'ventanas',muro:'#EEF0EC',zocalo:'#2B3B34',carp:'#26352F'},866015756:{muro:'#B8764C',zocalo:'#6A4632',carp:'#4A2E1F'},
+ // Calle 12B: piedra arenisca de arcos abajo de la Cuarta y el curvo ocre de la Tercera.
+ 2220848718:{balcon:'todos',tipo:'republicana',muro:'#D5C1A3',moldura:'#C2AE8E',zocalo:'#B29E7E',carp:'#4A2E1F'},2220848717:{muro:'#D0B692',moldura:'#C2AE8E',zocalo:'#B29E7E',carp:'#4A2E1F'},1159262320:{muro:'#CB8C3E',zocalo:'#7E5A40',carp:'#4A3A30',ladrillo:false},277481957:{muro:'#C4BDB0',zocalo:'#7A3A34',carp:'#4A3A34'},
+ // Calle 12C: blanca de piedra en la esquina de la Quinta; roja de molduras blancas, amarilla y verde claro bajando a la Tercera.
+ 2220848733:{muro:'#EFEDE6',zocalo:'#C8B28A',carp:'#4A2E1F',moldura:'#DEDAD0'},2220848741:{tipo:'republicana',balcon:'ninguno',muro:'#A3443A',moldura:'#EFEDE8',zocalo:'#8E3A30',carp:'#E9E8E2'},2220848740:{muro:'#DDAE3A',zocalo:'#8A3E30',carp:'#6A3A28'},2220848755:{muro:'#D3DFB8',zocalo:'#55704F',carp:'#465A40'},
+ // Calle 9 entre las Carreras 4 y 3.
+ 2220856899:{muro:'#F3F3F0',zocalo:'#24352D',carp:'#262C2A'},2220856898:{muro:'#E0B04A',zocalo:'#35588E',carp:'#4A3A30'},2220856897:{muro:'#E0B04A',zocalo:'#35588E',carp:'#4A3A30'},2220856919:{muro:'#CB5642',zocalo:'#2F4A3B',carp:'#2A3430'},2220856921:{muro:'#CB5642',zocalo:'#2F4A3B',carp:'#2A3430'},2220856922:{tipo:'republicana',muro:'#C05A60',moldura:'#EFEADF',zocalo:'#8E3A40',carp:'#4A2E2A'},2220856923:{tipo:'republicana',muro:'#C05A60',moldura:'#EFEADF',zocalo:'#8E3A40',carp:'#4A2E2A'},
+ // Carrera 2 desde la Calle 11: amarilla de zócalo ladrillo con marcos blancos, naranja y azul.
+ 2221061654:{muro:'#E0AE3E',zocalo:'#9A4A38',carp:'#E9E8E2'},2221061655:{muro:'#D98A5A',zocalo:'#8E4634',carp:'#4A2E1F'},2221061656:{muro:'#7FA6B2',zocalo:'#3F6272',carp:'#2C4654'},
+ // Esquina de la Calle 10 con Carrera 4: blanca de balcón de madera que voltea.
+ 2220856886:{tipo:'colonial',balcon:'corrido',muro:'#F1EAD4',zocalo:'#D9C592',carp:'#4A2E1F'},2220856848:{muro:'#CDBF9C',zocalo:'#8E7E62',carp:'#4A3A30'},2220856856:{muro:'#C9743F',zocalo:'#7A3322',carp:'#4A2E1F'},
  // Calle 11, bajando del Edificio D.
  1298522313:{tipo:'colonial',balcon:'ventanas',muro:'#EEF0EE',zocalo:'#B8324A',carp:'#2C2523'},740373009:{muro:'#E2C98C',zocalo:'#2F5A4A',carp:'#8A5A2C'},1937596545:{muro:'#E2C98C',zocalo:'#2F5A4A',carp:'#8A5A2C'}
 }
@@ -65,24 +87,24 @@ export const celdasTejido=['9_33','10_33','7_34','7_35','7_36','7_37','8_34','8_
 
 // Inicio de predios generados por source/tejido_candelaria.mjs
 const tabla={
- '9_33':'3p4djg 3rloa7 3z5j44 6q1p3u 7ufvr5 8wqbol 994srl a1kgle aj9qsl cdgq5b ctxjfw m955qm mvrzg0 ona5lh rdxjkc tg7oz2 uuopdw v6w1e8 v7nh37 y7liau yd2fsx',
- '10_33':'24m281 8b0mtb jjvorn xftgf7 zami3q',
- '7_34':'10q3nz2 10q3nzi 10q3nzl 10q3nzn 10q3nzq',
+ '9_33':'13bbgd 2qb128 31qg7u 3l81b0 3p4djg 3rloa7 3z5j44 5bk403 6q1p3u 7ufvr5 8wqbol 994srl 9qrnlh 9ycpod a1kgle aj9qsl aq9s7o ates9e bh19q3 cdgq5b ctxjfw eb05va f040n0 fnkw3y gapl8r iqg493 jwsote lcrmjs lv6hq7 m955qm mbya12 mvrzg0 no72hq nrwotl ona5lh phdv8z plj0n1 rdxjkc s3dbw4 shn3dy sn50lg tbzgnt tg7oz2 ujigek uuopdw v6w1e8 v7nh37 vuk439 xj3brp y7liau yd2fsx ygiwgo yp30v2 z2edhl z5emq1 zfc8ue',
+ '10_33':'24m281 5gcilw 786s04 8b0mtb alti36 b0rku7 gf3mgw jjvorn m2a9y5 xftgf7 zami3q',
+ '7_34':'10q3nz2 10q3nzi 10q3nzl 10q3nzn',
  '7_35':'10q3r49 10q3r4a 10q3r4v 10q3r4w 10q3r4x 10q3r4y 10q3r4z 10q3r5j 10q3r5k 10q3r5s 10q3r5v 10q3r5w 10q3r5x 10q3r5y 10q3r5z',
- '7_36':'10q3ua0 10q3ua2 10q3uae 10q3uag 10q3uah 10q3uaj 10q3uak 10q3ual 10q3uam',
+ '7_36':'10q3ua0 10q3ua2 10q3uag 10q3uah 10q3uaj 10q3uak 10q3ual 10q3uam',
  '7_37':'10q3xg6 10q3xg7 10q3xg8 10q3xg9 10q3xga 10q3xgb 10q3xgc 10q3xgd 10q3xge 10q3xgf 10q3xgg 10q3xgh 10q3xgi',
  '8_34':'10q8hs5 10q8hs6 10q8hsg 10q8hsh 10q8hsi 10q8hsj 10q8hsl 10q8hsm 10q8hsn 10q8hso 10q8hsp 10q8hsq 10q8hsr 10q8hst 10q8hsw 10q8hsx 10q8hsy 10q8hsz 10q8ht0 10q8ht1 10q8ht2 10q8ht3 10q8ht4 10q8ht5 10q8ht6 10q8ht7 10q8ht8 10q8hta 10q8htb 10q8htc 10q8htd 10q8hte 10q8htf 10q8htg 10q8hto 10q8htp 10q8htx 10q8hty 10q8htz 10q8hu2 10q8hu3 10q8hu4 10q8hu5 10q8hu6 10q8hu7 10q8hu8 10q8hu9 10q8hua 10q8hub 10q8huc 10q8hud 10q8hue 10q8huf 10q8hug 10q8huh 10q8hui 10q8huj 10q8huk 10q8hul 10q8hus 10q8hut 10q8huu 10q8huv 10q8hv2 10q8hv3 10q8hv4 10q8hv5 10q8hv6 10q8hv7',
  '8_35':'10q8kxs 10q8kxt 10q8kxu 10q8kxv 10q8kxw 10q8kxy 10q8kxz 10q8ky0 10q8ky1 10q8ky2 10q8ky3 10q8ky4 10q8ky5 10q8ky9 10q8kya 10q8kyb 10q8kyc 10q8kyd 10q8kye 10q8kyf 10q8kyg 10q8kyh 10q8kyj 10q8kyk 10q8kyl 10q8kyn 10q8kyo 10q8kyp 10q8kyq 10q8kyr 10q8kys 10q8kyt 10q8kyu 10q8kyv 10q8kyw 10q8kyx 10q8kyy 10q8kyz 10q8kz0 10q8kz5 10q8kz6 10q8kzc 10q8kzd 10q8kze 10q8kzf 10q8kzg 10q8kzh 10q8kzi 10q8kzj 10q8kzk 10q8kzl 10q8kzm 10q8kzn 10q8kzo 10q8kzp 10q8kzq 10q8kzr 10q8kzu 10q8kzv 10q8kzw 10q8kzx 10q8kzy 10q8kzz',
  '8_36':'10q8o3l 10q8o3m 10q8o3o 10q8o3p 10q8o3q 10q8o3r 10q8o3s 10q8o3t 10q8o3u 10q8o3v 10q8o3w 10q8o3x 10q8o3y 10q8o3z 10q8o40 10q8o41 10q8o43 10q8o46 10q8o47 10q8o48 10q8o49 10q8o4a 10q8o4b 10q8o4c 10q8o4d 10q8o4e 10q8o4f 10q8o4g 10q8o4h 10q8o4i 10q8o4j 10q8o4k 10q8o4l 10q8o4m 10q8o4n 10q8o4o 10q8o4p 10q8o4q 10q8o4r 10q8o4s 10q8o4t 10q8o4u 10q8o4v 10q8o4x 10q8o4y 10q8o4z 10q8o50 10q8o51 10q8o52 10q8o53 10q8o54 10q8o55 10q8o56 10q8o57 10q8o58 10q8o59 10q8o5a 10q8o5b 10q8o5c 10q8o5d 10q8o5e 10q8o5f 10q8o5g 10q8o5h 10q8o5i 10q8o5j 10q8o5k 10q8o5l 10q8o5m 10q8o5n 10q8o5o 10q8o5p 10q8o5q 10q8o5r 10q8o5s 10q8o5t 10q8o5u 10q8o5v 10q8o5w 10q8o5x 10q8o5y 10q8o5z 10q8o60 10q8o61 10q8o62 10q8o63 10q8o64 10q8o65 10q8o66 10q8o67 10q8o68',
  '8_37':'10q8r9c 10q8r9d 10q8r9e 10q8r9f 10q8r9g 10q8r9h 10q8r9i 10q8r9j 10q8r9k 10q8r9l 10q8r9m 10q8r9n 10q8r9o 10q8r9p 10q8r9q 10q8r9r 10q8r9s 10q8r9t 10q8r9u 10q8r9v 10q8r9w 10q8r9x 10q8r9y 10q8r9z 10q8ra0 10q8ra1 10q8ra5 10q8ra6 10q8ra7 10q8ra8 10q8ra9 10q8raa 10q8rab 10q8rai 10q8raj 10q8rak 10q8ral 10q8ram 10q8ran 10q8rao 10q8rap 10q8raq 10q8rar 10q8ras 10q8rat 10q8rau 10q8rav 10q8raw 10q8rax 10q8ray 10q8raz 10q8rb0 10q8rb1 10q8rb2 10q8rb3 10q8rb4 10q8rbg 10q8rbj',
- '9_34':'lxmb 2q8gm 9p7hv b0q8p m071g 1ooc5p 1z59sr 2xr9bb 3cx2mc 3dhgqh 3hwi15 3ofw6w 3p0i7a 3zua5s 46m0dw 4l7eg5 4oh35k 4wr7sb 5fp6ul 6018lp 6bahpp 6il7gz 6y5ybj 705tmk 72h6tx 758p86 7bnkvf 7mgbks 7msyxz 80hni8 83qaht 87deuk 8ixyqw 8n7inc 9925r3 9dt7ag 9j6n99 9mjypg 9ux6f3 akiocj avmq47 awhk38 axtqgr bgcr01 bhnoka boz6zo br0v0d bwh56u bwwytf c48nn5 ck7gyd coriim ctpyff dk4d50 ebvs1x ed5p2b enonr4 eo3ehe er4s8b fg08od flxqnw h0zxzt i0091t i547vw id1lg4 ilzvao j670j4 jm6183 kqij8a l1d3gg lcw7dc lf9p7c likmlu lmbsc5 ls36qf ly74cu m6ow3u m9krxr mmxa67 mtdqp5 ne7s5c ng9k6s o3wamj obdrzs ofl8ut om5du1 oxvokv p42qpc p4mb0u pjnnb4 psn1vi q1xqz8 qb46e0 qiagsy qshduq qyvvzc rkg21r rtdezp rte165 rv5pxu rwokks s553ki sbe68n sbwxnd sjm8vb sjqas4 so579h t9u2ze thrut9 tr7mw7 ujr3cf uomxuu upjezi v0u7ps vswtu3 w6sypi w7m3ep wdnqos wf5i54 wl6ksx wmt7lu wpn34x x1bauo x83b12 xthe8s xz480a ydicej yiaywl ymevqe yqv63o z0h42c z953pa',
- '9_35':'nka7 b7n4h l5m2b xq9fe 19jkuv 1e6wcq 1jlmjx 1zhija 20lekw 2cdnmt 2frsjb 2vj724 2wqvfy 37xfkn 3nflo4 41pton 45161r 4ecr3d 4g27mp 4gic2p 4lacq8 4rxim5 4s8r03 4snyv2 58asmb 5daq7k 5o7qi1 6ewe0k 6njkeu 6uqwr7 6zjsld 737aw4 7c977s 7evun4 7i5zi2 7j7ya2 7vieqv 8hko0i 8nvkv4 8vty1g 8yhe7t 92648x 93afuo 9al4hm 9ls2y6 9se0k7 9zrmno a04g4t a5iehu ap8ugz aqbej0 ay5t9g b3q7gd bfabfv bgs0vy bjqprd bvk6p1 bwawfu c1glnx c40w1d c4o48c cbfara cc4xfl coftxe czs6kv dbvmkv dcqohf dt37w8 dwrff2 dxcehq e2044h eblq18 ee38qm egq0yk evi68q ewmnmq f3exb7 f4p4eb f5hwyh fajicj fhszbv fvkf8u fx8np1 g4odas g7x9x0 g8ksbd ggycxi grh0zu h8yn1r hhhmnw hmo8n5 hyk3tn i3dzt2 ifjwmd j1fiay j8b3kh j8hhui jd0i9y jd8y82 jfvcms jpjjov jvrxxu k62v5w koie2k kopc2g kw8mhh kx7scv l3zqrh l8zr31 ldlddq ldtl82 lib7c2 liitkx ln284l loved9 lvcugx m368pl m4ccoj maotj8 mfkolp mjepq2 mkfk5b moxioh n478k3 nnrwnv nzvwcd o0jkel p6dovk p7uddo p987fn pjvfqc pl6ons po2aux px6mt4 q6w2gk qboy8n qgv5mv rbwic0 rdhrv6 rwfpx9 scmgo2 sizlbu sofnzn svqq81 t0de9v t0hvmb tjixt2 tsn8w3 ttnyt9 u7tmwt ub54nm v4yz3z vfui4y vs8pzq vwjsdt vyctso vysx12 wc3u87 wjp2p4 wm4eeq wuowks wvcjmq xco9k4 xcwlq9 xhli2q xjwnj8 y307sw y37bg9 y4ma72 yamczy yh4rz1 yszdxs yu9yhg z50fha',
+ '9_34':'lxmb 2q8gm 9p7hv b0q8p m071g ub78q 1ooc5p 1z59sr 2xr9bb 3cx2mc 3dhgqh 3hwi15 3ofw6w 3p0i7a 3zua5s 46m0dw 4kcu8g 4l7eg5 4oh35k 4wr7sb 5awz8b 5fp6ul 5i49zl 6018lp 6bahpp 6il7gz 6tlm5w 6tn16n 6y5ybj 705tmk 72h6tx 758p86 7bnkvf 7mgbks 7msyxz 80hni8 83qaht 85j8ae 87deuk 8ixyqw 8jjdpf 8n7inc 8nuuyz 8ttjde 8v5v9g 8zi684 9925r3 9dt7ag 9ihred 9j6n99 9mjypg 9o0w8w 9ux6f3 akiocj avmq47 awhk38 axtqgr bgcr01 bhnoka boz6zo br0v0d bwh56u bwwytf bzm7ml c48nn5 ck7gyd coriim ctpyff dbg4kj dk4d50 e2ecos ebvs1x ectt7i ed5p2b enonr4 eo3ehe er4s8b fel4m2 fg08od flxqnw frrmok ggj3qf h0zxzt hryjgl i0091t i547vw i9rtv6 id1lg4 ilzvao j670j4 jm6183 k7qjni kbp06j kfi42b kqij8a kquec2 ku9exu l1d3gg l9vl7h lcw7dc lf9p7c likmlu lmbsc5 ls36qf ly74cu m0jx9r m6ow3u m9krxr mmxa67 mtdqp5 n0vpkd ne7s5c ng9k6s nqkd3y o3wamj obdrzs ofl8ut okorwn om5du1 oxvokv p42qpc p4mb0u pbit1k pjnnb4 psn1vi puxk8a pxn25n q1xqz8 qb46e0 qcsnt4 qiagsy qshduq qwlqt8 qyvvzc rkg21r rtdezp rte165 rv5pxu rwokks s553ki sbe68n sbwxnd sfd96m shaawy sjm8vb sjqas4 so579h t925nw t9u2ze thrut9 tr7mw7 txgyhd ujr3cf uomxuu upjezi v0u7ps vk596v vnv64k vswtu3 w6sypi w7m3ep wdnqos wf5i54 wl6ksx wmt7lu wn2k9d wpn34x x1bauo x4y77y x83b12 xthe8s xz480a ydicej yhr2pe yiaywl ymevqe yqv63o z0h42c z953pa',
+ '9_35':'nka7 b7n4h l5m2b 19jkuv 1e6wcq 1jlmjx 1zhija 20lekw 2cdnmt 2frsjb 2vj724 2wqvfy 37xfkn 3nflo4 41pton 45161r 4ecr3d 4g27mp 4gic2p 4lacq8 4rxim5 4s8r03 4snyv2 58asmb 5daq7k 5o7qi1 6ewe0k 6njkeu 6uqwr7 6zjsld 737aw4 7c977s 7evun4 7i5zi2 7j7ya2 7vieqv 8hko0i 8nvkv4 8vty1g 8yhe7t 92648x 93afuo 9al4hm 9ls2y6 9se0k7 9zrmno a04g4t a5iehu ap8ugz aqbej0 ay5t9g b3q7gd bfabfv bgs0vy bjqprd bvk6p1 bwawfu c1glnx c40w1d c4o48c cbfara cc4xfl coftxe czs6kv dbvmkv dcqohf dt37w8 dwrff2 dxcehq e2044h eblq18 ee38qm egq0yk evi68q ewmnmq f3exb7 f4p4eb f5hwyh fajicj fhszbv fvkf8u g4odas g7x9x0 g8ksbd ggycxi grh0zu h8yn1r hhhmnw hmo8n5 hyk3tn i3dzt2 ifjwmd j1fiay j8b3kh j8hhui jd0i9y jd8y82 jfvcms jpjjov jvrxxu k62v5w koie2k kopc2g kw8mhh kx7scv l3zqrh l8zr31 ldlddq ldtl82 lib7c2 liitkx ln284l loved9 lvcugx m368pl m4ccoj maotj8 mfkolp mjepq2 mkfk5b moxioh n478k3 nnrwnv nzvwcd o0jkel p6dovk p7uddo p987fn pjvfqc pl6ons po2aux px6mt4 q6w2gk qboy8n qgv5mv rbwic0 rdhrv6 rwfpx9 scmgo2 sizlbu sofnzn svqq81 t0de9v t0hvmb tjixt2 tsn8w3 ttnyt9 u7tmwt ub54nm v4yz3z vfui4y vs8pzq vwjsdt vyctso vysx12 wc3u87 wjp2p4 wm4eeq wuowks wvcjmq xco9k4 xcwlq9 xhli2q xjwnj8 y307sw y37bg9 y4ma72 yamczy yh4rz1 yszdxs yu9yhg z50fha',
  '9_36':'10qd24g 10qd24h 10qd24i 10qd24j 10qd24k 10qd24l 10qd24m 10qd24n 10qd24o 10qd24p 10qd24q 10qd24r 10qd24s 10qd24t 10qd24u 10qd24v 10qd24w 10qd24x 10qd24y 10qd24z 10qd250 10qd251 10qd252 10qd253 10qd254 10qd255 10qd256 10qd257 10qd258 10qd259 10qd25a 10qd25b 10qd25c 10qd25d 10qd25e 10qd25f 10qd25g 10qd25h 10qd25i 10qd25j 10qd25k 10qd25l 10qd25m 10qd25n 10qd25o 10qd25p 10qd25q 10qd25r 10qd25s 10qd25t 10qd25u 10qd25v 10qd25w 10qd25x 10qd25y 10qd25z 10qd260 10qd261 10qd262 10qd263 10qd264 10qd265 10qd266 10qd267 10qd268 10qd269 10qd26a 10qd26b 10qd26c 10qd26d 10qd26e 10qd26f 10qd26g 10qd26h 10qd26i 10qd26j 10qd26k 10qd26l 10qd26m 10qd26n 10qd26o 10qd26p 10qd26q 10qd26r 10qd26s 10qd26t 10qd26u 10qd26v 10qd26w 10qd26x 10qd26y 10qd26z 10qd270 10qd271 10qd272 10qd273 10qd274 10qd275 10qd276 10qd277 10qd278 10qd279 10qd27a 10qd27e 10qd27f 10qd27g 10qd27h 10qd27i 10qd27j 10qd27k 10qd27l 10qd27m 10qd27n 10qd27o 10qd27p 10qd27q 10qd27r 10qd27s 10qd27t 10qd27u 10qd27v 10qd27w 10qd27x 10qd27y 10qd27z 10qd280 10qd281 10qd282 10qd283 10qd284 10qd285 10qd286 10qd287 10qd288 10qd289 10qd28a 10qd28b 10qd28c 10qd28d 10qd28e 10qd28f 10qd28g 10qd28h 10qd28i 10qd28j 10qd28k 10qd28l 10qd28m 10qd28n 10qd28o 10qd28p 10qd28q 10qd28r 10qd28s 10qd28t 10qd28u 10qd28v 10qd28w 10qd28x 10qd28y 10qd28z 10qd290 10qd291 10qd292 10qd293 10qd294 10qd295 10qd296 10qd297',
  '9_37':'10qd5a8 10qd5a9 10qd5aa 10qd5ab 10qd5ac 10qd5ad 10qd5ae 10qd5af 10qd5ag 10qd5ah 10qd5ai 10qd5aj 10qd5ak 10qd5al 10qd5am 10qd5an 10qd5ao 10qd5ap 10qd5aq 10qd5ar 10qd5as 10qd5at 10qd5au 10qd5av 10qd5aw 10qd5ax 10qd5ay 10qd5az 10qd5b0 10qd5b1 10qd5b2 10qd5b3 10qd5b4 10qd5b5 10qd5b6 10qd5b7 10qd5b8 10qd5b9 10qd5ba 10qd5bb 10qd5bc 10qd5bd 10qd5be 10qd5bf 10qd5bg 10qd5bh 10qd5bi 10qd5bj 10qd5bk 10qd5bl 10qd5bm 10qd5bn 10qd5bo 10qd5bp 10qd5bq 10qd5br 10qd5bs 10qd5bt 10qd5bu 10qd5bv 10qd5c0 10qd5c1 10qd5c2 10qd5c3 10qd5c4 10qd5c5 10qd5c6 10qd5c7 10qd5c8 10qd5c9 10qd5ca 10qd5cb 10qd5cc 10qd5cd 10qd5ce 10qd5cf 10qd5cg 10qd5cm 10qd5cn 10qd5co 10qd5cp 10qd5cz 10qd5d0 10qd5d1 10qd5d2 10qd5d3 10qd5d4 10qd5d5 10qd5d6 10qd5d7 10qd5d8 10qd5d9 10qd5da 10qd5db 10qd5dc 10qd5dd 10qd5de 10qd5df 10qd5dg 10qd5dh 10qd5di 10qd5dj 10qd5dm 10qd5er 10qd5es 10qd5et 10qd5eu 10qd5ev 10qd5ew 10qd5ex 10qd5ey 10qd5ez 10qd5f0 10qd5f1 10qd5f2 10qd5f3 10qd5f4 10qd5f5 10qd5f6 10qd5f7 10qd5f8 10qd5f9 10qd5fa 10qd5fb 10qd5fc 10qd5fd 10qd5fe 10qd5ff 10qd5fg 10qd5fh 10qd5fi 10qd5g3 10qd5g4 10qd5g5 10qd5g6 10qd5g7 10qd5g8 10qd5g9 10qd5ga 10qd5gb 10qd5gc 10qd5gd 10qd5ge 10qd5gf 10qd5gg 10qd5gh 10qd5gi 10qd5gj 10qd5gk 10qd5gl 10qd5gm 10qd5gx 10qd5gy 10qd5gz 10qd5h0 10qd5h1 10qd5h2 10qd5h3 10qd5h4 10qd5h5 10qd5h6 10qd5h7 10qd5h8 10qd5h9 10qd5ha 10qd5hb 10qd5hc 10qd5hd 10qd5he 10qd5hf 10qd5hg 10qd5hh 10qd5hi 10qd5hj 10qd5hk 10qd5hl 10qd5hm 10qd5hn 10qd5ho',
- '10_34':'o5kdq 26sazf 2rc652 6rg34y bwilqe d9ho6g f6c0k7 f9ove0 foc5p3 hj9nq0 iwaso3 jbk33v m1e671 n3uk98 nau49t p2ocr8 woldgp xd856q zhn0k4',
+ '10_34':'o5kdq 26sazf 2rc652 5b6i4w 6rg34y 7swi82 bwilqe d9ho6g f6c0k7 f9ove0 foc5p3 g4cr9h hj9nq0 inze7n iwaso3 jbk33v lr4otp m1e671 m88tq0 mgk9hl n3uk98 n3vitv nau49t p2ocr8 woldgp xd856q zhn0k4',
  '10_35':'jxvtm p52ht 1a4zjz 1ip21t 2moden 2t7av2 2uzb8e 2xako6 34ezgc 3bszqb 3ql3fm 3vmo9v 3ynhif 4g3ume 4k2f9s 4wrxo0 4xpwro 5a2rz8 5e216q 5iykin 5oiqeo 6a0n8u 6axiln 6g1bou 6orhx6 6p36kk 70pvuy 74ljk8 7cmt2r 7wclwt 8cuv3c 8o909m 8txac3 8w52p8 9qmu3a ai2vi1 bc0ln5 bickfa c3nugh c8srgx cnjf5u cyi2tl des3ag dflmzo dhyhhf dq4bni ev0drc g021ow g3d7i9 g3lr9u gai6w3 gt83fv hz4n3l i7vgwf idii0b jo0952 jt5ory kr0pnl lf5j9p lh3u89 lsvv6s n2sx84 n8s33u o6or62 otlbt9 owop9g p0i0kg p59z2s q1jyvs red6p1 rj9lsa rzwywy s4ahzk soasv4 splkaj sqefis t318lz uf1pno vicmca w1lf29 wdk0ql x28wir x93r5k xu3cxb y5xsue yb6n3l yvf7oj z951j4 zaw9ow',
- '10_36':'5oqdw 7rjzz gzw26 psigw zneom 14kr2e 1em0mi 1jwb3y 1plkwp 1s7ozz 1ws8k4 21vutc 25t6ok 26qib7 2mtzfs 2n7a7i 2tvp58 34ie1g 3758ol 38wyc9 3esyj0 3ng8u3 3o1n5o 3yitk7 45w931 4lxs1a 4the1g 4zkfad 5kj8la 605cts 62z74r 66faaz 66rzde 66wohr 6bstdu 6ciesk 6e3dkh 6rdp5h 71l6l2 725lql 78u29x 79dn97 79vzaj 7j01nj 7skrrz 7t0icy 7w2n1n 7zbwfa 85vcig 8gb5ps 8icluf 8jv4d7 8m53td 8ytyik 9emxtj 9hdrgb 9j4wwd 9v9vw4 a2g8f6 a4ydt7 a64epy a6k4g4 a8qz9b ahqrxt aidgi0 ak9siz annfc3 arucl7 b23ypq bbpo3i be1ph4 bgqxim cdv0u1 cgqxli cikq1i clewy8 cpxk5d crul41 cu4lds d7kxmo dhe3le dk07lg duluxo dwf5zg e1ea0z e3kz95 e565c7 ebfaxy elagbp ewzeza f587id fbdcqm fe75xj fg73mo fmyrl5 fu8mvw gb7ypg gns9ae gwb8it i4tab2 id34l6 iqv5g6 is58wl iwfrou jb0zqf jbr2wv jdxr4h jqp5iz jva1dq jz5iys k9mr9c kil3pk ko52rd kxqe84 l458ig laggl6 ld2lg1 ln3fc9 lnp32m lx2egz me1jng mq6wpg n0vqjt nzxor6 o0ml9y obrg2e okpbez olcxwg ork0e7 otnfz8 p4mzsh p63u4h p9uubj phgk1a pmw1p4 ptnfym pzhbul q2rp5y q2vwj0 q7z0qm qftouc qnxz48 qsfzqb r0xdd1 riymnm rjisd1 rxzg7i s3jomn sflcga sknoul t501sf t9hoor tuthio uq7qdy uxtyem v5tt4b vmnl0l vmouxc vxam2n w23xxr w4gmqf w67zbm wegtno wfiboj wkhe5w wmesq9 wpb05f wqqmuv xdpikz xi7rnk xv196s y1v4s1 ybakyf yfazhk ys4ymh ys7apx z0dr4b z0q98v zen8oh zgh4wv',
- '10_37':'10qhmgw 10qhmgx 10qhmgy 10qhmgz 10qhmh0 10qhmh1 10qhmh2 10qhmh3 10qhmh6 10qhmh7 10qhmh8 10qhmh9 10qhmha 10qhmhb 10qhmhc 10qhmhd 10qhmhe 10qhmhf 10qhmhg 10qhmhh 10qhmhi 10qhmhj 10qhmhk 10qhmhl 10qhmhm 10qhmhn 10qhmho 10qhmhp 10qhmhq 10qhmhr 10qhmhs 10qhmht 10qhmhu 10qhmhv 10qhmhw 10qhmhx 10qhmhy 10qhmhz 10qhmi0 10qhmi1 10qhmi2 10qhmi3 10qhmi4 10qhmi5 10qhmi6 10qhmi7 10qhmi8 10qhmi9 10qhmia 10qhmib 10qhmic 10qhmid 10qhmie 10qhmif 10qhmig 10qhmih 10qhmii 10qhmij 10qhmik 10qhmil 10qhmim 10qhmin 10qhmio 10qhmip 10qhmiq 10qhmir 10qhmis 10qhmit 10qhmiu 10qhmiv 10qhmiw 10qhmiy 10qhmiz 10qhmj0 10qhmj1 10qhmj2 10qhmj3 10qhmj4 10qhmj5 10qhmj6 10qhmj7 10qhmj8 10qhmj9 10qhmja 10qhmjb 10qhmjf 10qhmjg 10qhmjh 10qhmji 10qhmjj 10qhmjk 10qhmjl 10qhmjm 10qhmjn 10qhmjo 10qhmjp 10qhmjq 10qhmjr 10qhmju 10qhmk2 10qhmk3 10qhmk4 10qhmk5 10qhmk6 10qhmk7 10qhmk8 10qhmk9 10qhmka 10qhmkb 10qhmkc 10qhmkd 10qhmke 10qhmkf 10qhmkg 10qhmkh 10qhmki 10qhmkj 10qhmkk 10qhmkl 10qhmlh 10qhmli 10qhmlj 10qhmlk 10qhmll 10qhmlm 10qhmln 10qhmlo 10qhmlp 10qhmlq 10qhmlr 10qhmls 10qhmlt 10qhmlu 10qhmlv 10qhmlw 10qhmlx 10qhmly 10qhmlz 10qhmm0 10qhmm1 10qhmm2 10qhmm3 10qhmml 10qhmmm 10qhmmn 10qhmmo 10qhmmp 10qhmmq 10qhmmr 10qhmms 10qhmmt 10qhmmu 10qhmmv 10qhmmw 10qhmmx 10qhmmy 10qhmmz 10qhmn0 10qhmn1 10qhmn2 10qhmn3 10qhmn4 10qhmno 10qhmnp 10qhmnq 10qhmnr 10qhmns 10qhmnt 10qhmnu 10qhmnv 10qhmnw 10qhmnx 10qhmny 10qhmnz 10qhmo0 10qhmo1 10qhmo2 10qhmo3 10qhmo4 10qhmo5 10qhmo6 10qhmo7 10qhmo8 10qhmo9 10qhmoa 10qhmob 10qhmoc 10qhmod 10qhmoe 10qhmof 10qhmog 10qhmoh 10qhmoi 10qhmoj 10qhmok 10qhmol 10qhmom 10qhmon 10qhmoo 10qhmop 10qhmoq 10qhmor 10qhmos 10qhmot'
+ '10_36':'5oqdw 7rjzz gzw26 psigw zneom 14kr2e 1em0mi 1jwb3y 1plkwp 1s7ozz 1ws8k4 21vutc 25t6ok 26qib7 2mtzfs 2n7a7i 2tvp58 34ie1g 3758ol 38wyc9 3esyj0 3ng8u3 3o1n5o 3yitk7 45w931 4lxs1a 4the1g 4zkfad 5kj8la 605cts 62z74r 66faaz 66rzde 66wohr 6bstdu 6ciesk 6e3dkh 6rdp5h 71l6l2 725lql 78u29x 79dn97 79vzaj 7j01nj 7skrrz 7t0icy 7w2n1n 7zbwfa 85vcig 8gb5ps 8icluf 8jv4d7 8m53td 8ytyik 9emxtj 9hdrgb 9j4wwd 9v9vw4 a2g8f6 a4ydt7 a64epy a6k4g4 a8qz9b ahqrxt aidgi0 ak9siz annfc3 arucl7 b23ypq bbpo3i be1ph4 bgqxim cdv0u1 cgqxli cikq1i clewy8 cpxk5d crul41 cu4lds d7kxmo dhe3le dk07lg duluxo dwf5zg e1ea0z e3kz95 e565c7 ebfaxy elagbp ewzeza f587id fbdcqm fe75xj fg73mo fmyrl5 fu8mvw gb7ypg gns9ae gwb8it i4tab2 id34l6 iqv5g6 is58wl iwfrou jb0zqf jbr2wv jdxr4h jqp5iz jva1dq jz5iys k9mr9c kil3pk ko52rd kxqe84 l458ig laggl6 ld2lg1 ln3fc9 lnp32m lx2egz me1jng mq6wpg n0vqjt nzxor6 o0ml9y obrg2e okpbez olcxwg ork0e7 otnfz8 p63u4h p9uubj phgk1a pmw1p4 ptnfym pzhbul q2rp5y q2vwj0 q7z0qm qftouc qnxz48 qsfzqb r0xdd1 riymnm rjisd1 rxzg7i s3jomn sflcga sknoul t501sf t9hoor tuthio uq7qdy uxtyem v5tt4b vmnl0l vmouxc vxam2n w23xxr w4gmqf w67zbm wegtno wfiboj wkhe5w wmesq9 wpb05f wqqmuv xdpikz xi7rnk xv196s y1v4s1 ybakyf yfazhk ys4ymh ys7apx z0dr4b z0q98v zen8oh zgh4wv',
+ '10_37':'10qhmgw 10qhmgx 10qhmgy 10qhmgz 10qhmh0 10qhmh1 10qhmh2 10qhmh3 10qhmh6 10qhmh7 10qhmh8 10qhmh9 10qhmha 10qhmhb 10qhmhc 10qhmhd 10qhmhe 10qhmhf 10qhmhg 10qhmhh 10qhmhi 10qhmhj 10qhmhk 10qhmhl 10qhmhm 10qhmhn 10qhmho 10qhmhp 10qhmhq 10qhmhr 10qhmhs 10qhmht 10qhmhu 10qhmhv 10qhmhw 10qhmhx 10qhmhy 10qhmhz 10qhmi0 10qhmi1 10qhmi2 10qhmi3 10qhmi4 10qhmi5 10qhmi6 10qhmi7 10qhmi8 10qhmi9 10qhmia 10qhmib 10qhmic 10qhmid 10qhmie 10qhmif 10qhmig 10qhmih 10qhmii 10qhmij 10qhmik 10qhmil 10qhmim 10qhmin 10qhmio 10qhmip 10qhmiq 10qhmir 10qhmis 10qhmit 10qhmiu 10qhmiv 10qhmiw 10qhmiy 10qhmiz 10qhmj0 10qhmj1 10qhmj2 10qhmj3 10qhmj4 10qhmj5 10qhmj6 10qhmj7 10qhmj8 10qhmj9 10qhmja 10qhmjb 10qhmjf 10qhmjg 10qhmjh 10qhmji 10qhmjj 10qhmjk 10qhmjl 10qhmjm 10qhmjn 10qhmjo 10qhmjp 10qhmjq 10qhmjr 10qhmju 10qhmk2 10qhmk3 10qhmk4 10qhmk5 10qhmk6 10qhmk7 10qhmk8 10qhmk9 10qhmka 10qhmkb 10qhmkc 10qhmkd 10qhmke 10qhmkf 10qhmkg 10qhmkh 10qhmki 10qhmkj 10qhmkk 10qhmkl 10qhmlh 10qhmli 10qhmlj 10qhmlk 10qhmll 10qhmlm 10qhmln 10qhmlo 10qhmlp 10qhmlq 10qhmlr 10qhmls 10qhmlt 10qhmlu 10qhmlv 10qhmlw 10qhmlx 10qhmly 10qhmlz 10qhmm0 10qhmm1 10qhmm2 10qhmm3 10qhmml 10qhmmm 10qhmmn 10qhmmo 10qhmmp 10qhmmq 10qhmmr 10qhmms 10qhmmt 10qhmmu 10qhmmv 10qhmmw 10qhmmx 10qhmmy 10qhmmz 10qhmn0 10qhmn1 10qhmn2 10qhmn3 10qhmn4 10qhmno 10qhmnp 10qhmnq 10qhmnr 10qhmns 10qhmnt 10qhmnu 10qhmnv 10qhmnw 10qhmnx 10qhmny 10qhmnz 10qhmo0 10qhmo1 10qhmo3 10qhmo4 10qhmo5 10qhmo6 10qhmo7 10qhmo8 10qhmo9 10qhmoa 10qhmob 10qhmoc 10qhmod 10qhmoe 10qhmof 10qhmog 10qhmoh 10qhmoi 10qhmoj 10qhmok 10qhmol 10qhmom 10qhmon 10qhmoo 10qhmop 10qhmoq 10qhmor 10qhmos 10qhmot'
 }
 // Fin de predios generados
 
@@ -102,7 +124,7 @@ export function elegible([id,pisos,uso,ring]){
  let cx=0,cz=0
  for(const q of ring){cx+=q[0];cz+=q[1]}
  cx/=ring.length;cz/=ring.length
- if((cx<region.x0||cx>region.x1||cz<region.z0||cz>region.z1)&&!(p<4&&en12F(cx,cz)&&ring.some((q,i)=>a12F((q[0]+ring[(i+1)%ring.length][0])/2,(q[1]+ring[(i+1)%ring.length][1])/2)<7)))return false
+ if((cx<region.x0||cx>region.x1||cz<region.z0||cz>region.z1)&&!en12D(cx,cz,p)&&!(p<4&&en12F(cx,cz)&&ring.some((q,i)=>a12F((q[0]+ring[(i+1)%ring.length][0])/2,(q[1]+ring[(i+1)%ring.length][1])/2)<7)))return false
  if(p>=4&&a>12000)return false
  for(const [,x,z] of excluidos)if(dentro(ring,x,z))return false
  return true
@@ -113,14 +135,14 @@ export function elegible([id,pisos,uso,ring]){
 // por casa que toman a la vez el zócalo y toda la carpintería.
 const MURO=[
  ['#F4F1EA',30],['#F0E6CC',12],['#F3DDA8',8],['#EFE0D2',6],
- ['#D9A441',7],['#E8C34A',5],['#D9603F',5],['#E5766B',3],
+ ['#D9A441',7],['#DDBB62',5],['#D9603F',5],['#E5766B',3],
  ['#9FC6D8',4],['#2F4FA0',2],['#E9B4A6',4],['#A8C9B0',3],
- ['#CFC3D6',2],['#A9AEAC',2],['#E8833A',3]]
+ ['#CFC3D6',2],['#A9AEAC',2],['#D48A52',3]]
 const OSCURO_CASA=[
  ['#6A2F35',25],['#2F5A3B',25],['#1F4473',12],['#4A2E1F',15],
  ['#1B1F1D',8],['#7A3322',8],['#5E9C7E',4],['#8A6A2A',3]]
 // Muros oscuros o saturados: el zócalo pasa a blanco u ocre oscuro.
-const SATURADOS=new Set(['#2F4FA0','#D9603F','#E5766B','#E8833A'])
+const SATURADOS=new Set(['#2F4FA0','#D9603F','#E5766B','#D48A52'])
 const PIEDRA_ARENISCA=['#D5C1A3','#C8B28A','#BDB4A2']
 const TRANSICION=[['#E6DFD0',5],['#D9CFBC',4],['#E3D3B4',3],['#CFC7BA',3],['#C9A88A',2],['#B9BDB4',2]]
 const porPeso=(lista,r)=>{
@@ -401,10 +423,12 @@ function vestir(casa,altura,evitar){
  casa.modulo=tipo==='colonial'?2.7+r()*.6:tipo==='republicana'?2.8+r()*.4:2.6
  casa.crujia=7+r()*2
  casa.puerta=r()
- const foto=retoques[casa.id]
+ const foto=retoques[casa.id+'_'+casa.k]??retoques[casa.id]
  if(foto){
   for(const c of ['muro','zocalo','carp','moldura'])pal[c]=foto[c]??pal[c]
   if(foto.balcon)casa.balcon=foto.balcon
+  if(foto.hz)casa.hz=foto.hz
+  if('ladrillo' in foto)casa.ladrillo=foto.ladrillo
  }else if(en12F(casa.cx,casa.cz)&&tipo==='colonial'&&casa.puerta<.8){
   // Calle 12F: cal blanca con zócalo, puertas y alero verdes.
   pal.muro='#F4F1EA';pal.zocalo=pal.carp=casa.puerta<.62?'#2F5A3B':'#8A3A34'
@@ -624,21 +648,19 @@ function muroSobreTerreno(k,F,top,color,tramo,hund=.35,m=CAL){
   k.cara(p,m,color,[F.nx,0,F.nz],[ua/e,ya/e,ub/e,yb/e,ub/e,top/e,ua/e,top/e])
  }
 }
-function zocalo(k,F,hz,color,v,n){
- const terr=terrenoArista(k,F),t=max(1,ceil(F.l/(n?3:8)))
- for(let i=0;i<t;i++){
-  const ua=F.l*i/t,ub=F.l*(i+1)/t,a=terr(ua),b=terr(ub)
-  const p=[F.p(ua,a-.3,v),F.p(ub,b-.3,v),F.p(ub,b+hz,v),F.p(ua,a+hz,v)]
+// huecos: puertas donde el zócalo se interrumpe, para que no les cruce por delante.
+function zocalo(k,F,hz,color,v,n,huecos){
+ const terr=terrenoArista(k,F),paso=n?3:8,tramos=[]
+ let u=0
+ for(const [a,b] of n&&huecos?huecos.sort((p,q)=>p[0]-q[0]):[]){if(a-u>.03)tramos.push([u,a]);u=max(u,b)}
+ if(F.l-u>.03)tramos.push([u,F.l])
+ for(const [x,y] of tramos)for(let i=0,t=max(1,ceil((y-x)/paso));i<t;i++){
+  const ua=x+(y-x)*i/t,ub=x+(y-x)*(i+1)/t,a=terr(ua),b=terr(ub)
   // Salpicadura de barro abajo: el color del pie se aclara y se ensucia.
   const pie=n?mezcla(color,'#8c7c68',.35):color
-  k.cara(p,CAL,n?[pie,pie,color,color]:color,[F.nx,0,F.nz],[ua/2.5,0,ub/2.5,0,ub/2.5,.4,ua/2.5,.4])
- }
- if(n){
+  k.cara([F.p(ua,a-.3,v),F.p(ub,b-.3,v),F.p(ub,b+hz,v),F.p(ua,a+hz,v)],CAL,n?[pie,pie,color,color]:color,[F.nx,0,F.nz],[ua/2.5,0,ub/2.5,0,ub/2.5,.4,ua/2.5,.4])
   // Remate del zócalo: un filete que también sigue la pendiente.
-  for(let i=0;i<t;i++){
-   const ua=F.l*i/t,ub=F.l*(i+1)/t,a=terr(ua)+hz,b=terr(ub)+hz
-   k.cara([F.p(ua,a-.05,v+.03),F.p(ub,b-.05,v+.03),F.p(ub,b,v+.03),F.p(ua,a,v+.03)],'solid',tono(color,.85),[F.nx,0,F.nz])
-  }
+  if(n)k.cara([F.p(ua,a+hz-.05,v+.03),F.p(ub,b+hz-.05,v+.03),F.p(ub,b+hz,v+.03),F.p(ua,a+hz,v+.03)],'solid',tono(color,.85),[F.nx,0,F.nz])
  }
 }
 // Veladura gris bajo el alero, con degradado por vértice (sin material nuevo).
@@ -655,13 +677,46 @@ function repartir(L,modulo){
 }
 function fachadaColonial(k,casa,F,clase,n,ocupa){
  const {pal,base,eave}=casa,r=generador(semilla(casa.id,casa.k*97+round(F.l*10)))
- const terr=terrenoArista(k,F)
+ const terr=terrenoArista(k,F),huecos=[]
  muroSobreTerreno(k,F,eave,pal.muro,n?3:10)
  veladura(k,F,eave,pal.muro,n)
- zocalo(k,F,casa.hz,pal.zocalo,.022,n)
+ vanosColonial(k,casa,F,clase,n,ocupa,r,terr,huecos)
+ zocalo(k,F,casa.hz,pal.zocalo,.022,n,huecos)
+}
+// Negocios de un frente: a cada uno su puerta abierta y, si queda vano libre al lado, su vitrina.
+function repartirLocales(casa,F,centros,iPuerta){
+ const l=localesDe(casa.id,F);if(!l||!centros.length)return null
+ const m=new Map(),cerca=u=>centros.map((c,i)=>[abs(c-u),i]).filter(q=>!m.has(q[1])).sort((a,b)=>a[0]-b[0]).map(q=>q[1])
+ for(const q of l){
+  if(q.puerta){const i=iPuerta>=0&&!m.has(iPuerta)?iPuerta:cerca(q.u)[0];if(i!==undefined)m.set(i,{q,clase:'puerta',i});continue}
+  const libres=cerca(q.u),otros=libres.filter(i=>i!==iPuerta),i=(otros.length>1?otros:libres)[0];if(i===undefined)continue
+  m.set(i,{q,clase:'entrada',i})
+  const v=[i+1,i-1].find(j=>j>=0&&j<centros.length&&!m.has(j)&&(j!==iPuerta||centros.length<3));if(v!==undefined)m.set(v,{q,clase:'vitrina',i:v})
+ }
+ return m
+}
+// Dibuja lo que le tocó a un vano. tope: hasta dónde hay muro libre para el aviso. Devuelve si lo usó.
+function local(k,casa,F,uc,terr,tope,n,ocupa,huecos,e,paso){
+ const {q,clase}=e,lado=q.u>uc?1:-1
+ if(clase==='vitrina'){
+  const w=min(F.l-.5,paso-.75,1.95),y0=max(terr(uc-w/2),terr(uc+w/2))+.62,h=min(1.8,tope-.35-y0);if(h<.8||w<.7)return false
+  huecos.push([uc-w/2-.1,uc+w/2+.1]);vitrina(k,F,uc,y0,w,h,n,casa,ocupa,q);return true
+ }
+ const w=clase==='puerta'?min(F.l-.5,1.45):min(F.l-.75,paso-.95,1.7),y0=min(terr(uc-w/2),terr(uc+w/2))+.02,h=min(2.5,max(2.02,tope-y0-.66));if(w<.75||tope-y0<2)return false
+ huecos.push([uc-w/2-.11,uc+w/2+.11])
+ if(clase==='puerta')puerta(k,F,uc,y0,w,h,n,casa,ocupa,{dintel:false});else entrada(k,F,uc,y0,w,h,n,casa,ocupa,q)
+ aviso(k,F,uc,y0,w,h,n,casa,ocupa,q,tope,F.l-uc>uc?1:-1);return true
+}
+// Placas azules con el nombre de la calle.
+function placasDelFrente(k,casa,F,y,n){if(n===2)for(const [u,a,b] of placasEn(casa.id,F)??[])placaCalle(k,F,u,y,a,b)}
+function vanosColonial(k,casa,F,clase,n,ocupa,r,terr,huecos){
+ const {pal,base,eave}=casa,saliente=casa.balcon!=='ventanas'&&clase==='principal'
+ const muroLibre=casa.pisos===2?base+casa.h1+(saliente?-.5:.62):eave-.34
+ placasDelFrente(k,casa,F,casa.pisos===2?base+casa.h1-.42:eave-1.05,n)
  if(clase==='esquina'){
-  const w=min(1.15,F.l-.2),y0=min(terr(F.l/2-w/2),terr(F.l/2+w/2))
-  puerta(k,F,F.l/2,y0,w,min(2.55,eave-y0-(casa.pisos===2?eave-base-casa.h1+.45:.7)),n,casa,ocupa)
+  const w=min(1.15,F.l-.2),y0=min(terr(F.l/2-w/2),terr(F.l/2+w/2)),q=localesDe(casa.id,F)?.[0]
+  if(q&&local(k,casa,F,F.l/2,terr,muroLibre,n,ocupa,huecos,{q,clase:q.puerta?'puerta':'entrada'},F.l+.2))return
+  huecos.push([F.l/2-w/2-.11,F.l/2+w/2+.11]);puerta(k,F,F.l/2,y0,w,min(2.55,eave-y0-(casa.pisos===2?eave-base-casa.h1+.45:.7)),n,casa,ocupa)
   return
  }
  const centros=repartir(F.l,casa.modulo)
@@ -671,15 +726,18 @@ function fachadaColonial(k,casa,F,clase,n,ocupa){
   const nb=centros.length
   iPuerta=nb===1?0:nb===2?(casa.puerta<.5?0:1):1+floor(casa.puerta*(nb-2))
  }else if(F.l>6&&r()<.35)iPuerta=centros.length-1
- const techo1=casa.pisos===2?base+casa.h1-.45:eave-.55
+ const techo1=casa.pisos===2?base+casa.h1-.45:eave-.55,locales=repartirLocales(casa,F,centros,iPuerta),paso=F.l/centros.length
  const tipoVentana=r()
  for(let i=0;i<centros.length;i++){
-  const uc=centros[i]
+  const uc=centros[i],e=locales?.get(i)
+  if(e?.q.oficio==='hostal'&&e.clase==='puerta'&&e.q.color%2===0)for(let j=0;j<centros.length;j++)huesped(k,F,(j+.5)*paso+.78,(j+1.5)*paso-.78,base+casa.hz,(casa.pisos===2?casa.h1:casa.alero-.6)-casa.hz-.3,j<centros.length-1?n:0,e.q)
+  if(e&&local(k,casa,F,uc,terr,muroLibre,n,ocupa,huecos,e,paso))continue
   if(i===iPuerta){
    // Portón de casa principal o puerta corriente (guía §1.3).
    const porton=casa.puerta>.6
    const w=min(F.l-.5,porton?1.6+r()*.6:.95+r()*.25),y0=min(terr(uc-w/2),terr(uc+w/2))+.02
    puerta(k,F,uc,y0,w,min(porton?2.8+r()*.4:2.4+r()*.2,techo1-y0),n,casa,ocupa,{portada:casa.portada,piedra:true,dintel:true})
+   huecos.push([uc-w/2-(casa.portada?.34:.11),uc+w/2+(casa.portada?.34:.11)])
   }else{
    const w=min(F.l-.4,1.1+r()*.2),y0=max(terr(uc-w/2),terr(uc+w/2))+max(casa.hz+.15,1.05)
    const h=min(1.8+r()*.2,techo1-y0)
@@ -692,6 +750,7 @@ function fachadaColonial(k,casa,F,clase,n,ocupa){
  if(corrido){
   const ua=max(.3,centros[0]-.8),ub=min(F.l-.3,centros[centros.length-1]+.8)
   balconCorrido(k,F,ua,ub,y2,tope,n,casa,ocupa)
+  if(n===2&&r()<.5)for(let i=0,m=max(1,floor((ub-ua)/2.4));i<m;i++){const u=ua+(ub-ua)*(i+.5)/m;geranios(k,F,u-.42,u+.42,y2+.72,.78,casa.id+i)}
  }
  for(let i=0;i<centros.length;i++){
   const uc=centros[i]
@@ -708,11 +767,16 @@ function fachadaColonial(k,casa,F,clase,n,ocupa){
 }
 function fachadaRepublicana(k,casa,F,clase,n,ocupa){
  const {pal,base,eave,pisos,tipo}=casa,r=generador(semilla(casa.id,casa.k*89+round(F.l*10)))
- const terr=terrenoArista(k,F),top=eave+casa.parapeto
+ const terr=terrenoArista(k,F),top=eave+casa.parapeto,huecos=[]
  muroSobreTerreno(k,F,top,pal.muro,n?3:10,.35,casa.ladrillo?'brick':CAL)
  veladura(k,F,eave-.56,pal.muro,n)
- zocalo(k,F,casa.hz,pal.zocalo,.045,n)
- const sobrio=tipo==='sobrio'
+ const sobrio=tipo==='sobrio',muroLibre=base+(pisos>1?casa.h1-.3:casa.alero-.62)
+ placasDelFrente(k,casa,F,muroLibre-.34,n)
+ vanosRepublicana(k,casa,F,clase,n,ocupa,r,terr,huecos,top,sobrio,muroLibre)
+ zocalo(k,F,casa.hz,pal.zocalo,.045,n,huecos)
+}
+function vanosRepublicana(k,casa,F,clase,n,ocupa,r,terr,huecos,top,sobrio,muroLibre){
+ const {pal,base,eave,pisos}=casa
  // Cornisa, parapeto y su remate.
  if(n)caja(k,F,0,F.l,eave-.38,eave,0,sobrio?.14:.3,CAL,pal.moldura)
  else panel(k,F,0,F.l,eave-.38,eave,.05,CAL,pal.moldura)
@@ -723,8 +787,9 @@ function fachadaRepublicana(k,casa,F,clase,n,ocupa){
   k.cara([F.p(F.l,eave,-.22),F.p(0,eave,-.22),F.p(0,top-.1,-.22),F.p(F.l,top-.1,-.22)],CAL,pal.lateral,[-F.nx,0,-F.nz])
  }
  if(clase==='esquina'){
-  const w=min(1.2,F.l-.2),y0=min(terr(F.l/2-w/2),terr(F.l/2+w/2))
-  puerta(k,F,F.l/2,y0,w,min(2.8,base+casa.h1-.5-y0),n,casa,ocupa)
+  const w=min(1.2,F.l-.2),y0=min(terr(F.l/2-w/2),terr(F.l/2+w/2)),q=localesDe(casa.id,F)?.[0]
+  if(q&&local(k,casa,F,F.l/2,terr,muroLibre,n,ocupa,huecos,{q,clase:q.puerta?'puerta':'entrada'},F.l+.2))return
+  huecos.push([F.l/2-w/2-.11,F.l/2+w/2+.11]);puerta(k,F,F.l/2,y0,w,min(2.8,base+casa.h1-.5-y0),n,casa,ocupa)
   return
  }
  const centros=repartir(F.l,casa.modulo)
@@ -734,8 +799,8 @@ function fachadaRepublicana(k,casa,F,clase,n,ocupa){
  if(n&&!sobrio){
   for(let i=0;i<=nb;i++){
    const u=min(F.l-.22,max(.22,i*F.l/nb))
-   if(n===2)caja(k,F,u-.2,u+.2,base+casa.hz-.1,eave-.56,0,.07,CAL,pal.moldura)
-   else panel(k,F,u-.2,u+.2,base+casa.hz-.1,eave-.56,.07,CAL,pal.moldura)
+   if(n===2)caja(k,F,u-.2,u+.2,terr(u)+casa.hz-.04,eave-.56,0,.07,CAL,pal.moldura)
+   else panel(k,F,u-.2,u+.2,terr(u)+casa.hz-.04,eave-.56,.07,CAL,pal.moldura)
   }
   for(let j=1;j<pisos;j++){
    const y=base+casa.h1+casa.hp*(j-1)-.08
@@ -751,12 +816,14 @@ function fachadaRepublicana(k,casa,F,clase,n,ocupa){
  const medio=(nb-1)/2
  const iPuerta=clase==='principal'?(nb%2?medio:floor(medio)):(F.l>6&&r()<.3?nb-1:-1)
  const techo1=base+(pisos>1?casa.h1:casa.alero)-.6
- const comercio=sobrio&&clase==='principal'
+ const comercio=sobrio&&clase==='principal',locales=repartirLocales(casa,F,centros,iPuerta)
  for(let i=0;i<nb;i++){
-  const uc=centros[i]
+  const uc=centros[i],e=locales?.get(i)
+  if(e&&local(k,casa,F,uc,terr,muroLibre,n,ocupa,huecos,e,F.l/nb))continue
   if(i===iPuerta||comercio&&r()<.45){
    const w=min(F.l-.5,sobrio?1.6:1.3+r()*.2),y0=min(terr(uc-w/2),terr(uc+w/2))+.02
-   puerta(k,F,uc,y0,w,min(sobrio?2.5:3,techo1-y0),n,casa,ocupa,{portada:!sobrio&&i===iPuerta&&r()<.5,piedra:true})
+   const portada=!sobrio&&i===iPuerta&&r()<.5,o=portada?.34:.11
+   puerta(k,F,uc,y0,w,min(sobrio?2.5:3,techo1-y0),n,casa,ocupa,{portada,piedra:true});huecos.push([uc-w/2-o,uc+w/2+o])
   }else{
    const w=min(F.l-.4,sobrio?1.2:1.1),y0=max(terr(uc-w/2),terr(uc+w/2))+max(casa.hz+.15,.95)
    const h=min(sobrio?1.6:2.05,techo1-y0)

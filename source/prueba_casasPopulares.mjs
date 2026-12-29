@@ -56,6 +56,12 @@ try{
   assert.deepEqual([l.side,q.side,l.alphaTest,q.alphaTest],[T.DoubleSide,T.DoubleSide,.45,0])
   casas.materialesFamilia(T,mats);const real=mats['pielPopular-media']??mats.pielPopular
   assert.equal(real.customProgramCacheKey().split('-')[0],q.customProgramCacheKey().split('-')[0])
+  // Todas las láminas, con luz de noche o sin ella, llevan el mismo código que la muestra: un solo programa. Lo que cambia es `luzLamina`.
+  Object.assign(globalThis,{levels:{value:0},enVuelo:{value:0},solMovil:{instalar(){}},muros:new Set(),camposMuro:'',murosGLSL:''})
+  casas.materialesFamilia(T,mats);const codigo=m=>{const f=T.ShaderLib.phong,s={vertexShader:f.vertexShader,fragmentShader:f.fragmentShader,uniforms:{},defines:{}};m.onBeforeCompile(s,{});return [s.vertexShader+s.fragmentShader,s.uniforms.luzLamina.value]}
+  const [muestra]=codigo(l),clases={};assert.ok(muestra.includes('luzLamina<1.5'))
+  for(const k of Object.keys(mats).filter(k=>k.startsWith('carpinteria'))){const [texto,clase]=codigo(mats[k]);assert.equal(texto,muestra,'otro programa para la lámina '+k);clases[k]=clase}
+  assert.equal(clases['carpinteria-gremios'],3);assert.equal(clases['carpinteria-media'],0);assert.equal(clases.carpinteria,1)
  }
  console.log('Casas populares',{total,trianguloPorCasa:Math.round(tri/total)})
 }finally{await limpiar?.()}

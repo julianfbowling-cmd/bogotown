@@ -106,7 +106,7 @@ function frente(ctx){
   if(t==='p'){if(D()<.62&&aire>.3)poner(D()<.45?'la_med':'m0',e.e+aire/2,max(y,a(e.e+aire/2))+1.0,o,min(.6,aire-.06),.5);if(la.obrera)losa(e.s-.1,e.e+.1,y+h,.1,.06,col(la.zocalo))}
  }
  if(locales&&n){
-  const k=floor(abs((x*u+z*v)*.37)+abs(x*v-z*u)*.05),van=lista.some(e=>e.m==='t1')?['a11','a2','a12',...porNegocio.moda,...porNegocio.peluqueria]:lista.some(e=>e.m==='t0')?['a0','a6','a10','a1',...porNegocio.tienda,...porNegocio.panaderia]:['a0','a1','a3','a4','a5','a6','a8','a10','a12',...avisosDeBarrio],cual=van[floor(k*.618034%1*van.length)],W=min(L-.3,2.8)
+  const k=floor(abs((x*u+z*v)*.37)+abs(x*v-z*u)*.05),van=lista.some(e=>e.m==='t1')?['a11','a2','a12',...porNegocio.moda,...porNegocio.peluqueria]:lista.some(e=>e.m==='t0')?['a0','a6','a10','a1',...porNegocio.tienda]:['a0','a1','a3','a4','a5','a6','a8','a10','a12',...avisosDeBarrio],cual=van[floor(k*.618034%1*van.length)],W=min(L-.3,2.8)
   if(vuelo)poner(cual,L/2,y1-.3,vuelo+.09,W,.58);else if(tope-hiLocal(lista)>2.7)poner(cual,L/2,tope-.44,o+.06,W,.42)
   const g=lista.find(e=>e.t==='l');if(n===2&&g&&D()<.55){const y=min(g.hi,tope-2.3),t=[P(g.s,y+2.34,.03),P(g.s,y+2.04,.95),P(g.e,y+2.04,.95),P(g.e,y+2.34,.03)];b.face('solid',[t[1],t[0],t[3],t[2]],col(q.toldo),L4);b.face('solid',t,col(q.toldo).multiplyScalar(.55),L4);cara('solid',col(q.toldo).multiplyScalar(.85),g.s,g.e,y+1.88,y+2.04,.95)}
  }

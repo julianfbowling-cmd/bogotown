@@ -7,7 +7,8 @@ import {gunzipSync} from 'node:zlib'
 globalThis.createImageBitmap??=async()=>({width:2048,height:512,close(){}})
 globalThis.OffscreenCanvas??=class{getContext(){return {drawImage(){},getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)})}}}
 const dist=new URL('../dist/',import.meta.url),fetch0=globalThis.fetch
-globalThis.fetch=async r=>new Response(await readFile(new URL(r,dist)))
+// Lo que no existe responde 404, como el servidor: con un error, relieve.js insiste 20 s por página.
+globalThis.fetch=async r=>readFile(new URL(r,dist)).then(b=>new Response(b),()=>new Response(null,{status:404}))
 const T=await import('../dist/three.module.min.js'),{altura}=await import('../dist/relieve.js')
 const A=await import('../dist/norteOriental.js').catch(()=>null)
 assert.ok(A,'El norte oriental no tiene módulo: siguen los predios genéricos')

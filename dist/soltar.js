@@ -1,4 +1,5 @@
 import {telefono} from './telefono.js'
+import {techos} from './techos.js'
 // En celular la memoria manda: iOS cobra a la página lo que tiene en JavaScript más lo que tiene en la GPU, y la cierra al pasar
 // de su tope. Lo que ya subió a la GPU no se guarda otra vez. Si se pierden los gráficos, el celular vuelve a cargar
 // (graficos.js), porque ya no quedan copias para rehacerlos. En computador sólo se suelta lo que se puede rehacer: soltarAlSubir.
@@ -47,7 +48,9 @@ export function soltarDatos(t){
 // Cada vértice de una cuadra ocupaba 44 bytes. La normal cabe en 4 (8 en lo que refleja) y el color en 8: quedan 32 o 36.
 // Se hace por turnos, con la malla ya apoyada en el terreno y copiada para los espejos. `propia`: sus arreglos no los tiene nadie
 // más, así que los de decimales se devuelven en el acto: muertos se juntaban más de 100 MiB en el pico de la carga.
+techos.avisa=true
 export function* empacar(T,o,paso=4096,propia=false){
+ if(techos.anotar)yield* techos.anotar(o)
  const {normal,color}=o.geometry.attributes,refleja=!!(o.material?.envMap||o.material?.userData?.espejo)
  if(normal?.array instanceof Float32Array&&normal.itemSize===3&&!normal.isInterleavedBufferAttribute&&normal.count*3===normal.array.length){
   const a=normal.array,n=normal.count,tope=refleja?32767:127,b=new (refleja?Int16Array:Int8Array)(n*4)

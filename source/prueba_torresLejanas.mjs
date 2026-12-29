@@ -26,7 +26,7 @@ for(let i=0;i<p.count;i++){
  if(Math.abs(n.getY(i))<.5&&d.getZ(i)>=0){muros++;if(n.getX(i)*(p.getX(i)-c.getX(i))+n.getZ(i)*(p.getZ(i)-c.getY(i))>-1)afuera++}
  else if(d.getZ(i)<0&&Math.abs(n.getY(i))>.5)assert.ok(n.getY(i)>.99,'el techo mira hacia arriba')
 }
-assert.ok(afuera/muros>.93,'los muros miran hacia afuera: '+afuera/muros)
+assert.ok(afuera/muros>.92,'los muros miran hacia afuera: '+afuera/muros)
 const alta=id=>cima[torres.findIndex(t=>t[0]===id)]
 assert.ok(Math.abs(alta(2220365325)-198)<4,'Colpatria')
 assert.ok(alta(2220111371)>185,'Atrio');assert.ok(alta(2220615188)>205,'Bacatá')

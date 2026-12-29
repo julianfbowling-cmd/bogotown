@@ -30,11 +30,15 @@ const familias={
  // Pradera: la cercha va bajo el piso y arriba quedan postes y tubos.
  inferior:{...acero,estructura:'inferior',pila:'tubo'},
  // Calle 80 con 119: aquí sólo el piso y las barandas; arcos y cubierta van en puenteGuadua.js.
+ // Portal del Norte: cajón metálico colgado de dos mástiles (portalNorteAcceso.js) y baranda de cinco tubos.
+ portal:{...acero,estructura:'viga',piso:0x9c978b,lama:.2,canto:0xb9ae93,viga:0x5d666b,concreto:0x828b90,acero:0x8f979b,cordon:0x9aa2a6,pasamanos:0xa3abaf,pila:'columna'},
+ dorada:{...acero,piso:0x8f8c84,lama:.25,acero:0xc79a2b,diagonal:0xb98d24,cordon:0xd3a430,pasamanos:0xd3a430,canto:0x8a8f91},
  guadua:{...acero,estructura:'losa',piso:0x75695a,lama:3,canto:0x8f8b82,viga:0x54402c,acero:0x6d302b,cordon:0x6d302b,pasamanos:0x7b3830},
  gemelo:{...acero,estructura:'losa',piso:0x8a877f,lama:.2,canto:0x4a332e,viga:0x3d2b27,acero:0x70777a,cordon:0x70777a,pasamanos:0x8b9194},
  rampa80:{...acero,estructura:'losa',piso:0x98948b,lama:.2,canto:0x9a968d,viga:0x86827a,acero:0xd0a02a,cordon:0xd0a02a,pasamanos:0xd9a82c,pila:'columna'}
 }
 const excepciones={
+ 'Portal del Norte':'portal','Autopista Norte · Calle 178':'dorada',
  ...familiasAutopista,
  'Estación Mazurén':'concreto','Estación Calle 142':'concreto','Estación Calle 85 - Gato Dumas':'concreto',
  'Estación Héroes - Colmena Seguros':'concreto','Estación Banderas':'concreto',
@@ -107,7 +111,8 @@ export function* trazarPuente(e,st,k){
  const alza=h=>[0,h,0]
 
  for(const {tipo,semiancho,puntos,pilares,tramos} of e.piezas){
-  if(!tramos.length)continue
+  // Los pisos bajo techo del Portal del Norte los dibuja portalNorteAcceso.js.
+  if(!tramos.length||tipo.startsWith('interior'))continue
   const juntas=ingletes(tramos),L=semiancho-.06
   let sentido=0
   for(const tramo of tramos){

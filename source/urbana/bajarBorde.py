@@ -1,5 +1,5 @@
 """Baja de OpenStreetMap lo que usa ampliar.py para las celdas del borde occidental.
-   uv run --with shapely,numpy python source/urbana/bajarBorde.py
+   uv run --with shapely,numpy python source/urbana/bajarBorde.py [celdas.json salida.json.gz]
 Overpass, datos ODbL, © colaboradores de OpenStreetMap. Lee datos/borde_celdas.json (la lista de
 celdas nuevas) y escribe datos/borde_osm.json.gz: sólo las etiquetas que se usan y la geometría a
 7 decimales. Si Overpass falla se conserva el archivo anterior."""
@@ -7,7 +7,8 @@ import gzip,json,pathlib,sys,time,urllib.parse,urllib.request
 import shapely as sh
 from shapely.ops import unary_union
 D=pathlib.Path(__file__).resolve().parent/'datos'
-celdas=json.loads((D/'borde_celdas.json').read_text())
+entrada,salida=map(pathlib.Path,sys.argv[1:3]) if len(sys.argv)>2 else (D/'borde_celdas.json',D/'borde_osm.json.gz')
+celdas=json.loads(entrada.read_text())
 servidores=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter']
 def geo(x,z):
     a=.889*x-.4579*z;b=-.4579*x-.889*z
@@ -43,5 +44,5 @@ for p in (zona.geoms if hasattr(zona,'geoms') else [zona]):
         else:o['m']=[[m.get('role',''),puntos(m['geometry'])] for m in e['members'] if m.get('geometry')]
         vistos[o['tipo'],o['id']]=o
 s=json.dumps([vistos[k] for k in sorted(vistos)],ensure_ascii=False,separators=(',',':')).encode()
-(D/'borde_osm.json.gz').write_bytes(gzip.compress(s,9,mtime=0))
+salida.write_bytes(gzip.compress(s,9,mtime=0))
 print(len(vistos),'elementos',len(s),'bytes')

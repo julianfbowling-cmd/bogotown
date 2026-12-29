@@ -3,6 +3,7 @@
 // aguas y el dibujo por celda. Ficha por predio en source/colinaNorte/fichas.py.
 import {torres,cierres,porterias,asfaltos,adoquines,parques,cupos,arboles} from './colinaNorteDatos.js'
 import {tipos,torre,cerca,porteria,estilosCierre,juegos,alturaPiso} from './colina.js'
+import {chocarCierre} from './colinaChoque.js'
 import {pieles} from './casasPieles.js'
 import {prepararFamilias,materialesFamilia,hayLamina} from './casasPopulares.js'
 import {prepararCelda as prepararRejas} from './cerramientos.js'
@@ -19,7 +20,7 @@ export function arboladoOnce(id,d){
  if(!d[2].some(z=>z[3]==='colinaNorte'))for(const [l,piso] of [[asfaltos,'asfalto'],[adoquines,'colina']])for(const r of l[id]??[]){const p=[];for(let i=0;i<r.length;i+=2)p.push([r[i],r[i+1]]);d[2].push([5,p,piso,'colinaNorte'])}
 }
 export function murosInstitucionales(id,rect){
- for(const [,x,z,X,Z] of cierres[id]??[])rect((x+X)/2,(z+Z)/2,hypot(X-x,Z-z),.3,atan2(Z-z,X-x),0,false)
+ for(const l of cierres[id]??[])chocarCierre(rect,l)
  for(const [,x,z,u,v,caseta] of porterias[id]??[])if(caseta)rect(x+u*5-v*2.6,z+v*5+u*2.6,2.6,2.6,atan2(v,u),0,false)
 }
 // --- Tipos de torre de estas calles (columnas como en colina.js) ---

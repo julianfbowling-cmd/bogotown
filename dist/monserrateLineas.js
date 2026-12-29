@@ -91,7 +91,7 @@ export const losasEstacion=()=>losas
 // Muros que cortan una losa: [línea, t0, t1, d0, d1, cota].
 const muros=[[T,619,621,4.02,4.3,B],[T,623.6,626.7,4.02,4.3,B],[T,612.8,619,4.2,4.4,B]]
 // Volúmenes cerrados de las estaciones de arriba (plantas de OSM en el eje de su línea).
-export const macizos=[[T,626.9,641.2,-4.4,4.3,600,622],[T,613,641.2,6.7,15.3,590,622],[F,637.9,663,-2.4,6.4,570,592],[F,633.9,663,6.4,31,565,592]]
+export const macizos=[[T,626.9,641.2,-4.4,4.3,600,622],[T,613,626.2,6.7,15.3,590,622],[F,637.9,663,-2.4,6.4,570,592],[F,633.9,663,6.4,31,565,592]]
 const enRect=(L,t0,t1,d0,d1,x,z,r=0)=>{const [t,d]=L.td(x,z);return t>t0-r&&t<t1+r&&d>d0-r&&d<d1+r?[t,d]:null}
 
 // ---------- A bordo ----------

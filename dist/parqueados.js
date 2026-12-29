@@ -33,16 +33,54 @@ function azar(x,z,semilla) {
   return ((n ^ n >>> 16) >>> 0) / 4294967296
 }
 
+// Las vías bajo nivel (pasos inferiores) no tienen cupos: se ubican a ras del relieve.
+function ladosDe([cm,clase,nombre,,unico,manual,nivel]) {
+  const w = cm*.01
+  return clase > 1 || principal.test(nombre) || clase === 1 && !unico || nivel < 0 ? [] :
+    manual !== undefined ? [manual === 0 ? 1 : -1] :
+    unico ? w >= 4.55 || clase===1 && w>=3.41 ? [1] : w >= 3.41 ? [1,-1] : [] :
+    w >= 5.55 ? [1,-1] : permiteParqueoEnDosSentidos(cm,clase,nombre) ? [1] : []
+}
+
+// El cupo i de un tramo: lo que se corre dentro de su puesto, o NaN si se queda vacío.
+const fase = (bloque,fila) => azar(bloque,fila,7)*5.6
+function holguraDe(bloque,fila,i,lado,clase,manual) {
+  const relleno = azar(bloque,fila,i*2+lado)
+  const densidad = manual!==undefined ? .82 : clase===1 ? (lado===1?.57:.25) : (lado===1?.87:.55)
+  // Juntas holgadas entre grupos para dejar claros frente a accesos.
+  return relleno>densidad || i%8===4 && relleno>.26 ? NaN : (relleno-.5)*.74
+}
+
+// Centros de los cupos ocupados de la calle a menos de r metros, sin descontar cruces ni obstáculos: dice qué
+// orilla suelen tapar los carros. No depende de dónde esté el jugador (calleViva.js).
+export function estacionados(datos,px,pz,r) {
+  const lista = []
+  for (const [vias] of datos) for (const via of vias) {
+    const puntos = via[3], w = via[0]*.01
+    let lados
+    for (let i=1; i<puntos.length; i++) {
+      const [x,z] = puntos[i-1], [X,Z] = puntos[i], m = r+w
+      if (min(x,X)>px+m || max(x,X)<px-m || min(z,Z)>pz+m || max(z,Z)<pz-m) continue
+      const l = hypot(X-x,Z-z)
+      if (l<12 || !(lados??=ladosDe(via)).length) continue
+      const u = (X-x)/l, v = (Z-z)/l, bloque = floor(x/25), fila = floor(z/25), f = fase(bloque,fila), s = (px-x)*u+(pz-z)*v
+      for (let k=max(0,floor((s-r-4.5-f)/6.9)), d=4.5+f+k*6.9; d<=min(l-4.5,s+r); k++,d+=6.9) for (const lado of lados) {
+        const h = holguraDe(bloque,fila,k,lado,via[1],undefined)
+        if (h!==h) continue
+        const o = lado*(w-1.06)
+        lista.push([x+u*(d+h)-v*o, z+v*(d+h)+u*o, atan2(u,-v)])
+      }
+    }
+  }
+  return lista
+}
+
 function preparar(datos) {
   const indice = new Map(), señales = new Map(), segmentos = []
   function registrar(via) {
     // Por posición, como en transito.js: entre corchetes falla a veces en iPhone.
     const cm = via[0], clase = via[1], nombre = via[2], puntos = via[3], unico = via[4], manual = via[5], nivel = via[6], w = cm*.01
-    // Las vías bajo nivel (pasos inferiores) no tienen cupos: se ubican a ras del relieve.
-    const lados = clase > 1 || principal.test(nombre) || clase === 1 && !unico || nivel < 0 ? [] :
-      manual !== undefined ? [manual === 0 ? 1 : -1] :
-      unico ? w >= 4.55 || clase===1 && w>=3.41 ? [1] : w >= 3.41 ? [1,-1] : [] :
-      w >= 5.55 ? [1,-1] : permiteParqueoEnDosSentidos(cm,clase,nombre) ? [1] : []
+    const lados = ladosDe(via)
     for (let i=1; i<puntos.length; i++) {
       const [x,z] = puntos[i-1], [X,Z] = puntos[i], l = hypot(X-x,Z-z)
       if (l < .2) continue
@@ -98,18 +136,16 @@ function opciones(red,p,radio,dx,dz) {
     const {x,z,X,Z,u,v,l,w,a,manual} = s
     if (min(x,X)>p.x+limite || max(x,X)<p.x-limite || min(z,Z)>p.z+limite || max(z,Z)<p.z-limite) continue
     const bloque = floor(x/25), fila = floor(z/25)
-    const fase = azar(bloque,fila,7)*5.6
+    const inicio = fase(bloque,fila)
     const distancia = (p.x-x)*u+(p.z-z)*v
-    const primero = max(0, floor((distancia-radio-4.5-fase)/6.9))
-    for (let i=primero, d=4.5+fase+primero*6.9; d<=min(l-4.5,distancia+radio+5); i++,d+=6.9) {
+    const primero = max(0, floor((distancia-radio-4.5-inicio)/6.9))
+    for (let i=primero, d=4.5+inicio+primero*6.9; d<=min(l-4.5,distancia+radio+5); i++,d+=6.9) {
       const centroX = x+u*d, centroZ=z+v*d
       if (manual===undefined && ejeNucleo(centroX,centroZ)) continue
       for (const lado of s.lados) {
-        const relleno = azar(bloque,fila,i*2+lado)
-        const densidad = manual!==undefined ? .82 : s.via[1]===1 ? (lado===1?.57:.25) : (lado===1?.87:.55)
-        // Juntas holgadas entre grupos para dejar claros frente a accesos.
-        if (relleno>densidad || i%8===4 && relleno>.26) continue
-        const desviacion=lado*(w-1.06), holgura=(relleno-.5)*.74
+        const holgura = holguraDe(bloque,fila,i,lado,s.via[1],manual)
+        if (holgura!==holgura) continue
+        const desviacion=lado*(w-1.06)
         const X=centroX-v*desviacion+u*holgura, Z=centroZ+u*desviacion+v*holgura
         const d2=(X-p.x)**2+(Z-p.z)**2
         if (d2<3.7**2 || d2>radio**2 || cierre.dentro?.(X,Z) || vedados.some(q=>(X-q[0])**2+(Z-q[1])**2<q[2]**2) || juntoACruce(red,s,X,Z)) continue

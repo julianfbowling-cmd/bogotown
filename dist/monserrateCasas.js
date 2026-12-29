@@ -17,11 +17,11 @@ export const casas=[
  {n:'Cruz Roja y policía',celda:'13_28',q:L([[64,58.2],[70.3,55.8],[75.4,69.4],[69.1,71.7]]),y:627.4,alto:3,sube:1.2,teja,pisos:1},
  {n:'Casa de las Monjas',celda:'13_28',q:[[3350.3,7072.7],[3357.5,7087.8],[3347.1,7092.9],[3339.8,7077.8]],y:626.1,alto:3.4,sube:2,teja:'#9d4a37',pisos:1},
  // Restaurante Santa Clara: dos crujías en escuadra.
- {n:'Santa Clara',celda:'13_29',q:[[3434.4,7340.1],[3449.8,7351.8],[3444.1,7359.2],[3428.6,7347.4]],y:592.3,alto:4.2,sube:2.3,teja:'#a35e43',pisos:1,zocalo:'#3d5f86'},
- {n:'Santa Clara, ala',celda:'13_29',q:[[3428.6,7345],[3436,7352.6],[3430.7,7359.4],[3422.5,7353]],y:589.4,alto:4,sube:2,teja:'#a35e43',pisos:1,zocalo:'#3d5f86'},
+ {n:'Santa Clara',celda:'13_29',q:[[3434.4,7340.1],[3449.8,7351.8],[3444.1,7359.2],[3428.6,7347.4]],y:592.3,alto:4.2,sube:2.3,teja:'#b07a58',pisos:1,zocalo:'#dfe3e2',vitral:{ancho:1.9,paso:2.3,bajo:.75,alto:3.3,marco:'#f4f3ee',vidrio:'#51656f',x:4,y:5},puerta:[0,0]},
+ {n:'Santa Clara, ala',celda:'13_29',q:[[3428.6,7345],[3436,7352.6],[3430.7,7359.4],[3422.5,7353]],y:589.4,alto:4,sube:2,teja:'#b07a58',pisos:1,zocalo:'#dfe3e2',vitral:{ancho:1.9,paso:2.3,bajo:.75,alto:3.3,marco:'#f4f3ee',vidrio:'#51656f',x:4,y:5}},
  // Casa San Isidro: patio cubierto y galería de madera al occidente.
- {n:'San Isidro',celda:'13_29',q:[[3434.4,7313.3],[3447.7,7304.5],[3459.3,7322],[3445.9,7330.7]],y:600.8,alto:3.6,sube:2.6,teja:'#a35e43',pisos:1,galeria:true},
- {n:'San Isidro, ala',celda:'13_29',q:[[3451.2,7309.8],[3454.7,7307.5],[3468.9,7325],[3459.3,7331.3]],y:600.6,alto:3.3,sube:2,teja:'#a35e43',pisos:1}
+ {n:'San Isidro',celda:'13_29',q:[[3434.4,7313.3],[3447.7,7304.5],[3459.3,7322],[3445.9,7330.7]],y:600.8,alto:3.6,sube:2.6,teja:'#b07a58',pisos:1,vitral:{ancho:1.7,paso:2.9,bajo:.55,alto:2.75,marco:'#5b3b2a',vidrio:'#4a5a5c',x:3,y:3},puerta:[0,2]},
+ {n:'San Isidro, ala',celda:'13_29',q:[[3451.2,7309.8],[3454.7,7307.5],[3468.9,7325],[3459.3,7331.3]],y:600.6,alto:3.3,sube:2,teja:'#b07a58',pisos:1,vitral:{ancho:1.7,paso:2.9,bajo:.55,alto:2.75,marco:'#5b3b2a',vidrio:'#4a5a5c',x:3,y:3}}
 ]
 // Corredor de artesanías y comidas (OSM 360394834 y 707119697): puestos a lado y lado, de sur a norte.
 export const corredor=[[3372,7127],[3371.6,7115],[3371,7090],[3373,7076],[3374.5,7069.5],[3378,7061],[3383.5,7057.5],[3395,7048],[3408,7034],[3414.6,7015],[3418,7000],[3420.4,6981],[3427,6940.5]]
@@ -52,13 +52,28 @@ export function cubierta(k,q,y,sube,color,recta,n=1,vuelo=.55){
 }
 // Muros con zócalo de piedra hasta el terreno y cubierta. Los vanos van partidos en el muro: nada se superpone.
 export function casaSimple(k,c,suelo,n=0){
- for(const f of frentes(c.q)){
+ for(const [frente,f] of frentes(c.q).entries()){
   const P=(s,y,d=0)=>[f.a[0]+f.dx*s+f.nx*d,y,f.a[1]+f.dz*s+f.nz*d],N=[f.nx,0,f.nz]
   const cara=(s,t,a,b,co,m,d=0,l=.2)=>{if(t-s>.02&&b-a>.02)k([P(s,a,d),P(t,a,d),P(t,b,d),P(s,b,d)],co,m,N,[l,l,l,l])}
   const pie=min(suelo(...f.a),suelo(...f.b),suelo((f.a[0]+f.b[0])/2,(f.a[1]+f.b[1])/2))-.6
   if(pie<c.y)cara(0,f.l,pie,c.y,COLOR.zocalo,'piedra')
   // De lejos no se distinguen las ventanas de las casas.
   if(!n){cara(0,f.l,c.y,c.y+c.alto,cal,'cal');continue}
+  // Restaurantes: ventanales de muchos vidrios, corridos, y la puerta en el frente que da al camino.
+  if(c.vitral&&f.l>3){
+   const {ancho:w,paso,bajo,alto,marco,vidrio,x:cx,y:cy}=c.vitral,m=max(1,floor((f.l-.5)/paso)),i0=c.puerta?.[0]===frente?c.puerta[1]:-1;let s=0
+   for(let i=0;i<m;i++){
+    const a=f.l*(i+.5)/m-w/2,b=a+w,h0=c.y+(i===i0?.04:bajo),h1=c.y+min(c.alto-.25,alto)
+    cara(s,a,c.y,c.y+c.alto,cal,'cal');cara(a,b,c.y,h0,cal,'cal');cara(a,b,h1,c.y+c.alto,cal,'cal');cara(a,b,h0,h1,i===i0?'#4a2f22':vidrio,'solid');s=b
+    if(n<2)continue
+    const g=.045,X=i===i0?2:cx,Y=i===i0?4:cy
+    for(let j=0;j<=X;j++){const p=a+w*j/X,o=j%X?g*.6:g*1.6;cara(p-o,p+o,h0,h1,marco,'solid',.05)}
+    for(let j=0;j<=Y;j++){const p=h0+(h1-h0)*j/Y,o=j%Y?g*.6:g*1.6;cara(a,b,p-o,p+o,marco,'solid',.055)}
+   }
+   cara(s,f.l,c.y,c.y+c.alto,cal,'cal')
+   if(n>1&&c.zocalo)for(let i=0;i<m;i++)if(i!==i0){const a=f.l*(i+.5)/m-w/2;cara(a,a+w,c.y+.08,c.y+bajo-.1,c.zocalo,'solid',.03)}
+   continue
+  }
   // Un vano cada 3,2 m; en las tiendas, puertas anchas.
   const paso=c.tienda?4:3.2,m=max(1,floor((f.l-.8)/paso)),w=c.tienda?2.6:1.15,x=i=>f.l*(i+.5)/m-w/2
   for(let p=0;p<c.pisos;p++){

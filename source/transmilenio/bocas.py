@@ -30,6 +30,12 @@ BOCAS={
  7101:dict(quitar=[(-1099,780),(-1095.5,775),(-1090.5,770),(-1070,748),(-1093,750.5),(-1086,737.5)],recortar=[(-1093.9,746.5,.512,20,5)],agregar=[('Conexa',-1098.9,755.2,.512,4,3.2)],modulo=8),
  7102:dict(quitar=[(-1456,1539),(-1454,1549),(-1455,1559.6)],modulo=8),
  7103:dict(quitar=[(-1643,2365.6),(-1642.5,2359),(-1643,2351),(-1569.5,2001.5),(-1569,2010),(-1569.5,2018)],modulo=8),
+ # San Mateo: el pasillo entre vagones sube al puente que va a la estación intermedia y vuelve a bajar.
+ 7503:dict(quitar=[(-10415,16672)],modulo=5,agregar=[('Conexa',-10457.1,16610,.615,5,4.4),('Conexa',-10562.5,16770.9,-2.559,11,4.4)],pasos=[(-10455.7,16608)],nivel=[(-10565.5,16775.5)]),
+ # Terreros: las dos rampas bajan del puente por el separador, una a cada par de vagones.
+ 7504:dict(quitar=[(-10036,16152)],modulo=6),
+ # La Despensa: OSM traza el carril encima de la esquina del acceso y planta.py lo tomaba por túnel.
+ 7506:dict(agregar=[('Conexa',-9154.1,14962.8,.5855,5,3.4)],pasos=['boca']),
  8001:dict(nivel=['todas']),
  10005:dict(nivel=['todas']),
 }

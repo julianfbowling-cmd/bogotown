@@ -10,7 +10,7 @@ const huellas={
  '-16_-18':[colina],'-14_-9':[niza,...vecinosNiza],'-15_-15':[campestre],'-30_-18':andenesPortal
 }
 export const celdasSuba=['-25_-18','-24_-18','-25_-17','-30_-18',
- '-16_-18','-24_-19','-23_-19','-22_-16','-23_-16','-15_-16','-15_-15','-14_-9']
+ '-16_-18','-22_-16','-23_-16','-15_-16','-15_-15','-14_-9']
 export function sustituye(id,sector){return huellas[sector]?.includes(id)??false}
 
 const piedra='#ae9b78',crema='#e5dbc2',ocre='#b3975d',teja='#805747',granate='#803f37'
@@ -149,6 +149,8 @@ function* templo(k,q,n){
    const inferior=Math.min(suelo,base-1.35)
    for(const [y,h,c,v] of [[inferior-.25,.66,'#7c7564',.155],[inferior+.36,.71,granate,.15],[base+3.72,.19,granate,.151],[base+7.55,.19,granate,.15]])
     k.franja(e,a,e.l/N,y,h,v,c)
+   // Franja de piedra del primer piso, entre el zócalo rojo y la cinta.
+   if(n)k.franja(e,a,e.l/N,inferior+1.07,base+3.72-inferior-1.07,.12,'#9b9384')
    k.franja(e,a+.116,.32,inferior+.88,base+7.54-(inferior+.88),.20,granate)
    for(const h of [1.03,4.48])vano(k,e,u,base+h,1.32,1.82,ocre,n,ventanas,.24)
    if(n===2)for(let k0=1;k0<4;k0++)k.franja(e,u-.51+k0*.24,.035,base+1.06,1.72,.28,'#575346')
@@ -178,7 +180,7 @@ function* templo(k,q,n){
   const c=p(fachada,u,-2.34),y=base+20.55
   for(let i=0;i<8;i++){
    const d=a=>[c[0]+2.19*Math.cos(a*Math.PI/4),c[1]+2.19*Math.sin(a*Math.PI/4)]
-   k.b.face('solid',[k.pos(d(i+1),y),k.pos(d(i),y),k.pos(c,y+3.7)],i%2?teja:'#66554a')
+   k.b.face('solid',[k.pos(d(i+1),y),k.pos(d(i),y),k.pos(c,y+3.7)],i%2?'#3f6cab':'#5c86bd')
   }
   k.barra(c,c,y+3.6,y+5.08,.065,'#544b3f')
   k.barra(p(fachada,u-.36,-2.34),p(fachada,u+.36,-2.34),y+4.68,y+4.68,.06,'#544b3f')
@@ -399,66 +401,6 @@ function* portal(k,datos,n){
  }
 }
 
-const senderos=[
- [[4.7422371,-74.0804082],[4.7422709,-74.0805459],[4.742352,-74.0807511],[4.7424402,-74.0809564],[4.7425195,-74.0811493]],
- [[4.7422487,-74.0804555],[4.742198,-74.0804529],[4.7421474,-74.0804362],[4.7420557,-74.0803813],[4.7419728,-74.0802893],[4.7419093,-74.0801955]],
- [[4.7421474,-74.0804362],[4.7419305,-74.0803778],[4.7417718,-74.0802751],[4.7416624,-74.0801725],[4.7415196,-74.0799955],[4.7414244,-74.0798345]],
- [[4.7418197,-74.0796628],[4.7415661,-74.0790886],[4.7414567,-74.078841],[4.7414226,-74.0787639]],
- [[4.7418808,-74.0796467],[4.7418718,-74.0789977],[4.7418635,-74.0783994]]
-].map(r=>r.map(a=>desde(...a)))
-const sector=q=>Math.floor((q[0]+128)/256)+'_'+Math.floor((q[1]+243)/256)
-function* mirador(k,id,n){
- for(const ruta of senderos){
-  for(let i=1;i<ruta.length;i++){
-   const e=eje(ruta[i-1],ruta[i]),pasos=Math.ceil(e.l/3.5)
-   for(let j=0;j<pasos;j++){
-    const a=e.l*j/pasos,b=e.l*(j+1)/pasos
-    if(sector(p(e,(a+b)*.5))!==id)continue
-    k.plano(cajaLocal(e,a,b,-1.02,1.02),q=>k.piso(q,.195),'#b88c72','pavers')
-   }
-  }
-  yield
- }
- if(id==='-24_-19'){
-  const e=ceremonial
-  const base=k.piso(p(e,1),.15)
-  for(let i=0;i<7;i++){
-   const a=i*.81,b=a+.81,t=(a+b)/2
-   const y=Math.max(k.piso(p(e,t),.21),base+i*.157)
-   k.plano(cajaLocal(e,a,b,-6.8,6.8),()=>y,'#b68b76','pavers')
-   const f=eje(p(e,a,-6.8),p(e,a,6.8))
-   k.franja(f,0,f.l,y-.23,.23,.014,'#9e6852')
-   for(const v of [-6.9,6.9])k.bloque(e,t,v,k.piso(p(e,t,v),-.10),.83,.39,Math.max(.45,y-k.piso(p(e,t,v),-.32)+.48),'#aa7055')
-  }
-  for(let u=5.67;u<20;u+=3.4)
-   k.plano(cajaLocal(e,u,Math.min(u+3.4,20),-6.8,6.8),q=>k.piso(q,.226),'#b89983','pavers')
-  yield
- }
- if(id==='-23_-19'){
-  const c=[-6008.2,-4995.2],N=n===2?42:n?28:20
-  const y=k.piso(c,.22)
-  const arco=(a,r)=>[c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r]
-  for(let i=0;i<N;i++){
-   const a=i*2*Math.PI/N,b=(i+1)*2*Math.PI/N
-   for(const [r,s,color] of [[2.5,8.2,'#ae7b62'],[8.2,9.08,'#7b6056'],[9.08,15.7,'#b0836b'],[15.7,16.14,'#805a4b']])
-    k.plano([arco(a,r),arco(a,s),arco(b,s),arco(b,r)],q=>k.piso(q,.223),color,'pavers')
-   if(i%7===6)yield
-  }
-  const e=eje(arco(0,3),arco(Math.PI,3))
-  const pedestal=eje([-6020.2,-5004.5],[-6010.7,-5011.3])
-  for(let j=0;j<5;j++){
-   const u=1.2+j*2.15,q=p(pedestal,u)
-   const z=k.piso(q)
-   k.bloque(pedestal,u,0,z,2.15,.39,.92,'#a87459')
-  }
-  k.bloque(e,3,0,y,4.16,2.77,.44,'#99694f')
-  for(let i=0;i<5;i++){
-   const a=(i+1.3)*Math.PI/8,q=arco(a,13.15)
-   k.bloque(e,3+Math.cos(Math.PI-a)*13.15,Math.sin(a)*13.15,k.piso(q),.64,.73,3.4+(i%3)*.61,'#a5a08b')
-  }
-  yield
- }
-}
 const pasosEstacion=eje([-5769.5,-4300.1],[-5714.9,-4293.4])
 const barreraCurva=[[-5936.9,-4335.0],[-5909.8,-4323.2],[-5899.8,-4318.5],[-5861.5,-4291.0],[-5840,-4298.1],[-5824.3,-4293.0]]
 function* viaSuba(k,id,n){
@@ -545,12 +487,6 @@ function* residencial(k,q,n){
 const jardinesColina=[[-4227,-4746,7,3],[-4238,-4770,9,2],[-4244,-4803,7,2],
  [-4250,-4828,10,4],[-4252,-4859,8,2],[-4254,-4881,7,4]]
 export function arboladoOnce(id,d){
- if(id==='-23_-19')d[3]=d[3].filter(q=>dist(q,[-6008.2,-4995.2])>15.7)
- if(id==='-24_-19')d[3]=d[3].filter(q=>{
-  const x=q[0]-ceremonial.a[0],z=q[1]-ceremonial.a[1]
-  const u=x*ceremonial.dx+z*ceremonial.dz,v=x*ceremonial.dz-z*ceremonial.dx
-  return u<-.5||u>12||Math.abs(v)>7.1
- })
  if(id==='-30_-18')d[3]=d[3].filter(q=>{
   const x=q[0]-enlacePortal.a[0],z=q[1]-enlacePortal.a[1]
   const u=x*enlacePortal.dx+z*enlacePortal.dz,v=x*enlacePortal.dz-z*enlacePortal.dx
@@ -587,7 +523,6 @@ export function* dibujar(b,t,n,d,altura,T,mats){
  }
  if(t.id==='-25_-18')yield* plazaFundacional(k,n)
  if(t.id==='-30_-18')yield* portal(k,d,n)
- if(t.id==='-24_-19'||t.id==='-23_-19')yield* mirador(k,t.id,n)
  if(t.id==='-22_-16'||t.id==='-23_-16')yield* viaSuba(k,t.id,n)
  if(t.id==='-15_-16')yield* campestreParque(k,n)
 }

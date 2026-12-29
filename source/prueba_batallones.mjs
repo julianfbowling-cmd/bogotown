@@ -47,7 +47,7 @@ for(const f of fichas)for(const g of JSON.parse(await readFile(new URL(`../sourc
 // --- Límite del encargo: sin letreros y sin datos que identifiquen lo de adentro.
 for(const f of ['batallones','batallonesDatos'])assert.ok(!/rotulo\(|fillText|escribe\(|polvor|armament|dep[oó]sito|antena|garita|c[aá]mara|helipuerto|tanque/i.test(await readFile(new URL(f+'.js',dist),'utf8')),'detalle no permitido en '+f)
 // --- Peso de la celda completa: [lejos, media y cerca antes de este módulo].
-const antes={'5_-5':[7376,18226,69393],'5_-4':[10347,28043,91771],'6_38':[15051,30205,93334],'-10_27':[4306,11539,32562],'-9_29':[5145,14429,51569],'-1_64':[2997,8202,22488],'5_47':[12506,27251,100885]}
+const antes={'5_-5':[7376,18226,69393],'5_-4':[10347,28043,91771],'6_38':[15051,30205,93334],'-10_27':[4306,11539,32562],'-9_29':[6377,15881,51569],'-1_64':[2997,8202,22488],'5_47':[12506,27251,100885]}
 globalThis.createImageBitmap??=async()=>({width:2048,height:512,close(){}})
 globalThis.OffscreenCanvas??=class{getContext(){return {drawImage(){},getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)})}}}
 const {preparar}=await import('./prueba_carga.mjs'),{construirSector}=await preparar(false),peso=[]

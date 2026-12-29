@@ -130,5 +130,8 @@
  {"id":23424,"cobertura":"pasto","motivo":"Pasto de la franja de seguridad de la pista (mirar-norte, 21-dic-2026); alejado de la pista (vacios-recorte)","x":-10548,"z":3167,"area":120620,"recorte":[[-11340,3094],[-11117,3085],[-10821,3112],[-10444,3188],[-10137,3234],[-10113,3302],[-10650,3246],[-11127,3136]]},
  {"id":23685,"cobertura":"pasto","motivo":"Pasto junto a la cabecera de la pista (mirar-norte, 21-dic-2026)","x":-9324,"z":3394,"area":55584},
  {"id":23684,"cobertura":"pasto","motivo":"Hilera de árboles y pastizal (mirar-norte, 21-dic-2026)","x":-9162,"z":3445,"area":64128},
- {"id":23820,"cobertura":"pasto","motivo":"Prado al norte de una obra (mirar-norte, 21-dic-2026)","x":-11804,"z":3660,"area":120280,"recorte":[[-12011,3441],[-11800,3512],[-11775,3558],[-11724,3592],[-11738,3624],[-11862,3628],[-11890,3618],[-12026,3616],[-12045,3618]]}
+ {"id":23820,"cobertura":"pasto","motivo":"Prado al norte de una obra (mirar-norte, 21-dic-2026)","x":-11804,"z":3660,"area":120280,"recorte":[[-12011,3441],[-11800,3512],[-11775,3558],[-11724,3592],[-11738,3624],[-11862,3628],[-11890,3618],[-12026,3616],[-12045,3618]]},
+ {"id":3315,"cobertura":"pasto","motivo":"Lote verde de la Calle 175 con Autopista Norte (aérea, 27-dic-2026)","x":-3165,"z":-8306,"area":44660,"recorte":[[-3308,-8266],[-3186,-8358],[-3087,-8172],[-3246,-8105]]},
+ {"id":4972,"cobertura":"pasto","motivo":"Prados y cancha de fútbol de la universidad de la 170 (aérea, 27-dic-2026)","x":-3712,"z":-7630,"area":15440,"recorte":[[-3835,-7582],[-3690,-7586],[-3640,-7632],[-3655,-7700],[-3760,-7655]]},
+ {"id":5011,"cobertura":"pasto","motivo":"Prados del colegio de la Calle 173 (aérea, 27-dic-2026)","x":-3918,"z":-7595,"area":11504,"recorte":[[-3978,-7667],[-3922,-7695],[-3903,-7639],[-3914,-7585],[-3972,-7555],[-4001,-7613]]}
 ]

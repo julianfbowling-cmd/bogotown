@@ -3,22 +3,29 @@
 // son pistas cortas de calle/tm que se bajan cuando hacen falta.
 import {cortesTM,claveRuta,GENERALES} from './avisosTM.js'
 import {mueblesTM} from './pasosTM.js'
+import {servicio} from './marchaTM.js'
 const {abs,cos,hypot,max,min,random,sin}=Math
-// Rutas nuevas que esperan su grabación (source/transmilenio/grabar_avisos.py): dicen las paradas, no la ruta.
-export const SIN_GRABAR=new Set(['r-b75-portal-norte','r-h75-portal-usme'])
+// Rutas ('r-…') y estaciones ('e…') nuevas que esperan su grabación (source/transmilenio/grabar_avisos.py --faltan): se callan y el resto del aviso sigue.
+export const SIN_GRABAR=new Set()
 const AVISO_PUERTA=2.7,CIERRE=1.25,ALCANCE=48
 
 // Qué se dice y cuándo. Cada turno devuelve una lista de pistas, o nada:
 // [archivo, segundo inicial, segundo final]. No toca el audio: se prueba solo.
 export function guionTM(azar=random){
+ const guion=guionCompleto(azar),falta=t=>!!t&&SIN_GRABAR.has(t[0])
+ // Sin el nombre, «siguiente parada» también sobra.
+ return (...a)=>{const l=guion(...a);if(!l)return null;const q=l.filter((t,i)=>!falta(t)&&!(t[0]==='siguiente'&&falta(l[i+1])));return q.length?q:null}
+}
+function guionCompleto(azar){
  let q=null,recorrido=null,desde=0,sale=-1,cerca=-1,consejo=-1,anunciada=false,previo=-1
  const nombre=p=>['e'+p.id,cortesTM[p.id]??0]
  return (bus,t,ocupado)=>{
   if(bus!==q){q=bus;desde=t;recorrido=null;sale=cerca=consejo=-1}
   if(!q)return null
-  if(q.r!==recorrido){recorrido=q.r;anunciada=false;sale=cerca=consejo=-1}
+  const sirve=servicio(q)
+  if(sirve!==recorrido){recorrido=sirve;anunciada=false;sale=cerca=consejo=-1}
   if(ocupado)return null
-  const {paradas,ruta,destino,continuo}=q.r,A=paradas[q.indice],B=paradas[q.indice+1]
+  const {ruta,destino}=sirve,{paradas,continuo}=q.r,A=paradas[q.indice],B=paradas[q.indice+1]
   if(q.p>0){
    if(anunciada||!ruta||t-desde<1.1||q.p<6)return null
    anunciada=true

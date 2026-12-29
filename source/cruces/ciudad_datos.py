@@ -403,6 +403,8 @@ if __name__=='__main__':
     # Un puente largo sobre el río no es una losa: va de estribo a estribo, y su ciclorruta con él.
     for t in sendas_agua([t for t in nuevos if t.get('cauce')]):
         c=next(o for o in nuevos if o.get('cauce') and o['cruce']==t['cruce']);t.pop('losa');print('senda',t['cruce'],t['nombre'],t['id'],t['pie']);nuevos.append({'eje_vial':c['eje_vial'],'grupo':c['grupo'],**t,'auto':True,'cauce':True,'claro':True,'vano':[round(t['pie'][0]+18,1),round(t['pie'][1]-18,1)],'cruces':[],'terraplen':[]})
+    # Losas agregadas a mano, fuera de los ejes de esta corrida.
+    if f.exists():nuevos+=[t for t in json.loads(f.read_text())['tableros'] if t.get('a_mano')]
     for n,(ejes,alisar) in franjas.items():
         if ejes:(DATOS/f'franja_{n}.json').write_text(json.dumps({'puro':CONF.get('_puro',90) if n=='ciudad' else 45,'orilla':CONF.get('_orilla',330) if n=='ciudad' else 110,**({} if n=='ciudad' else {'sobreIdeca':True}),'ejes':ejes,'alisar':alisar},separators=(',',':')))
     f.write_text('{"prefijo":"","titulo":"Pasos a desnivel de la ciudad, por eje (punto 44). Lo escribe source/cruces/motor.mjs ciudad","tableros":[\n'+',\n'.join(json.dumps(t,ensure_ascii=False,separators=(',',':')) for t in nuevos)+'\n],"pasos":[\n'+',\n'.join(json.dumps(t,ensure_ascii=False,separators=(',',':')) for t in hondos)+'\n],"plataformas":'+json.dumps(plat)+',"sin_tm":'+json.dumps(sintm)+',"salidas_elevadas":'+json.dumps(salidas)+'}\n')

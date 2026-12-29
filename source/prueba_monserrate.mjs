@@ -96,8 +96,13 @@ try{
  andar('viacrucis',via(86499973),capa.piso(...via(86499973)[0],suelo(...via(86499973)[0])+.3))
  andar('puerta del teleférico',via(1055550029),suelo(3384,7288)+.25)
  assert.ok(paso<.4,`escalón de ${paso.toFixed(2)} m en ${donde}`)
- // Nadie atraviesa la fachada ni se cae del atrio por el occidente.
- assert.ok(capa.choca(...aMundo(14.5,4.8),.3,PISO));assert.ok(capa.choca(...aMundo(4.2,-30.5),.3,capa.piso(...aMundo(5,-30.5),617.4)))
+ // Por dentro: puerta mayor, nave central hasta las gradas del altar, cruce a la nave oriental, salida por su puerta y nave occidental.
+ paso=0;y=andar('nave',W([14.5,2.6],[14.5,7.5],[13.2,11],[13.2,44],[13.2,45.8],[13.2,46.2],[13.2,44],[20,44],[20.6,43.4],[23.6,43.4],[23.9,14],[23.9,10],[24,4]),PISO)
+ andar('capilla de la Virgen',W([14.5,2.6],[14.5,7.5],[13.2,11],[13.2,27.8],[6.8,27.8],[6.8,43.4],[3,43.4],[3,49.6]),PISO)
+ assert.ok(paso<.25,`escalón de ${paso.toFixed(2)} m en ${donde}`)
+ // Nadie atraviesa la fachada, los pilares, las bancas ni el altar, ni se cae del atrio por el occidente.
+ for(const [u,v] of [[9,4.8],[5.45,18.2],[20.85,29.4],[9,12.7],[13.2,47.2],[13.2,50.2],[4.6,20],[.7,42],[26,40]])assert.ok(capa.choca(...aMundo(u,v),.3,PISO+.2),`se atraviesa ${u},${v}`)
+ assert.ok(capa.choca(...aMundo(4.2,-30.5),.3,capa.piso(...aMundo(5,-30.5),617.4)))
  console.log('Monserrate bien',{salto:+salto.toFixed(2),puntos,triangulos:tri.map(Math.round),paso:+paso.toFixed(3)})
 }finally{await limpiar?.()}
 process.exit(0)

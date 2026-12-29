@@ -13,7 +13,8 @@ import {prepararSede,conjuntoDe} from '../dist/sedes.js'
 import {avanzar,nuevoEstado,CABECERA,choca} from '../dist/avioneta.js'
 const leer=r=>readFile(new URL('../dist/'+r,import.meta.url))
 const previo=globalThis.fetch
-globalThis.fetch=async r=>new Response(await leer(String(r).split('?')[0]))
+// Lo que no existe responde 404, como el servidor: si lanza un error, relieve.js insiste 20 s por cada página que falta.
+globalThis.fetch=async r=>{try{return new Response(await leer(String(r).split('?')[0]))}catch{return new Response(null,{status:404})}}
 await cargarRelieve()
 for(let x=-9984;x<=-6528;x+=768)for(let z=-13800;z<=-11700;z+=768)await cargarPagina(x,z).catch(()=>{})
 globalThis.fetch=previo

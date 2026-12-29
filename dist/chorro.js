@@ -3,6 +3,7 @@
 // 710865974 y la Ermita (nodo 5135498923). Las casas que dan a la plazoleta y a
 // los callejones se sustituyen por id; conservan su colisión salvo el predio que
 // cubría media plazoleta, que se reparte entre la ermita y una casa.
+import {aviso,entrada,oficios,suelto,vitrina} from './candelariaComercio.js'
 const {abs,ceil,cos,floor,hypot,max,min,PI,sin,sqrt}=Math
 
 const casas={
@@ -57,6 +58,8 @@ const firmas=Array.from({length:8},(_,i)=>region((i%4)*256,896+floor(i/4)*64,256
 const textos=['CAFÉ','CHICHERÍA','TIENDA','ARTESANÍAS','EMPANADAS','CANELAZO','BAR','HOSTAL']
 const etiquetas=['KUYA','ZUA','TINGUA','MOX','REK','NUBE','ROLO','PAZ']
 const ATLAS_KEY='atlasChorro'
+// Lo que se vende en el callejón y la plazoleta: se reparte por turno para que dos vecinos no repitan.
+const vendeEmbudo=['bar','artesanias','rapida','cafe','hostal','bar','galeria','restaurante','artesanias','cafe','libros']
 
 function semilla(n){
  let s=(n>>>0)^0x9e3779b9
@@ -257,6 +260,7 @@ function* casa(k,anillo,id,pisos,n,abierto,color,opciones={}){
   const muralCompleto=e.l>=3&&e.l<=16&&(fijo||aleatorio()<zona*.55)
   const crujias=max(1,Math.round(e.l/2.9)),paso=e.l/crujias
   const puertaEn=floor(aleatorio()*crujias)
+  let tienda=null
   // Zócalo de color en el primer metro.
   const tramos=ceil(e.l/3)
   for(let i=0;i<tramos;i++){
@@ -283,18 +287,22 @@ function* casa(k,anillo,id,pisos,n,abierto,color,opciones={}){
    const u=(i+.5)*paso,tg=k.alt(...plano(e,u))
    const puerta=i===puertaEn,local=puerta&&!muralCompleto&&e.l>4&&aleatorio()<(opciones.comercio??.55)
    if(muralCompleto&&!puerta)continue
-   if(puerta){
-    const w=local?1.9:1.15,alto=local?2.45:2.3
+   const muroLibre=min(nivel-.25,pisos>1?tg+3.62:1e9)
+   if(local){
+    const j=opciones.turno?opciones.turno.j++:id,oficio=vendeEmbudo[j%vendeEmbudo.length],voces=oficios[oficio].palabras,{k:K,F}=suelto(k.b,k.alt,e)
+    tienda={i,K,F,q:{u,oficio,texto:voces[(j*3+1)%voces.length],aviso:(j*2)%5,color:(j*5+1)%6}}
+    const w=min(1.7,paso-.7);aleatorio()
+    entrada(K,F,u,tg,w,2.4,n,{pal:{carp:madera}},null,tienda.q);aviso(K,F,u,tg,w,2.4,n,{pal:{carp:madera}},null,tienda.q,muroLibre,i?-1:1)
+   }else if(tienda&&tienda.i===i-1&&min(1.8,muroLibre-.3-tg-.6)>.9){
+    vitrina(tienda.K,tienda.F,u,tg+.6,min(1.8,paso-.8),min(1.8,muroLibre-.3-tg-.6),n,{pal:{carp:madera}},null,tienda.q)
+   }else if(puerta){
+    const w=1.15,alto=2.3
     k.fachada(e,u-w/2-.12,u+w/2+.12,tg-.05,alto+.17,'solid',cal,.03)
     k.fachada(e,u-w/2,u+w/2,tg,alto,'solid',madera,.045)
     if(n===2){
      k.fachada(e,u-.03,u+.03,tg,alto,'solid','#2a211a',.05)
      for(const f of [-.25,.25])k.fachada(e,u+f*w-.14,u+f*w+.14,tg+.35,alto*.36,'solid','#3e2c1f',.052)
      k.fachada(e,u-w/2-.05,u+w/2+.05,tg-.05,.1,'solid',cantera,.06)
-    }
-    if(local&&tg+2.6+.62<nivel-.2){
-     const aviso=avisos[floor(aleatorio()*avisos.length)]
-     k.paño(e,u-1.25,u+1.25,tg+2.62,.62,.04,aviso)
     }
    }else{
     const w=min(1.05,paso*.42),y=tg+1.02,alto=1.3
@@ -739,7 +747,7 @@ export function* dibujar(b,t,n,d,altura,T,mats){
   for(let j=0;j<paredes.length&&vecinos.has(paredes[i]);j++)i=(i+1)%paredes.length
   elegidos.set(id,paredes[i])
  }
- const turno={i:t.id==='9_35'?3:0}
+ const turno={i:t.id==='9_35'?3:0,j:t.id==='9_35'?6:0}
  const muralPlaza=new Set([1331039018,761813130])
  // La Arquería cierra el costado norte de la plazoleta.
  const arqueria=new Set([369855550,1481525499,1137355894])
@@ -747,7 +755,7 @@ export function* dibujar(b,t,n,d,altura,T,mats){
   const p=fichas.get(id),anillo=p[3]
   const callejo=anillo.some(q=>distanciaLinea(q,embudo)<4.5||distanciaLinea(q,dosA)<3.5)
   const pisos=min(2,max(1,p[1]))
-  let opciones={turno,callejon:callejo,comercio:callejo?.45:.7,balcones:pisos>1&&semilla(id+7)()<.22}
+  let opciones={turno,callejon:callejo,comercio:callejo?.8:.85,balcones:pisos>1&&semilla(id+7)()<.22}
   if(arqueria.has(id))opciones={...opciones,arqueria:true,alto:7.2,comercio:0}
   if(muralPlaza.has(id)){
    const q=area(anillo)>0?anillo:anillo.slice().reverse()

@@ -1,0 +1,12 @@
+{
+"predio":"Villas del Madrigal, casas de la Carrera 96 A",
+"fuente":"Fotos de calle de ene-2025: reja negra baja con pilares crema y zócalo de ladrillo. Alineada con las huellas de Catastro.",
+"dentro":[-7420,-20],
+"tramos":[
+ {"tipo":"reja-zocalo","alto":1.9,"color":"#23282a","zocalo":"#8a5d4c","altoZocalo":0.5,"columnas":{"cada":5,"ancho":0.45,"material":"solid","color":"#b8ad92"},"puntos":[[-7490.9,-78.3],[-7478.5,-62.5],[-7462.5,-42],[-7438,-10.5],[-7432,-2.8]]},
+ {"tipo":"reja-zocalo","alto":1.9,"color":"#23282a","zocalo":"#8a5d4c","altoZocalo":0.5,"columnas":{"cada":5,"ancho":0.45,"material":"solid","color":"#b8ad92"},"puntos":[[-7401.2,39.5],[-7388.7,56.5],[-7373,76.8],[-7348.2,108.9]]}
+],
+"porterias":[
+ {"x":-7450.5,"z":-26.5,"ancho":5,"tipo":"talanquera","color":"#23282a","caseta":true,"colorCaseta":"#b8ad92"}
+]
+}

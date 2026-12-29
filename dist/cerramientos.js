@@ -312,13 +312,14 @@ function paral(b,c,x,z,a,ancho,y0,y1,s=0){
 function poste(b,q,x,z,a,sitio,n=2){
  const caja=(m,c,w,y0,y1,d=w,s=0)=>b.box(m,c,x-sin(a)*s,(y0+y1)/2,z+cos(a)*s,w,y1-y0,d,a)
  if(sitio==='columna'){
-  const w=q.columnas.ancho,m=q.columnas.material
+  // `fondo` hace de la columna un paño de muro: ancho a lo largo del lindero y delgado hacia el andén.
+  const w=q.columnas.ancho,D=q.columnas.fondo??w,m=q.columnas.material
   if(m==='brick'){
    // Con la caja de siempre la foto del ladrillo entera cabía en medio metro: aquí va a la escala de los muros.
-   const g=w/2,y0=-.45,y1=q.alto+.12,Q=(u,v,y)=>[x+cos(a)*u-sin(a)*v,y,z+sin(a)*u+cos(a)*v],U=w*.5,V=(y1-y0)*.5
-   for(const [i,j,k,l] of [[-g,g,g,g],[g,g,g,-g],[g,-g,-g,-g],[-g,-g,-g,g]])b.face(m,[Q(i,j,y0),Q(k,l,y0),Q(k,l,y1),Q(i,j,y1)],q.columnas.color,[0,0,U,0,U,V,0,V])
-  }else caja(m,q.columnas.color,w,-.45,q.alto+.12)
-  caja('cement',tono(q.columnas.color,1.08),w+.09,q.alto+.12,q.alto+.19)
+   const g=w/2,h=D/2,y0=-.45,y1=q.alto+.12,Q=(u,v,y)=>[x+cos(a)*u-sin(a)*v,y,z+sin(a)*u+cos(a)*v],V=(y1-y0)*.5
+   for(const [i,j,k,l,U] of [[-g,h,g,h,w*.5],[g,h,g,-h,D*.5],[g,-h,-g,-h,w*.5],[-g,-h,-g,h,D*.5]])b.face(m,[Q(i,j,y0),Q(k,l,y0),Q(k,l,y1),Q(i,j,y1)],q.columnas.color,[0,0,U,0,U,V,0,V])
+  }else caja(m,q.columnas.color,w,-.45,q.alto+.12,D)
+  caja('cement',tono(q.columnas.color,1.08),w+.09,q.alto+.12,q.alto+.19,D+.09)
   return
  }
  switch(q.tipo){

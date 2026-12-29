@@ -9,6 +9,7 @@ Cada casa sale de su huella y de su ficha de Catastro; la receta del barrio dice
 2. Copiar una receta en `dist/casasBarrios.js` y ajustar pesos y colores. Las calles que se miraron van en `fijas`.
 3. Si falta un acabado, dibujarlo en `pieles.py` (muros, techos y pisos) o en `lamina.py` (puertas, rejas y avisos).
 4. Copiar las celdas de la zona desde `microzonas.json` (42 zonas, con su orden) a `celdas.json`, bajo el nombre de la receta, y correr `source/casas/barrio.sh`.
+   Para sumar o cambiar sólo unas celdas, sin volver a publicar toda la ciudad: `sumar.py <receta> <celdas>`.
 5. Comparar con la calle real desde la misma cámara e iterar.
 
 `datos.py` necesita el resumen por lote de la tabla Predios (variable `LOTES`): fachada, cubierta, conservación, década y comercio del predio más grande de cada lote.
@@ -19,6 +20,14 @@ Cada casa sale de su huella y de su ficha de Catastro; la receta del barrio dice
 - Locales por edificio: uno o dos, y completo sólo donde más del 55 % de los predios de la celda tiene comercio (`tope` en `primero`, `casasPopulares.js`).
 - Muros de lindero de los barrios de casa con jardín: `source/predios/muros_jardin.py` y después `source/predios/cerramientos.mjs`. El pasto de esos lotes lo pone `source/vacios/pintar.mjs`.
 - Patio de Corabastos (asfalto, camiones, bahías y arrumes): `patio_mercado.py`, que escribe `dist/patioMercadoDatos.js`.
+
+## Calles de comercio
+
+- Las vitrinas, los tableros y la noche son de toda la ciudad y viven en `dist/narinoVitrinas.js`. Un módulo de barrio sólo dice sus calles, colores y oficios, y llama a `primerPiso`.
+- Manda la palabra del tablero: `vitrinaPara` escoge lo que se ve por la puerta. Si la receta del barrio trae sus propios locales, va con `sinBajo` para que no salgan dos en un vano.
+- `anotarCalles(tramos)` marca las celdas que piden las láminas de comercio.
+- Cadenas: logo en vector si el juego ya lo tiene (`*Marcas.js`, `*Logos.js`); si no, el oficio. Nunca el nombre en letra corriente. `source/prueba_vitrinas.mjs` revisa las cuatro cosas.
+- Palabras y vitrinas nuevas van en la misma lámina: `source/narino/gremios/`.
 
 ## Cuidados
 

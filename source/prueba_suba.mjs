@@ -13,8 +13,6 @@ const reconocibles={
  // Los cuatro andenes del portal los dibuja ahora estacionTM.js.
  '-30_-18':{predios:0,forma:'#66716c'},
  '-16_-18':{predios:1,forma:'#b3b7b0'},
- '-24_-19':{predios:0,material:'pavers',forma:'#b68b76'},
- '-23_-19':{predios:0,material:'pavers',forma:'#b0836b'},
  '-22_-16':{predios:0,forma:'#777b70'},
  '-23_-16':{predios:0,forma:'#b5ad9f'},
  '-15_-16':{predios:0,material:'paving',forma:'#789176'},

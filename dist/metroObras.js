@@ -7,7 +7,7 @@ import {bloque,barra,grua,formarCaja} from './metro.js'
 const {cos,sin,PI,ceil,floor,hypot,atan2}=Math
 // Largo, ancho, y si estorba el paso.
 const talla={contenedor:[6.06,2.44],bano:[1.15,1.15],carpa:[4.6,3.6],varilla:[8.6,1.1],formaleta:[4,2],dovela:[5.2,2.9],monton:[5.6,4.6],tubos:[4.6,2.6],
- canasta:[7,1.5],estiba:[2.4,1.1],retro:[4,2.6],grua:[5,2.8],luz:[1.5,1.2],planta:[2.4,1],escombro:[3.8,3],senal:[.7,.3]}
+ canasta:[7,1.5],estiba:[2.4,1.1],retro:[4,2.6],grua:[4.4,2.3],luz:[1.5,1.2],planta:[2.4,1],escombro:[3.8,3],senal:[.7,.3]}
 const sectores=new Map()
 function guardar(x,z,o){
  const id=floor((x+128)/256)+'_'+floor((z+243)/256)
@@ -29,6 +29,9 @@ export const piezasEnSector=id=>sectores.get(id)??[]
 export function obstaculosObrasMetro(id,poligono){
  for(const {tipo,x,z,a,l} of piezasEnSector(id)){
   if(tipo==='hilera'){if(l>.5)poligono(formarCaja(x,z,l,.46,a))}
+  // Bajo la carpa se pasa: estorban los parales y la mesa. El montón es redondo, no una caja.
+  else if(tipo==='carpa'){const c=cos(a),s=sin(a);for(const [u,v] of [[-2.2,-1.7],[2.2,-1.7],[2.2,1.7],[-2.2,1.7]])poligono(formarCaja(x+c*u-s*v,z+s*u+c*v,.16,.16,a));poligono(formarCaja(x,z,2.2,.8,a))}
+  else if(tipo==='monton'){const [L,W]=talla.monton,c=cos(a),s=sin(a);poligono(Array.from({length:8},(_,i)=>{const t=i*PI/4,u=cos(t)*L*.43,v=sin(t)*W*.43;return [x+c*u-s*v,z+s*u+c*v]}))}
   else poligono(formarCaja(x,z,...talla[tipo],a))
  }
 }

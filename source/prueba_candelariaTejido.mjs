@@ -88,7 +88,7 @@ try{
    }}
    for(const _ of dibujar(lote,{id:sector},n,d,altura,T)){maxPaso=Math.max(maxPaso,cuenta-paso);paso=cuenta}
    assert.ok(maxPaso<4000,sector+' paso '+maxPaso)
-   for(const m of materiales)assert.ok(['cement','solid','brick',TEJA].includes(m),m)
+   for(const m of materiales)assert.ok(['cement','solid','brick','difusorVirrey',TEJA].includes(m),m)
    caras[n]+=cuenta
   }
   const ocupa=ocupacionTejido(sector,d)

@@ -2,10 +2,17 @@
 // Las huellas catastrales conservan su colisión en espacio.js.
 const centro=2212984323,anexo=2212521524
 const celdaCentro='-14_-33',celdaAnexo='-15_-34'
-export const celdasPortalNorte=[celdaCentro,celdaAnexo,'-14_-34','-14_-35','-13_-33','-13_-31','-13_-32']
+export const celdasPortalNorte=[celdaCentro,celdaAnexo,'-14_-34','-14_-35','-13_-33','-13_-31','-13_-32','-12_-31','-13_-30']
 export function sustituye(id,celda){
  return id===centro&&celda===celdaCentro||id===anexo&&celda===celdaAnexo
 }
+
+import {arco,cinta,letra,poner} from './almacenesMarcas.js'
+import {CELDAS as celdasPlaza,choquesPlaza,dibujarPlaza,estorba} from './portalNortePlaza.js'
+import {CELDA as celdaAcceso,choques,dibujarAcceso} from './portalNorteAcceso.js'
+
+export {prepararCelda} from './portalNortePlaza.js'
+export function arboladoOnce(id,d){if(celdasPlaza.includes(id))d[3]=d[3].filter(([x,z])=>!estorba(x,z))}
 
 const crema='#cabc9d',carbon='#373d3e',vidrio='#49656a',metal='#8c9492',concreto='#a8a596'
 const cubierta='#9b9f99',verde='#687849',ladrillo='#a77862',amarillo='#d7ad58'
@@ -43,28 +50,25 @@ function dibujo(b,h,T){
   const suelo=h(...q)
   b.rod('solid',c,pos(q,suelo+base),pos(q,suelo+y),r,r*.88,5)
  }
- return {h,pos,plano,paño,caja,poste}
+ return {b,h,pos,plano,paño,caja,poste}
 }
 
-// Rótulo en geometría plana, legible sin imágenes externas a pie de calle.
-const glifos={
- S:['11111','10000','11111','00001','11111'],A:['01110','10001','11111','10001','10001'],
- N:['10001','11001','10101','10011','10001'],T:['11111','00100','00100','00100','00100'],
- F:['11111','10000','11110','10000','10000'],E:['11111','10000','11110','10000','11111'],
- P:['11110','10001','11110','10000','10000'],O:['01110','10001','10001','10001','01110'],
- R:['11110','10001','11110','10100','10010'],L:['10000','10000','10000','10000','11111'],
- U:['10001','10001','10001','10001','01110'],H:['10001','10001','11111','10001','10001'],
- C:['01111','10000','10000','10000','01111'],I:['11111','00100','00100','00100','11111'],
- '1':['01100','00100','00100','00100','01110'],'8':['01110','10001','01110','10001','01110'],
- '3':['11110','00001','01110','00001','11110'],'7':['11111','00001','00010','00100','00100']
+// Rótulos en trazos vectoriales: las letras de almacenesMarcas.js y las cuatro cifras que hacen falta aquí.
+function cifra(c,w,h,g){
+ const e=g/2,palo=x=>[[x-e,-e],[x+e,-e],[x+e,h+e],[x-e,h+e]],r=w/2,m=h*.52
+ if(c==='1')return [w*.55,[palo(w*.45),[[-e*.2,h*.74],[w*.45,h*.94],[w*.45,h+e],[-e*.2,h*.74+g]]]]
+ if(c==='7')return [w,[[[-e,h-e],[w+e,h-e],[w+e,h+e],[-e,h+e]],[[w*.2,-e],[w*.2+g*1.05,-e],[w+e,h-e],[w-g*.6,h-e]]]]
+ if(c==='8')return [w,[...cinta(arco(r,h-(h-m)/2,r*.92,(h-m)/2,0,342,18),g,true),...cinta(arco(r,m/2,r,m/2,0,342,18),g,true)]]
+ return [w,[...cinta(arco(r,h-(h-m)/2,r*.92,(h-m)/2,150,-90,12),g),...cinta(arco(r,m/2,r,m/2,90,-150,12),g)]]
 }
 function letras(k,e,texto,centro,y,escala,v,color){
- let u=centro+texto.length*3*escala
- for(const letra of texto){
-  for(const [j,fila] of (glifos[letra]??[]).entries())for(const barra of fila.matchAll(/1+/g))
-   k.paño(e,u-(barra.index+barra[0].length)*escala,barra[0].length*escala,y+(4-j)*escala,y+(5-j)*escala,v,color)
-  u-=6*escala
+ const w=3.1*escala,h=4.2*escala,g=.85*escala,piezas=[];let x=0
+ for(const c of texto){
+  if(c===' '){x+=w*.75;continue}
+  const [a,l]=/\d/.test(c)?cifra(c,w,h,g):letra(c,w,h,g,w*.32);piezas.push([x+g/2,l]);x+=a+g*1.75
  }
+ const mitad=(x-g*.75)/2
+ poner(k.b,piezas.flatMap(([d,l])=>l.map(p=>[color,p.map(([a,b])=>[a+d-mitad,b+g/2])])),(a,b,d)=>k.pos(punto(e,centro-a,v+d),y+b),0,0,1)
 }
 function marcaSantafe(b,k,e,u,y,w,v){
  const p=(i,j)=>k.pos(punto(e,u+w*(.5-i),v),y+(j-.5)*w*40/134)
@@ -117,7 +121,6 @@ const norte=borde([-3766,-8771],[-3638,-8814.5])
 const macetasAutopista=[8,19,72,82]
 const columnasAutopista=[29,39.5,52.5,63]
 const cochera=borde([-3795,-8782],[-3695,-8815])
-const bermaPortal=borde([-3340,-7927],[-3349,-7954])
 const azotea=borde([-3806,-8702],[-3581,-8775])
 
 function* fachada(k,b,n){
@@ -187,18 +190,18 @@ function* techos(k,n){
 const estacionamiento=borde([-3792.5,-8771.7],[-3697.2,-8804.4])
 const coches=[[6.9,'#6b4c47'],[17.5,'#bcc2c0'],[28.1,'#4e5e6c'],[44,'#b6b1a6'],[54.6,'#686d6c'],
  [65.2,'#854b45'],[75.8,'#afb1ac'],[89,'#555e62']]
-const frentePortal=borde([-3341,-7907],[-3359.1,-7967])
 const borde187=borde([-3666,-8816],[-3628,-8829])
 const separador=borde([-3450,-8363],[-3504,-8532])
 const jardineras={
- '-14_-34':[[borde187,12,8,8,1.25],[borde187,25,8,8,1.25]],
- '-13_-31':[[bermaPortal,12,5.5,9,1.45]]
+ '-14_-34':[[borde187,12,8,8,1.25],[borde187,25,8,8,1.25]]
 }
-const defensas={'-15_-34':[[cochera,34,5.15],[cochera,42,5.15]],'-13_-31':[[frentePortal,12,3.4],[frentePortal,23,3.4],[frentePortal,34,3.4]]}
+const defensas={'-15_-34':[[cochera,34,5.15],[cochera,42,5.15]]}
 const orient=e=>Math.atan2(e.z,e.x)
 
 export function murosInstitucionales(id,rectangulo){
  for(const [e,u,v,w,d] of jardineras[id]??[])rectangulo(...punto(e,u,v),w,d,orient(e))
+ if(id===celdaAcceso)choques(rectangulo)
+ if(celdasPlaza.includes(id))choquesPlaza(id,rectangulo)
  for(const [e,u,v] of defensas[id]??[])rectangulo(...punto(e,u,v),.28,.28,0)
  if(id===celdaAnexo){
   for(const [u] of coches)rectangulo(...punto(estacionamiento,u,3.38),1.77,4.24,orient(estacionamiento))
@@ -251,11 +254,6 @@ function* suelo(k,id,n){
   for(let u=2;u<35;u+=8)k.poste(punto(borde187,u,2.8),.078,3.35,carbon)
   yield
  }
- if(id==='-13_-31'){
-  pintar(k,frentePortal,1,2.9,41,5.2,ladrillo,.195,'pavers')
-  for(const u of [7,38])k.poste(punto(frentePortal,u,5.3),.09,4.45,carbon)
-  yield
- }
  if(id==='-13_-32'){
   for(let u=5;u<76;u+=14){
    const q=punto(separador,u,0)
@@ -266,7 +264,7 @@ function* suelo(k,id,n){
  }
 }
 
-export function* dibujar(b,t,n,d,h,T){
+export function* dibujar(b,t,n,d,h,T,mats){
  const k=dibujo(b,h,T)
  const id=t.id
  if(id===celdaCentro||id===celdaAnexo){
@@ -286,5 +284,7 @@ export function* dibujar(b,t,n,d,h,T){
   letras(k,e,id==='-14_-35'?'CALLE 187':'CALLE 183',9,y+3.04,.068,.081,'#ece9d5')
   yield
  }
+ if(id===celdaAcceso)yield* dibujarAcceso(b,n,h,T)
+ if(celdasPlaza.includes(id))yield* dibujarPlaza(b,id,n,h,T,mats)
  yield* suelo(k,id,n)
 }

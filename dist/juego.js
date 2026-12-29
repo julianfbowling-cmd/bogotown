@@ -16,7 +16,7 @@ import {ambulancias} from './ambulancias.js'
 import {anticipoTransito,transito,limpiarTransito,zonaExterior,rutaLigera,muestraLigera} from './transito.js'
 import {repartirSubidas} from './subidas.js'
 import {telefono,tactil} from './telefono.js'
-import {insistir} from './turnos.js'
+import {insistir,cuadro,alCuadro} from './turnos.js'
 import {seguirDedo} from './dedo.js'
 import {prepararProgramas,anticiparInicio,anticiparVariantes,puertaProgramas,filaGPU} from './prepararProgramas.js'
 import {reflejar} from './metal.js'
@@ -79,6 +79,7 @@ import {plan} from './planificador.js'
 import {calentarFuentes} from './fuentes.js'
 import {bebes} from './bebes.js'
 import {vendedores} from './vendedores.js'
+import {calleViva} from './calleViva.js'
 const opciones=new URLSearchParams(location.search)
 const larga=opciones.get('prueba')==='fluidez',probar=larga||opciones.get('prueba')==='15'
 const ruta=opciones.get('prueba'),paseo=['costado','giro','angulo'].includes(ruta)
@@ -100,7 +101,7 @@ const autosPreparados=opciones.get('autos')==='no'?null:prepararAutos()
 uso.etapa('abriendo la ciudad')
 const [data,roads,ids]=await Promise.all([...['barrio.json','vias.json','ciudad/nucleo.json'].map(f=>insistir(()=>fetch(f).then(r=>r.json()))),setup(),cargarRelieve()])
 $('#status').textContent=tr('Preparando la cuadra…');uso.etapa('armando la cuadra')
-await new Promise(r=>requestAnimationFrame(r))
+await cuadro()
 // Sin enlace en paralelo cada programa ocupa al proceso de la GPU de 30 a 300 ms. Armar el núcleo no le deja el hilo a nadie por
 // más de un segundo: pedir antes los materiales que lleva toda cuadra, para que se compilen en ese rato.
 const deUnoEnUno=telefono&&!renderer.extensions.has('KHR_parallel_shader_compile')
@@ -388,6 +389,7 @@ if(deUnoEnUno&&precompilar&&!soloVista){
  const anticipar=scene.userData.anticiparPrograma
  if(anticipar){
   anticipoPerro().forEach(anticipar)
+  anticipar(new T.Mesh(new T.BufferGeometry(),mats.raya)) // rayas de canchas y cupos: hay en casi todas las cuadras
   import('./casasPopulares.js').then(m=>m.anticipoCasas(T,mats)).then(l=>l.forEach(anticipar)).catch(e=>console.warn('No se pudieron adelantar las casas.',e))
  }
  ciudad.alCeder=()=>variantes?.paso()
@@ -594,6 +596,7 @@ function disparoJugador(x,y,z,tx,ty,tz,delito){
 const gente=personajes({T,scene,p,altura})
 const coches=bebes()
 const ambulantes=vendedores({T,scene,altura})
+const usada=calleViva({altura})
 const jauria=perros()
 const deporte=deportistas()
 // Domingos y festivos de 7 a 2, hora de Bogotá (ciclovia.js). ?ciclovia=1 la abre siempre y ?ciclovia=0 la quita.
@@ -1363,6 +1366,7 @@ function tick(now){
   vida(p,dt,now,entorno)
   coches.actualizar(dt,p,entorno,!cargaInicial.hidden)
   ambulantes.actualizar(dt,p,entorno,now)
+  usada.actualizar(p,entorno,now)
   jauria.actualizar(dt,p)
   // También mientras carga: al entrar, la calle ya está cerrada y no hay tirones por armar a la gente.
   ciclo.actualizar(dt,p,!!p.seat?.avion)
@@ -1437,7 +1441,10 @@ function tick(now){
    if(midiendo)contador?.dibujar(now,ms)
   }
  }else{t0=0;uso.pausa();contador?.reiniciar();diagnostico?.pausa()}
- if(!cargaInicial.hidden&&!viajando&&comprobarInicio())return
+ if(!cargaInicial.hidden&&!viajando){
+  if(!comprobarInicio())alCuadro(tick)
+  return
+ }
  requestAnimationFrame(tick)
 }
 await prepararInicio()
@@ -1492,6 +1499,7 @@ async function prepararInicio(){
    gente.actualizar(0,ahora)
   }
   coches.actualizar(0,p,entorno,true)
+  usada.actualizar(p,entorno,ahora)
   if(!personas)personas=vida(p,0,ahora,entorno,true)
   if(!autos){
    const dosRuedas=updateRides(p)
@@ -1570,7 +1578,7 @@ function comprobarInicio(){
  function presentar(){
   const espera=valla?gl.clientWaitSync(valla,0,0):0
   if(valla&&espera===gl.TIMEOUT_EXPIRED&&performance.now()<limite){
-   requestAnimationFrame(presentar);return
+   alCuadro(presentar);return
   }
   if(valla)gl.deleteSync(valla)
   try{precompilar?.consultar(espera===gl.ALREADY_SIGNALED||espera===gl.CONDITION_SATISFIED)}catch(e){console.warn('No se pudieron consultar los programas.',e)}
@@ -1590,7 +1598,7 @@ function comprobarInicio(){
   then=performance.now();t0=0
   requestAnimationFrame(tick)
  }
- requestAnimationFrame(presentar)
+ alCuadro(presentar)
  return true
 }
 if(paseo)say(tr('Carrera 16 · Toca para tomar el control'))

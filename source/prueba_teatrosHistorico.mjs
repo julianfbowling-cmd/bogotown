@@ -7,7 +7,7 @@ import {gunzipSync} from 'node:zlib'
 import * as T from '../dist/three.module.min.js'
 import {altura,cargarPagina} from '../dist/relieve.js'
 import * as teatros from '../dist/teatrosHistorico.js'
-const otros=await Promise.all(['candelaria','candelariaTejido','centroHitos','oro','chorro'].map(m=>import('../dist/'+m+'.js')))
+const otros=await Promise.all(['candelaria','candelariaTejido','centroHitos','oro','monserratePatio','monserrateQuinta','chorro'].map(m=>import('../dist/'+m+'.js')))
 
 const dist=new URL('../dist/',import.meta.url),leer=p=>readFile(new URL(p,dist)),fetchReal=globalThis.fetch
 globalThis.fetch=async p=>new Response(await leer(String(p).split('?')[0]))

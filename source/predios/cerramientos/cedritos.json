@@ -1,0 +1,1866 @@
+{
+"predio": "Conjuntos de Cedritos",
+"fuente": "Contornos de OpenStreetMap (ODbL).",
+"dentro": [
+-300,
+-5000
+],
+"tramos": [
+{
+"tipo": "reja-zocalo",
+"nombre": "La Giralda",
+"puntos": [
+[
+-1024.69,
+-4920.99
+],
+[
+-1011.16,
+-4922.29
+]
+],
+"alto": 2.2,
+"color": "#26292a",
+"zocalo": "#a5563b",
+"altoZocalo": 0.5,
+"ligero": true,
+"dentro": [
+-1013.8,
+-4884.8
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Agrupación Residencial Durango",
+"puntos": [
+[
+-422.29,
+-5111.95
+],
+[
+-418.38,
+-5109.48
+],
+[
+-415.48,
+-5089.16
+]
+],
+"alto": 2.2,
+"color": "#26292a",
+"zocalo": "#a5563b",
+"altoZocalo": 0.5,
+"ligero": true,
+"dentro": [
+-452.4,
+-5119.8
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Santa Cruz de Sotavento",
+"puntos": [
+[
+-482.24,
+-5194.2
+],
+[
+-437.8,
+-5196.87
+],
+[
+-436.85,
+-5197.4
+]
+],
+"alto": 2.5,
+"color": "#2f4a3c",
+"zocalo": "#b3aea3",
+"altoZocalo": 0.4,
+"ligero": true,
+"dentro": [
+-435.2,
+-5165.8
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Quintas de Aranjuez",
+"puntos": [
+[
+-665.65,
+-5054.46
+],
+[
+-666.18,
+-5063.41
+]
+],
+"alto": 2.5,
+"color": "#e4e2da",
+"zocalo": "#b3aea3",
+"altoZocalo": 0.4,
+"ligero": true,
+"dentro": [
+-600.2,
+-5090.1
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "La Selva",
+"puntos": [
+[
+-318.65,
+-5203.67
+],
+[
+-311.11,
+-5204.04
+]
+],
+"alto": 2.35,
+"color": "#26292a",
+"zocalo": "#a5563b",
+"altoZocalo": 0.7,
+"ligero": true,
+"dentro": [
+-311.4,
+-5175.4
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Tayrona",
+"puntos": [
+[
+-374.86,
+-4831.81
+],
+[
+-372.53,
+-4820.14
+]
+],
+"alto": 2.5,
+"color": "#e4e2da",
+"zocalo": "#b3aea3",
+"altoZocalo": 0.4,
+"ligero": true,
+"dentro": [
+-449.6,
+-4822.1
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Country Plaza",
+"puntos": [
+[
+217.45,
+-4848.79
+],
+[
+217.84,
+-4842.76
+]
+],
+"alto": 2.5,
+"color": "#26292a",
+"zocalo": "#b3aea3",
+"altoZocalo": 0.4,
+"ligero": true,
+"dentro": [
+177.8,
+-4814.4
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Country Plaza",
+"puntos": [
+[
+219.58,
+-4815.6
+],
+[
+220.55,
+-4800.51
+]
+],
+"alto": 2.5,
+"color": "#26292a",
+"zocalo": "#b3aea3",
+"altoZocalo": 0.4,
+"ligero": true,
+"dentro": [
+177.8,
+-4814.4
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Altos del Bosque",
+"puntos": [
+[
+384.78,
+-4766.77
+],
+[
+375.86,
+-4765.7
+]
+],
+"alto": 2.5,
+"color": "#2f4a3c",
+"zocalo": "#b3aea3",
+"altoZocalo": 0.4,
+"ligero": true,
+"dentro": [
+339.9,
+-4784.8
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Altos del Bosque",
+"puntos": [
+[
+358.03,
+-4763.55
+],
+[
+330.03,
+-4760.36
+]
+],
+"alto": 2.5,
+"color": "#2f4a3c",
+"zocalo": "#b3aea3",
+"altoZocalo": 0.4,
+"ligero": true,
+"dentro": [
+339.9,
+-4784.8
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Santa Ana Bosque",
+"puntos": [
+[
+232.2,
+-4861.89
+],
+[
+232.36,
+-4862.8
+],
+[
+278.27,
+-4825.12
+],
+[
+296.57,
+-4789.1
+],
+[
+299.03,
+-4758.09
+]
+],
+"alto": 2.35,
+"color": "#e4e2da",
+"zocalo": "#a5563b",
+"altoZocalo": 0.7,
+"ligero": true,
+"dentro": [
+258.3,
+-4820.8
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Bahía Country",
+"puntos": [
+[
+168.04,
+-4732.07
+],
+[
+223.99,
+-4737.15
+],
+[
+227.31,
+-4734.77
+],
+[
+235.17,
+-4676.26
+]
+],
+"alto": 2.2,
+"color": "#26292a",
+"zocalo": "#a5563b",
+"altoZocalo": 0.5,
+"ligero": true,
+"dentro": [
+187.5,
+-4714.7
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Country Reservado II",
+"puntos": [
+[
+261.27,
+-4644.45
+],
+[
+265.07,
+-4610.19
+]
+],
+"alto": 2.2,
+"color": "#26292a",
+"zocalo": "#a5563b",
+"altoZocalo": 0.5,
+"ligero": true,
+"dentro": [
+221.8,
+-4633.3
+],
+"seto": {
+"alto": 1.7,
+"fondo": 0.6
+}
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Country Reservado II",
+"puntos": [
+[
+236.56,
+-4673.54
+],
+[
+239.58,
+-4671.04
+],
+[
+240.75,
+-4668.35
+]
+],
+"alto": 2.2,
+"color": "#26292a",
+"zocalo": "#a5563b",
+"altoZocalo": 0.5,
+"ligero": true,
+"dentro": [
+221.8,
+-4633.3
+],
+"seto": {
+"alto": 1.7,
+"fondo": 0.6
+}
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Abadía del Bosque",
+"puntos": [
+[
+313.34,
+-4635.56
+],
+[
+312.54,
+-4631.36
+],
+[
+310.11,
+-4629.97
+]
+],
+"alto": 2.35,
+"color": "#e4e2da",
+"zocalo": "#a5563b",
+"altoZocalo": 0.7,
+"ligero": true,
+"dentro": [
+280.5,
+-4685.5
+],
+"seto": {
+"alto": 1.7,
+"fondo": 0.6
+}
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Alcalá",
+"puntos": [
+[
+433.99,
+-4887.27
+],
+[
+455.24,
+-4774.68
+]
+],
+"alto": 2.2,
+"color": "#e4e2da",
+"zocalo": "#a5563b",
+"altoZocalo": 0.5,
+"ligero": true,
+"dentro": [
+409.8,
+-4812.8
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Camino del Cerro",
+"puntos": [
+[
+279.72,
+-6271.3
+],
+[
+260.97,
+-6310.58
+]
+],
+"alto": 2.2,
+"color": "#2f4a3c",
+"zocalo": "#a5563b",
+"altoZocalo": 0.5,
+"ligero": true,
+"dentro": [
+317.6,
+-6302.2
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Camino del Cerro",
+"puntos": [
+[
+354.7,
+-6328.44
+],
+[
+371.41,
+-6333.19
+],
+[
+373.09,
+-6330.7
+]
+],
+"alto": 2.2,
+"color": "#2f4a3c",
+"zocalo": "#a5563b",
+"altoZocalo": 0.5,
+"ligero": true,
+"dentro": [
+317.6,
+-6302.2
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Camino del Cerro",
+"puntos": [
+[
+384.88,
+-6313.29
+],
+[
+392.46,
+-6302.09
+]
+],
+"alto": 2.2,
+"color": "#2f4a3c",
+"zocalo": "#a5563b",
+"altoZocalo": 0.5,
+"ligero": true,
+"dentro": [
+317.6,
+-6302.2
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Amarkay",
+"puntos": [
+[
+261.41,
+-5949.12
+],
+[
+264.01,
+-5928.01
+],
+[
+264.68,
+-5927.06
+],
+[
+260.14,
+-5926.92
+]
+],
+"alto": 2.5,
+"color": "#e4e2da",
+"zocalo": "#b3aea3",
+"altoZocalo": 0.4,
+"ligero": true,
+"dentro": [
+229.6,
+-5938.6
+],
+"seto": {
+"alto": 1.7,
+"fondo": 0.6
+}
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Arboleda del Country",
+"puntos": [
+[
+236.32,
+-4083.6
+],
+[
+218.97,
+-4121.11
+]
+],
+"alto": 2.2,
+"color": "#2f4a3c",
+"zocalo": "#a5563b",
+"altoZocalo": 0.5,
+"ligero": true,
+"dentro": [
+277.7,
+-4093.1
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Los Saucos",
+"puntos": [
+[
+-325.42,
+-5219.8
+],
+[
+-349.76,
+-5218.84
+]
+],
+"alto": 2.5,
+"color": "#26292a",
+"zocalo": "#b3aea3",
+"altoZocalo": 0.4,
+"ligero": true,
+"dentro": [
+-357.9,
+-5251.9
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Los Saucos",
+"puntos": [
+[
+-361.77,
+-5218.13
+],
+[
+-377.24,
+-5217.44
+]
+],
+"alto": 2.5,
+"color": "#26292a",
+"zocalo": "#b3aea3",
+"altoZocalo": 0.4,
+"ligero": true,
+"dentro": [
+-357.9,
+-5251.9
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Belmira",
+"puntos": [
+[
+270.61,
+-5361.15
+],
+[
+268.96,
+-5415.33
+],
+[
+269.91,
+-5416.37
+],
+[
+272.88,
+-5416.48
+]
+],
+"alto": 2.35,
+"color": "#26292a",
+"zocalo": "#a5563b",
+"altoZocalo": 0.7,
+"ligero": true,
+"dentro": [
+305.1,
+-5338.6
+],
+"seto": {
+"alto": 1.7,
+"fondo": 0.6
+}
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Belmira",
+"puntos": [
+[
+273.45,
+-5267.84
+],
+[
+273.18,
+-5276.87
+]
+],
+"alto": 2.35,
+"color": "#26292a",
+"zocalo": "#a5563b",
+"altoZocalo": 0.7,
+"ligero": true,
+"dentro": [
+305.1,
+-5338.6
+],
+"seto": {
+"alto": 1.7,
+"fondo": 0.6
+}
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Belmira III",
+"puntos": [
+[
+310.92,
+-5134.87
+],
+[
+313.47,
+-5127.67
+]
+],
+"alto": 2.2,
+"color": "#2f4a3c",
+"zocalo": "#a5563b",
+"altoZocalo": 0.5,
+"ligero": true,
+"dentro": [
+258.8,
+-5125.6
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Belmira III",
+"puntos": [
+[
+317.54,
+-5117.97
+],
+[
+321.34,
+-5109.97
+]
+],
+"alto": 2.2,
+"color": "#2f4a3c",
+"zocalo": "#a5563b",
+"altoZocalo": 0.5,
+"ligero": true,
+"dentro": [
+258.8,
+-5125.6
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Belmira III",
+"puntos": [
+[
+277.48,
+-5105.52
+],
+[
+256.53,
+-5103.73
+]
+],
+"alto": 2.2,
+"color": "#2f4a3c",
+"zocalo": "#a5563b",
+"altoZocalo": 0.5,
+"ligero": true,
+"dentro": [
+258.8,
+-5125.6
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Belmira III",
+"puntos": [
+[
+207.97,
+-5111.34
+],
+[
+206.61,
+-5125.01
+]
+],
+"alto": 2.2,
+"color": "#2f4a3c",
+"zocalo": "#a5563b",
+"altoZocalo": 0.5,
+"ligero": true,
+"dentro": [
+258.8,
+-5125.6
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Caobos del Norte",
+"puntos": [
+[
+114.64,
+-5798.48
+],
+[
+128.08,
+-5799.61
+]
+],
+"alto": 2.35,
+"color": "#26292a",
+"zocalo": "#a5563b",
+"altoZocalo": 0.7,
+"ligero": true,
+"dentro": [
+92.4,
+-5761.0
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Caobos del Norte",
+"puntos": [
+[
+129.15,
+-5798.71
+],
+[
+131.07,
+-5774.98
+]
+],
+"alto": 2.35,
+"color": "#26292a",
+"zocalo": "#a5563b",
+"altoZocalo": 0.7,
+"ligero": true,
+"dentro": [
+92.4,
+-5761.0
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Caobos del Norte",
+"puntos": [
+[
+131.55,
+-5769.05
+],
+[
+134.79,
+-5729.01
+]
+],
+"alto": 2.35,
+"color": "#26292a",
+"zocalo": "#a5563b",
+"altoZocalo": 0.7,
+"ligero": true,
+"dentro": [
+92.4,
+-5761.0
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Cedro Madeira II",
+"puntos": [
+[
+-383.22,
+-6061.31
+],
+[
+-363.76,
+-6061.63
+]
+],
+"alto": 2.5,
+"color": "#e4e2da",
+"zocalo": "#b3aea3",
+"altoZocalo": 0.4,
+"ligero": true,
+"dentro": [
+-373.7,
+-6029.0
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Refugio del Parque",
+"puntos": [
+[
+-19.28,
+-6344.29
+],
+[
+-7.24,
+-6344.57
+]
+],
+"alto": 2.2,
+"color": "#26292a",
+"zocalo": "#a5563b",
+"altoZocalo": 0.5,
+"ligero": true,
+"dentro": [
+29.0,
+-6331.6
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Plaza Cedro",
+"puntos": [
+[
+-324.06,
+-6102.67
+],
+[
+-323.85,
+-6096.72
+],
+[
+-323.32,
+-6095.75
+],
+[
+-357.82,
+-6094.32
+]
+],
+"alto": 2.2,
+"color": "#26292a",
+"zocalo": "#a5563b",
+"altoZocalo": 0.5,
+"ligero": true,
+"dentro": [
+-344.0,
+-6126.4
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "La Alameda (torres)",
+"puntos": [
+[
+382.96,
+-4748.06
+],
+[
+388.5,
+-4748.87
+],
+[
+390.9,
+-4746.78
+],
+[
+395.29,
+-4747.22
+]
+],
+"alto": 2.35,
+"color": "#e4e2da",
+"zocalo": "#a5563b",
+"altoZocalo": 0.7,
+"ligero": true,
+"dentro": [
+381.1,
+-4683.9
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "La Alameda (torres)",
+"puntos": [
+[
+457.33,
+-4758.16
+],
+[
+466.13,
+-4708.37
+],
+[
+398.11,
+-4577.0
+],
+[
+335.09,
+-4566.54
+],
+[
+334.17,
+-4565.87
+],
+[
+334.02,
+-4567.34
+]
+],
+"alto": 2.35,
+"color": "#e4e2da",
+"zocalo": "#a5563b",
+"altoZocalo": 0.7,
+"ligero": true,
+"dentro": [
+381.1,
+-4683.9
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Vergel del Country",
+"puntos": [
+[
+238.41,
+-4220.73
+],
+[
+246.47,
+-4224.46
+]
+],
+"alto": 2.5,
+"color": "#e4e2da",
+"zocalo": "#b3aea3",
+"altoZocalo": 0.4,
+"ligero": true,
+"dentro": [
+244.8,
+-4188.6
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Vergel del Country",
+"puntos": [
+[
+217.72,
+-4123.74
+],
+[
+182.99,
+-4194.93
+],
+[
+182.09,
+-4195.59
+],
+[
+194.47,
+-4201.11
+]
+],
+"alto": 2.5,
+"color": "#e4e2da",
+"zocalo": "#b3aea3",
+"altoZocalo": 0.4,
+"ligero": true,
+"dentro": [
+244.8,
+-4188.6
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Cedro Madeira I",
+"puntos": [
+[
+-330.91,
+-6062.92
+],
+[
+-299.66,
+-6064.74
+]
+],
+"alto": 2.35,
+"color": "#26292a",
+"zocalo": "#a5563b",
+"altoZocalo": 0.7,
+"ligero": true,
+"dentro": [
+-318.7,
+-6016.4
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Cedro Madeira III",
+"puntos": [
+[
+-290.42,
+-5895.5
+],
+[
+-322.97,
+-5894.31
+]
+],
+"alto": 2.2,
+"color": "#2f4a3c",
+"zocalo": "#a5563b",
+"altoZocalo": 0.5,
+"ligero": true,
+"dentro": [
+-313.6,
+-5944.8
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Murano",
+"puntos": [
+[
+-512.32,
+-5794.24
+],
+[
+-519.91,
+-5793.6
+]
+],
+"alto": 2.5,
+"color": "#e4e2da",
+"zocalo": "#b3aea3",
+"altoZocalo": 0.4,
+"ligero": true,
+"dentro": [
+-490.8,
+-5808.6
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Bosques de Timaná",
+"puntos": [
+[
+11.06,
+-5719.21
+],
+[
+15.61,
+-5725.05
+],
+[
+15.11,
+-5731.43
+]
+],
+"alto": 2.5,
+"color": "#26292a",
+"zocalo": "#b3aea3",
+"altoZocalo": 0.4,
+"ligero": true,
+"dentro": [
+22.7,
+-5732.7
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "El Parque",
+"puntos": [
+[
+-472.41,
+-5498.81
+],
+[
+-470.24,
+-5487.35
+],
+[
+-471.49,
+-5486.2
+]
+],
+"alto": 2.2,
+"color": "#2f4a3c",
+"zocalo": "#a5563b",
+"altoZocalo": 0.5,
+"ligero": true,
+"dentro": [
+-491.6,
+-5533.6
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Los Barrejos",
+"puntos": [
+[
+-559.83,
+-5363.38
+],
+[
+-575.05,
+-5362.48
+]
+],
+"alto": 2.2,
+"color": "#e4e2da",
+"zocalo": "#a5563b",
+"altoZocalo": 0.5,
+"ligero": true,
+"dentro": [
+-560.0,
+-5389.6
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Hacienda II",
+"puntos": [
+[
+-946.67,
+-5050.67
+],
+[
+-947.56,
+-5062.83
+]
+],
+"alto": 2.5,
+"color": "#2f4a3c",
+"zocalo": "#b3aea3",
+"altoZocalo": 0.4,
+"ligero": true,
+"dentro": [
+-915.2,
+-5055.0
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Panorama",
+"puntos": [
+[
+-772.09,
+-5176.78
+],
+[
+-694.48,
+-5180.62
+]
+],
+"alto": 2.5,
+"color": "#2f4a3c",
+"zocalo": "#b3aea3",
+"altoZocalo": 0.4,
+"ligero": true,
+"dentro": [
+-738.5,
+-5132.4
+],
+"seto": {
+"alto": 1.7,
+"fondo": 0.6
+}
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Cedritos 142",
+"puntos": [
+[
+-640.88,
+-5182.72
+],
+[
+-634.63,
+-5182.87
+]
+],
+"alto": 2.35,
+"color": "#26292a",
+"zocalo": "#a5563b",
+"altoZocalo": 0.7,
+"ligero": true,
+"dentro": [
+-621.5,
+-5161.4
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "PH 142 I",
+"puntos": [
+[
+-559.95,
+-5186.35
+],
+[
+-552.66,
+-5187.51
+]
+],
+"alto": 2.5,
+"color": "#26292a",
+"zocalo": "#b3aea3",
+"altoZocalo": 0.4,
+"ligero": true,
+"dentro": [
+-542.8,
+-5160.2
+],
+"seto": {
+"alto": 1.7,
+"fondo": 0.6
+}
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "PH 142 I",
+"puntos": [
+[
+-531.96,
+-5189.05
+],
+[
+-523.08,
+-5189.72
+]
+],
+"alto": 2.5,
+"color": "#26292a",
+"zocalo": "#b3aea3",
+"altoZocalo": 0.4,
+"ligero": true,
+"dentro": [
+-542.8,
+-5160.2
+],
+"seto": {
+"alto": 1.7,
+"fondo": 0.6
+}
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "PH 142 II",
+"puntos": [
+[
+-520.05,
+-5189.9
+],
+[
+-503.22,
+-5190.74
+]
+],
+"alto": 2.2,
+"color": "#26292a",
+"zocalo": "#a5563b",
+"altoZocalo": 0.5,
+"ligero": true,
+"dentro": [
+-502.4,
+-5168.7
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Spazio",
+"puntos": [
+[
+-415.06,
+-5086.21
+],
+[
+-412.45,
+-5068.13
+]
+],
+"alto": 2.2,
+"color": "#e4e2da",
+"zocalo": "#a5563b",
+"altoZocalo": 0.5,
+"ligero": true,
+"dentro": [
+-482.2,
+-5063.7
+],
+"seto": {
+"alto": 1.7,
+"fondo": 0.6
+}
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Portales del Country",
+"puntos": [
+[
+197.31,
+-4126.88
+],
+[
+213.05,
+-4094.46
+]
+],
+"alto": 2.2,
+"color": "#2f4a3c",
+"zocalo": "#a5563b",
+"altoZocalo": 0.5,
+"ligero": true,
+"dentro": [
+145.2,
+-4087.4
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Caminos del Country",
+"puntos": [
+[
+95.75,
+-4083.26
+],
+[
+79.64,
+-4115.2
+]
+],
+"alto": 2.35,
+"color": "#2f4a3c",
+"zocalo": "#a5563b",
+"altoZocalo": 0.7,
+"ligero": true,
+"dentro": [
+106.8,
+-4130.3
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Caminos del Country",
+"puntos": [
+[
+76.28,
+-4121.85
+],
+[
+66.88,
+-4140.48
+],
+[
+65.98,
+-4141.14
+],
+[
+81.97,
+-4148.85
+]
+],
+"alto": 2.35,
+"color": "#2f4a3c",
+"zocalo": "#a5563b",
+"altoZocalo": 0.7,
+"ligero": true,
+"dentro": [
+106.8,
+-4130.3
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Caminos del Country",
+"puntos": [
+[
+100.62,
+-4157.85
+],
+[
+107.29,
+-4161.06
+]
+],
+"alto": 2.35,
+"color": "#2f4a3c",
+"zocalo": "#a5563b",
+"altoZocalo": 0.7,
+"ligero": true,
+"dentro": [
+106.8,
+-4130.3
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "PInar del Country",
+"puntos": [
+[
+122.01,
+-4168.22
+],
+[
+163.37,
+-4188.66
+],
+[
+164.04,
+-4189.54
+],
+[
+195.9,
+-4129.53
+]
+],
+"alto": 2.35,
+"color": "#2f4a3c",
+"zocalo": "#a5563b",
+"altoZocalo": 0.7,
+"ligero": true,
+"dentro": [
+156.9,
+-4146.7
+]
+},
+{
+"tipo": "reja-zocalo",
+"nombre": "Los Cerritos",
+"puntos": [
+[
+-192.15,
+-4908.86
+],
+[
+-194.09,
+-4920.42
+]
+],
+"alto": 2.35,
+"color": "#26292a",
+"zocalo": "#a5563b",
+"altoZocalo": 0.7,
+"ligero": true,
+"dentro": [
+-154.0,
+-4912.7
+]
+}
+],
+"porterias": [
+{
+"nombre": "La Giralda",
+"x": -1017.93,
+"z": -4921.64,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#26292a",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#a5563b",
+"colorCaseta": "#a5563b"
+},
+{
+"nombre": "Agrupación Residencial Durango",
+"x": -416.93,
+"z": -5099.32,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#26292a",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#a5563b",
+"colorCaseta": "#a5563b"
+},
+{
+"nombre": "Santa Cruz de Sotavento",
+"x": -460.02,
+"z": -5195.54,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#2f4a3c",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#b3aea3",
+"colorCaseta": "#b0705a"
+},
+{
+"nombre": "Tayrona",
+"x": -374.58,
+"z": -4830.36,
+"ancho": 5.4,
+"tipo": "talanquera",
+"color": "#e4e2da",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#b3aea3",
+"colorCaseta": "#b0705a"
+},
+{
+"nombre": "Country Plaza",
+"x": 220.06,
+"z": -4808.05,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#26292a",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#b3aea3",
+"colorCaseta": "#b0705a"
+},
+{
+"nombre": "Altos del Bosque",
+"x": 344.03,
+"z": -4761.95,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#2f4a3c",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#b3aea3",
+"colorCaseta": "#b0705a"
+},
+{
+"nombre": "Santa Ana Bosque",
+"x": 255.32,
+"z": -4843.96,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#e4e2da",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#a5563b",
+"colorCaseta": "#d8cfb8"
+},
+{
+"nombre": "Bahía Country",
+"x": 231.24,
+"z": -4705.52,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#26292a",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#a5563b",
+"colorCaseta": "#a5563b"
+},
+{
+"nombre": "Country Reservado II",
+"x": 263.17,
+"z": -4627.32,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#26292a",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#a5563b",
+"colorCaseta": "#a5563b"
+},
+{
+"nombre": "Alcalá",
+"x": 444.62,
+"z": -4830.97,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#e4e2da",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#a5563b",
+"colorCaseta": "#a5563b"
+},
+{
+"nombre": "Camino del Cerro",
+"x": 270.34,
+"z": -6290.94,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#2f4a3c",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#a5563b",
+"colorCaseta": "#a5563b"
+},
+{
+"nombre": "Amarkay",
+"x": 262.71,
+"z": -5938.56,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#e4e2da",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#b3aea3",
+"colorCaseta": "#b0705a"
+},
+{
+"nombre": "Arboleda del Country",
+"x": 227.65,
+"z": -4102.36,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#2f4a3c",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#a5563b",
+"colorCaseta": "#a5563b"
+},
+{
+"nombre": "Los Saucos",
+"x": -337.59,
+"z": -5219.32,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#26292a",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#b3aea3",
+"colorCaseta": "#b0705a"
+},
+{
+"nombre": "Belmira",
+"x": 269.78,
+"z": -5388.24,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#26292a",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#a5563b",
+"colorCaseta": "#d8cfb8"
+},
+{
+"nombre": "Belmira III",
+"x": 267.0,
+"z": -5104.63,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#2f4a3c",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#a5563b",
+"colorCaseta": "#a5563b"
+},
+{
+"nombre": "Caobos del Norte",
+"x": 133.17,
+"z": -5749.03,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#26292a",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#a5563b",
+"colorCaseta": "#d8cfb8"
+},
+{
+"nombre": "Cedro Madeira II",
+"x": -373.49,
+"z": -6061.47,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#e4e2da",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#b3aea3",
+"colorCaseta": "#b0705a"
+},
+{
+"nombre": "Plaza Cedro",
+"x": -340.57,
+"z": -6095.03,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#26292a",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#a5563b",
+"colorCaseta": "#a5563b"
+},
+{
+"nombre": "La Alameda (torres)",
+"x": 432.12,
+"z": -4642.68,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#e4e2da",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#a5563b",
+"colorCaseta": "#d8cfb8"
+},
+{
+"nombre": "Vergel del Country",
+"x": 200.36,
+"z": -4159.33,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#e4e2da",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#b3aea3",
+"colorCaseta": "#b0705a"
+},
+{
+"nombre": "Cedro Madeira I",
+"x": -315.29,
+"z": -6063.83,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#26292a",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#a5563b",
+"colorCaseta": "#d8cfb8"
+},
+{
+"nombre": "Cedro Madeira III",
+"x": -306.7,
+"z": -5894.9,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#2f4a3c",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#a5563b",
+"colorCaseta": "#a5563b"
+},
+{
+"nombre": "Los Barrejos",
+"x": -567.44,
+"z": -5362.93,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#e4e2da",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#a5563b",
+"colorCaseta": "#a5563b"
+},
+{
+"nombre": "Panorama",
+"x": -733.28,
+"z": -5178.7,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#2f4a3c",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#b3aea3",
+"colorCaseta": "#b0705a"
+},
+{
+"nombre": "PH 142 II",
+"x": -511.64,
+"z": -5190.32,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#26292a",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#a5563b",
+"colorCaseta": "#a5563b"
+},
+{
+"nombre": "Spazio",
+"x": -413.75,
+"z": -5077.17,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#e4e2da",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#a5563b",
+"colorCaseta": "#a5563b"
+},
+{
+"nombre": "Portales del Country",
+"x": 205.18,
+"z": -4110.67,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#2f4a3c",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#a5563b",
+"colorCaseta": "#a5563b"
+},
+{
+"nombre": "Caminos del Country",
+"x": 87.69,
+"z": -4099.23,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#2f4a3c",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#a5563b",
+"colorCaseta": "#d8cfb8"
+},
+{
+"nombre": "PInar del Country",
+"x": 179.97,
+"z": -4159.54,
+"ancho": 5.4,
+"tipo": "porton",
+"color": "#2f4a3c",
+"caseta": true,
+"abierta": true,
+"colorPilar": "#a5563b",
+"colorCaseta": "#d8cfb8"
+}
+]
+}

@@ -1,6 +1,7 @@
 // Canchas de la ciudad: la forma y las líneas de cada una (source/canchas.py). Las grandes son de pasto en
 // franjas; las de barrio, de asfalto.
 import {canchas} from './canchasDatos.js'
+import {raya} from './rayas.js'
 const FRANJAS=[0x9bd68f,0x8bc682],LINEA={futbol:0xe9ebe2,barrio:0xdcdccf}
 const {cos,sin,abs,min,max,ceil,round,PI}=Math
 const futbol=c=>c[3]>=45&&c[4]>=30
@@ -34,31 +35,27 @@ export function* pintarCanchas(b,i,j,zonas,nivel,poligono){
   if(!nivel){yield;continue}
   const g=(grande?.12:.05)+(nivel===2?.05:.12),color=LINEA[grande?'futbol':'barrio'],y=.178
   // Una raya en metros de la cancha, por tramos cortos para seguir el terreno.
-  const raya=(p,q,P,Q)=>{
-   const l=Math.hypot(P-p,Q-q),n=ceil(l/7),s=(P-p)/l,t=(Q-q)/l
+  const linea=(p,q,P,Q)=>{
+   const l=Math.hypot(P-p,Q-q),n=ceil(l/(nivel===2?3.6:7)),s=(P-p)/l,t=(Q-q)/l
    for(let k=0;k<n;k++){
     const d=l*k/n-(k?0:g),e=l*(k+1)/n+(k===n-1?g:0)
-    const e1=punto(p+s*d-t*g,q+t*d+s*g),e2=punto(p+s*e-t*g,q+t*e+s*g),e3=punto(p+s*e+t*g,q+t*e-s*g),e4=punto(p+s*d+t*g,q+t*d-s*g)
-    const cara=[e1,e2,e3,e4].map(([X,Z])=>[X,y,Z])
-    // La cara mira hacia arriba, vaya la raya hacia donde vaya.
-    if((e2[1]-e1[1])*(e3[0]-e1[0])<(e2[0]-e1[0])*(e3[1]-e1[1]))cara.reverse()
-    b.face('solid',cara,color)
+    raya(b,punto(p+s*d,q+t*d),punto(p+s*e,q+t*e),2*g,color,(X,Z)=>[X,y,Z])
    }
   }
-  const caja=(p,q,P,Q)=>{raya(p,q,P,q);raya(P,q,P,Q);raya(P,Q,p,Q);raya(p,Q,p,q)}
-  const arco=(p,r,desde,hasta,n)=>{for(let k=0;k<n;k++){const f=desde+(hasta-desde)*k/n,h=desde+(hasta-desde)*(k+1)/n;raya(p+r*cos(f),r*sin(f),p+r*cos(h),r*sin(h))}}
+  const caja=(p,q,P,Q)=>{linea(p,q,P,q);linea(P,q,P,Q);linea(P,Q,p,Q);linea(p,Q,p,q)}
+  const arco=(p,r,desde,hasta,n)=>{for(let k=0;k<n;k++){const f=desde+(hasta-desde)*k/n,h=desde+(hasta-desde)*(k+1)/n;linea(p+r*cos(f),r*sin(f),p+r*cos(h),r*sin(h))}}
   const m=grande?1.6:.7,A=L/2-m,B=W/2-m
-  caja(-A,-B,A,B);raya(0,-B,0,B)
+  caja(-A,-B,A,B);linea(0,-B,0,B)
   if(grande){
    const e=min(1,W/64)
    arco(0,9.15*e,0,2*PI,nivel===2?28:18)
    for(const s of [-1,1]){
-    for(const [f,h] of [[16.5*e,min(B-.5,20.15*e)],[5.5*e,9.16*e]]){raya(s*A,-h,s*(A-f),-h);raya(s*(A-f),-h,s*(A-f),h);raya(s*(A-f),h,s*A,h)}
+    for(const [f,h] of [[16.5*e,min(B-.5,20.15*e)],[5.5*e,9.16*e]]){linea(s*A,-h,s*(A-f),-h);linea(s*(A-f),-h,s*(A-f),h);linea(s*(A-f),h,s*A,h)}
    }
   }else if(L>=18&&W>=11){
    arco(0,min(1.8,W*.14),0,2*PI,nivel===2?16:10)
    const f=min(5.8,L*.2),h=min(2.45,W*.2)
-   for(const s of [-1,1]){raya(s*A,-h,s*(A-f),-h);raya(s*(A-f),-h,s*(A-f),h);raya(s*(A-f),h,s*A,h)}
+   for(const s of [-1,1]){linea(s*A,-h,s*(A-f),-h);linea(s*(A-f),-h,s*(A-f),h);linea(s*(A-f),h,s*A,h)}
   }
   yield
  }

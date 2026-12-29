@@ -23,7 +23,7 @@ const planoT={gente:()=>[...genteT(),...gente13()],aforo:aforoT,centro:centroT,r
 
 // compartir(lista): cuando una estación cercana tiene ocupadas las figuras, la gente se dibuja en su mismo lote.
 export function zonaTVida({altura,figuras,movil=figuras.CERCA<4,plano=planoT,compartir=null}){
- let gente=null,dibuja=false,reloj=0,presentes=0,cercanos=0
+ let gente=null,dibuja=false,reloj=0,presentes=0,cercanos=0,cuadro=0
  const lista=[]
  // Lo que oye paisajeSonoro.js: rumor de 0 a 1, y música con su lado.
  const sonido={rumor:0,musica:0,x:0,z:0}
@@ -68,11 +68,14 @@ export function zonaTVida({altura,figuras,movil=figuras.CERCA<4,plano=planoT,com
   if(!figuras.completo&&libre)figuras.construir(dibuja?1.2:3)
   if(!gente)crear()
   const lleno=plano.aforo(hora*24),noche=hora*24>=19||hora*24<2.5,a=(p.a??0)+(p.aim||0),u=sin(a),v=-cos(a),tope=min(movil?40:plano.tope??TOPE,libre?1e9:movil?24:80)
-  lista.length=presentes=0
+  lista.length=presentes=0;cuadro++
   for(const q of gente){
+   // A más de 250 m se mueve uno de cada ocho por cuadro, con el tiempo que lleva debiendo.
+   if(q.d2>62500&&(q.id+cuadro&7)){q.debe=(q.debe??0)+dt;continue}
+   const lapso=dt+(q.debe??0);q.debe=0
    const esta=q.clase==='fila'?noche:q.desde<=lleno
    if(!esta&&q.alfa<=0)continue
-   if(q.tramos)caminar(q,dt,p)
+   if(q.tramos)caminar(q,lapso,p)
    const x=q.x-p.x,z=q.z-p.z;q.d2=x*x+z*z
    // Quien llega o se va con la hora lo hace poco a poco.
    q.alfa=max(0,min(1,q.alfa+(esta?dt:-dt)*1.4))

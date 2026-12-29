@@ -3,6 +3,7 @@
 // source/guaymaral/construir.py.
 import {celdas,pista,torre,manga,cubiertas} from './guaymaralDatos.js'
 import {triangulos,superficie,dentro,esquina,base,preparados,pavimentar,materialesPiso,tendedor,tramos} from './ladoAire.js'
+import {PRADO} from './guaymaralCampoPiezas.js'
 export {pista}
 const {min,max,ceil,hypot,abs,cos,sin,PI,round}=Math
 const largo=hypot(pista.b[0]-pista.a[0],pista.b[1]-pista.a[1]),U=[(pista.b[0]-pista.a[0])/largo,(pista.b[1]-pista.a[1])/largo]
@@ -28,10 +29,10 @@ export function pisoCentro(i,j,T,mats){
  let p
  return {
   *preparar(n,b){p=yield* pavimentar(o,id,n,T,pisos.length);preparados.set(b,p)},
-  suelo(x,z){
+  suelo(x,z,monte){
    if(!p)return null
    const c=p.clase[((x-p.X)/p.paso|0)*p.lado+((z-p.Z)/p.paso|0)]
-   return c>=0?superficies[c]:enCampo(id,x,z)?pasto:null
+   return c>=0?superficies[c]:enCampo(id,x,z)?pasto:monte?PRADO:null
   },
   bordes:b=>b,omitir:()=>false,calzada:()=>false
  }
@@ -256,7 +257,7 @@ function dibujarManga(b,n){
 
 // --- Aeronaves estacionadas --------------------------------------------------------------
 const pinturas=[[0xf1f1ec,0xb3282d],[0xf3f2ee,0x23468f],[0xeeeee9,0x1f6f55],[0xf4f3ef,0xd8a01d],[0xe9ebec,0x2f343a],[0xf2f0e8,0x7a2433]]
-function aeronave(b,x0,z0,a,t,k,n,altura){
+export function aeronave(b,x0,z0,a,t,k,n,altura){
  const u=cos(a),v=sin(a),h0=altura(x0,z0)+base,cerca=n===2
  // s adelante, d a la derecha.
  const P=(s,y,d)=>{const x=x0+s*u-d*v,z=z0+s*v+d*u;return [x,y+h0-altura(x,z),z]},N=(s,y,d)=>[s*u-d*v,y,s*v+d*u]

@@ -1,0 +1,440 @@
+{
+ "predio": "Oriente de Kennedy: estadio de Techo, almacenes de la 68, colegios, templos y canchas",
+ "fuente": "Trazado sobre Catastro, OpenStreetMap y vista aérea.",
+ "dentro": [
+  -5420,
+  9490
+ ],
+ "tramos": [
+  {
+   "nombre": "Estadio, Carrera 71D",
+   "tipo": "malla-eslabonada",
+   "color": "#2f5a45",
+   "alto": 2.6,
+   "dentro": [
+    -5530,
+    9540
+   ],
+   "puntos": [
+    [
+     -5572,
+     9527.9
+    ],
+    [
+     -5562,
+     9552
+    ],
+    [
+     -5549,
+     9587
+    ]
+   ]
+  },
+  {
+   "nombre": "Estadio, costado norte",
+   "tipo": "malla-eslabonada",
+   "color": "#2f5a45",
+   "alto": 2.6,
+   "puntos": [
+    [
+     -5608,
+     9434.5
+    ],
+    [
+     -5543,
+     9420.5
+    ],
+    [
+     -5466,
+     9410.5
+    ],
+    [
+     -5392,
+     9400
+    ]
+   ]
+  },
+  {
+   "nombre": "Homecenter, Avenida 68",
+   "tipo": "reja-zocalo",
+   "color": "#a9aeae",
+   "alto": 2.3,
+   "zocalo": "#8d8f8c",
+   "altoZocalo": 0.4,
+   "dentro": [
+    -4210,
+    11250
+   ],
+   "puntos": [
+    [
+     -4178.2,
+     11231
+    ],
+    [
+     -4174.6,
+     11264
+    ]
+   ]
+  },
+  {
+   "nombre": "Bodega de la 68A",
+   "tipo": "reja-zocalo",
+   "color": "#7d8488",
+   "alto": 2.7,
+   "zocalo": "#8d9196",
+   "altoZocalo": 0.9,
+   "dentro": [
+    -4360,
+    11590
+   ],
+   "puntos": [
+    [
+     -4321.6,
+     11566
+    ],
+    [
+     -4326.2,
+     11622
+    ]
+   ]
+  },
+  {
+   "nombre": "Colegio Arango Vélez, norte",
+   "tipo": "malla-eslabonada",
+   "color": "#1f2224",
+   "alto": 2.8,
+   "dentro": [
+    -4630,
+    11050
+   ],
+   "puntos": [
+    [
+     -4687,
+     11068
+    ],
+    [
+     -4640,
+     11022
+    ],
+    [
+     -4614.5,
+     11000
+    ],
+    [
+     -4579,
+     11038
+    ],
+    [
+     -4584,
+     11050
+    ]
+   ]
+  },
+  {
+   "nombre": "Colegio OEA, Carrera 72L",
+   "tipo": "malla-eslabonada",
+   "color": "#2f6b52",
+   "alto": 2.6,
+   "dentro": [
+    -5800,
+    10340
+   ],
+   "puntos": [
+    [
+     -5768.5,
+     10311.5
+    ],
+    [
+     -5763.5,
+     10322
+    ],
+    [
+     -5775,
+     10356
+    ],
+    [
+     -5788,
+     10384
+    ]
+   ]
+  },
+  {
+   "nombre": "Colegio Kennedy, Calle 6 Sur",
+   "tipo": "malla-eslabonada",
+   "color": "#7a2f33",
+   "alto": 2.5,
+   "dentro": [
+    -5840,
+    10090
+   ],
+   "puntos": [
+    [
+     -5894,
+     10086.5
+    ],
+    [
+     -5880,
+     10092.8
+    ],
+    [
+     -5868,
+     10099.5
+    ],
+    [
+     -5847,
+     10115
+    ],
+    [
+     -5837,
+     10129.5
+    ]
+   ]
+  },
+  {
+   "nombre": "Santa Rosa de Lima, Calle 40A Sur",
+   "tipo": "muro-concreto",
+   "color": "#a9a59a",
+   "alto": 2.6,
+   "concertina": true,
+   "grafiti": true,
+   "dentro": [
+    -4070,
+    11750
+   ],
+   "puntos": [
+    [
+     -4080,
+     11733.5
+    ],
+    [
+     -4048.5,
+     11737
+    ],
+    [
+     -4046,
+     11760
+    ]
+   ]
+  },
+  {
+   "nombre": "Colegio de San Cayetano, Carrera 69C",
+   "tipo": "malla-eslabonada",
+   "color": "#2a2d2f",
+   "alto": 2.3,
+   "dentro": [
+    -5360,
+    10790
+   ],
+   "puntos": [
+    [
+     -5321,
+     10776
+    ],
+    [
+     -5340,
+     10803.5
+    ],
+    [
+     -5362,
+     10834
+    ],
+    [
+     -5371,
+     10829
+    ]
+   ]
+  },
+  {
+   "nombre": "Murialdo, Calle 40 Sur",
+   "tipo": "reja-zocalo",
+   "color": "#6d2f2a",
+   "alto": 2.3,
+   "zocalo": "#a9503f",
+   "altoZocalo": 0.6,
+   "dentro": [
+    -6160,
+    11420
+   ],
+   "puntos": [
+    [
+     -6196,
+     11384.5
+    ],
+    [
+     -6174,
+     11389.5
+    ],
+    [
+     -6140,
+     11406
+    ],
+    [
+     -6123,
+     11415
+    ]
+   ]
+  },
+  {
+   "nombre": "Cancha de Carvajal II",
+   "tipo": "malla-eslabonada",
+   "color": "#3d5f4a",
+   "alto": 4,
+   "cerrado": true,
+   "dentro": [
+    -5055,
+    10224
+   ],
+   "puntos": [
+    [
+     -5035.4,
+     10273.0
+    ],
+    [
+     -5107.8,
+     10223.0
+    ],
+    [
+     -5074.6,
+     10175.0
+    ],
+    [
+     -5002.2,
+     10225.0
+    ],
+    [
+     -5035.4,
+     10273.0
+    ]
+   ]
+  },
+  {
+   "nombre": "Canchita de La Fragua",
+   "tipo": "malla-eslabonada",
+   "color": "#4f6b45",
+   "alto": 4,
+   "dentro": [
+    -4754,
+    11225
+   ],
+   "puntos": [
+    [
+     -4768.9,
+     11229.8
+    ],
+    [
+     -4752.9,
+     11210.1
+    ],
+    [
+     -4739.5,
+     11221.0
+    ],
+    [
+     -4755.5,
+     11240.7
+    ],
+    [
+     -4768.9,
+     11229.8
+    ]
+   ],
+   "cerrado": true
+  }
+ ],
+ "porterias": [
+  {
+   "nombre": "Vía de servicio norte",
+   "x": -5570.4,
+   "z": 9531.8,
+   "ancho": 6.6
+  },
+  {
+   "nombre": "Vía de servicio sur",
+   "x": -5554.6,
+   "z": 9572.5,
+   "ancho": 7
+  },
+  {
+   "nombre": "Explanada",
+   "x": -5575,
+   "z": 9427.5,
+   "ancho": 8,
+   "caseta": false
+  },
+  {
+   "nombre": "Homecenter",
+   "x": -4176.6,
+   "z": 11246,
+   "ancho": 9,
+   "colorPilar": "#8d9196"
+  },
+  {
+   "nombre": "Bodega",
+   "x": -4322.8,
+   "z": 11580,
+   "ancho": 9,
+   "hojas": "corrediza",
+   "colorPilar": "#8d9196"
+  },
+  {
+   "nombre": "Arango Vélez",
+   "x": -4630,
+   "z": 11013.4,
+   "ancho": 5
+  },
+  {
+   "nombre": "OEA",
+   "x": -5769,
+   "z": 10338.5,
+   "ancho": 5
+  },
+  {
+   "nombre": "Colegio Kennedy",
+   "x": -5874,
+   "z": 10096,
+   "ancho": 5
+  },
+  {
+   "nombre": "Santa Rosa",
+   "x": -4070,
+   "z": 11734.6,
+   "ancho": 4
+  },
+  {
+   "nombre": "Colegio San Cayetano",
+   "x": -5330,
+   "z": 10789,
+   "ancho": 4
+  },
+  {
+   "nombre": "Murialdo",
+   "x": -6185,
+   "z": 11387,
+   "ancho": 5
+  },
+  {
+   "nombre": "Cancha, Carrera 70B",
+   "x": -5087.8,
+   "z": 10194.1,
+   "ancho": 3,
+   "pilares": false,
+   "alto": 2.4
+  },
+  {
+   "nombre": "Cancha, sur",
+   "x": -5063.4,
+   "z": 10253.7,
+   "ancho": 3,
+   "pilares": false,
+   "alto": 2.4
+  },
+  {
+   "nombre": "Canchita",
+   "x": -4747.5,
+   "z": 11230.8,
+   "ancho": 2.5,
+   "pilares": false,
+   "alto": 2.4
+  }
+ ]
+}

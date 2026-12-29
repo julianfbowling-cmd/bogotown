@@ -68,23 +68,6 @@ for tipo,p in sorted([(t,[juego((k*400-20 if k else 0)+x/PX,y/PX-110) for x,y in
                 for mitad in (box(x0-1,z0-1,m,z1+1),box(m,z0-1,x1+1,z1+1)):
                     r=t.intersection(mitad);piezas+=[w for w in getattr(r,'geoms',[r]) if w.geom_type=='Polygon' and w.area>1]
             for t in piezas:sale.setdefault(c,[]).append([1 if tipo=='P' else 5,[[round(a,1),round(b,1)] for a,b in list(t.exterior.coords)[:-1]]]+([NOMBRE[tipo]] if tipo in NOMBRE else []))
-# Cuadras de Soacha dentro del mapa: volúmenes sencillos en el rumbo de la avenida, donde caben sin tocar calles ni predios. No son
-# edificios reales: sólo evitan el vacío entre el límite y el fin del mapa.
-dado=re.findall(r'\d{10}:(\[\[.*?\]\])[,\n}]',open(os.path.join(RAIZ,'autopistaSurDatos.js')).read());ocupado=[Polygon(json.loads(r)).buffer(1.5) for r in dado]
-for c in celdas:
-    if int(c.split('_')[1])<57:continue
-    d=lee(c)
-    if d:ocupado+=[Polygon([(x/10,z/10) for x,z in q[3]]).buffer(1) for q in d[1]]
-ocupado=unary_union(ocupado+[v.buffer(3) for v in vias if v.bounds[0]<-8700]);soacha=[]
-limite=LineString([(-9501,14779),(-9197,14702),(-9105,14677),(-8968,14638),(-8904,14615),(-8872,14634),(-8793,14683),(-8726,14730),(-8651,14818),(-8620,14855)])
-fuera=Polygon([*limite.coords,(-8620,14861),(-9344,14861),(-9344,14740)])
-for fila,(a,l,paso,pisosDe) in enumerate([(-33,15,16,3),(-50,15,17,3),(-78,16,17,2),(-96,16,18,3),(-124,16,18,2),(-142,16,18,3),(-170,16,18,2),(48,36,30,1),(92,36,34,1),(134,36,32,1),(178,36,34,1)]):
-    s=6560
-    while s<7060:
-        x0,z0=en(6780);x1,z1=en(6940);u=math.hypot(x1-x0,z1-z0);U,W=(x1-x0)/u,(z1-z0)/u;q=lambda s,d:(x0+U*(s-6780)+W*d,z0+W*(s-6780)-U*d)
-        g=Polygon([q(s,a-l/2),q(s+paso-1,a-l/2),q(s+paso-1,a+l/2),q(s,a+l/2)])
-        if g.bounds[3]<14860 and fuera.contains(g) and not g.intersects(ocupado):soacha.append([2999371000+len(soacha),pisosDe-(len(soacha)*7%5==0 and pisosDe>1),[[round(v,1) for v in p] for p in list(g.exterior.coords)[:-1]]])
-        s+=paso
 J=lambda v:json.dumps(v,separators=(',',':'))
-open(os.path.join(RAIZ,'autopistaSurPisos.js'),'w').write('// Lo escribe source/autopistaSur/pisos.py: no editar aquí. Zonas por celda como las de ciudad.js: [1 pasto o 5 plaza, contorno, piso].\nexport const pisos={\n'+',\n'.join(J(c)+':'+J(l) for c,l in sorted(sale.items()))+'\n}\n// Cuadras de relleno en Soacha: [identificador, pisos, contorno].\nexport const soacha='+J(soacha)+'\n')
-print(sum(map(len,sale.values())),'pisos en',len(sale),'celdas,',round(area),'m2;',len(soacha),'volúmenes en Soacha')
+open(os.path.join(RAIZ,'autopistaSurPisos.js'),'w').write('// Lo escribe source/autopistaSur/pisos.py: no editar aquí. Zonas por celda como las de ciudad.js: [1 pasto o 5 plaza, contorno, piso].\nexport const pisos={\n'+',\n'.join(J(c)+':'+J(l) for c,l in sorted(sale.items()))+'\n}\n')
+print(sum(map(len,sale.values())),'pisos en',len(sale),'celdas,',round(area),'m2')

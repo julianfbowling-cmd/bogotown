@@ -1,3 +1,5 @@
+import {murosQuinta,quinta} from './monserrateQuinta.js'
+import {AROS,CENTRO,lados as enTerraza,realce} from './monserratePatio.js'
 // Eje Ambiental y acceso al cerro. El Banco de la República y la plazoleta del Rosario están en avenidaJimenez.js. Los predios conservan la huella de colisión
 // del catastro. Las superficies abiertas siguen el MDT y el viario existente.
 const predios={
@@ -32,7 +34,7 @@ const paletas={
  aguas:['#f2eee6','#d5cec1','#5f3e2a','#976d57'],
  claustro:['#ddd2bb','#a68b64','#655144','#9f6850'],
  quinta:['#f1e8ce','#bdae90','#3f4d3e','#aa654c'],
- estacion:['#f4f0e4','#B7967c','#394945','#826957']
+ estacion:['#f5f3ec','#6b4a38','#1f4236','#a66349']
 }
 const colorHierro='#555652', vidrio='#344345', arcilla='#995f4c', losa='#a7a298'
 const area=p=>p.reduce((s,[x,z],i)=>s+x*p[(i+1)%p.length][1]-z*p[(i+1)%p.length][0],0)
@@ -182,7 +184,7 @@ function* cuerpo(k,p,h,tipo,n,nombre){
   const perfil=(y,a,c=moldura,s=.08)=>k.paño(e,0,e.l,base+y,a,'solid',c,s)
   perfil(h-.29,.34,moldura)
   if(n){
-   perfil(.04,colonial?.41:.65,moldura)
+   if(tipo!=='estacion')perfil(.04,colonial?.41:.65,moldura)
    if(tipo==='palacio'||tipo==='banco')for(let y=4.3;y<h-1;y+=tipo==='banco'?3.18:3.86)perfil(y,.15,moldura,.049)
   }
   if(esFrente&&tipo==='francisco'){
@@ -273,7 +275,7 @@ function* cuerpo(k,p,h,tipo,n,nombre){
   k.barra(pt,nivel,pt,nivel+1.25,.045,puerta)
   k.barra(e.p(u-.44,-1.05),nivel+.85,e.p(u+.44,-1.05),nivel+.85,.04,puerta)
  }
- if(nombre.startsWith('Edificio auxiliar'))portal(k,patio,base,n)
+ if(nombre.startsWith('Edificio auxiliar'))yield* portal(k,base,n)
  else if(tipo==='estacion'&&frente.l>8){
   const u=frente.l*.50
   k.caja(frente,u,1.10,base+2.56,Math.min(10.1,frente.l*.81),.24,2.59,'solid','#76655a')
@@ -446,62 +448,76 @@ function* templete(k,p,n){
  }
 }
 
-function* quinta(k,n){
- const senderos=[
-  [[2764.5,7860],[2751,7859],[2748.2,7850],[2750.1,7839],[2764.1,7833.2]],
-  [[2770,7865],[2784.2,7870.6],[2801.5,7860.5],[2811.6,7855.6]],
-  [[2764.1,7833.2],[2776.3,7826.7],[2785.3,7818],[2794.2,7807.3]]
- ]
- for(const senda of senderos){
-  for(let i=1;i<senda.length;i++){
-   const e=borde(senda[i-1],senda[i])
-   const p=[e.p(0,-.77),e.p(e.l,-.77),e.p(e.l,.77),e.p(0,.77)]
-   k.horizontal(p,a=>k.altura(...a)+.116,'pavers','#b4987b')
-   if(n)for(let u=1.3;u<e.l;u+=3){
-    const [x,z]=e.p(u,.93)
-    k.horizontal(circulo(x,z,.45,8),a=>k.altura(...a)+.134,'grass','#6a804c')
-   }
+// Patio de la estación de abajo, visto desde la carrera 1 (enero de 2026): terraza de ladrillo en gradas curvas, pórtico
+// de cuatro columnas en la boca del callejón que sube a los andenes, torre, mirador de madera verde y faroles.
+const patio=borde([2970.4,7732.9],[2959.6,7723.3]),largo=borde([2962.8,7713],[2949,7735.5])
+const boca=borde([2961.45,7722.42],[2954.95,7723.38])
+function terraza(k,n){
+ const C=CENTRO,G=n>1?26:12,R=AROS
+ const corta=q=>enTerraza.reduce((q,f)=>q.flatMap((a,i)=>{const b=q[(i+1)%q.length],d=f(a),e=f(b),r=d>=0?[a]:[];if(d*e<0){const t=d/(d-e);r.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}return r}),q)
+ const lejos=p=>Math.hypot(p[0]-C[0],p[1]-C[1])
+ for(let i=1;i<R.length;i++){
+  // La contrahuella cae en el borde de afuera; ahí la franja vecina arranca más abajo.
+  const y=p=>{const f=.997;return k.altura(...p)+realce(C[0]+(p[0]-C[0])*(lejos(p)>R[i]-.05?f:1/f),C[1]+(p[1]-C[1])*(lejos(p)>R[i]-.05?f:1/f))}
+  for(let j=0;j<G;j++){
+   const P=(r,j)=>[C[0]+r*Math.cos(j*2*Math.PI/G),C[1]+r*Math.sin(j*2*Math.PI/G)],q=corta([P(R[i-1],j),P(R[i],j),P(R[i],j+1),P(R[i-1],j+1)])
+   if(q.length<3||Math.abs(area(q))<.01)continue
+   k.horizontal(q,y,'pavers',['#b98570','#a87460','#b07c66'][(i*2+j)%3])
+   if(n&&i>1&&i<11){const f=q.filter(p=>Math.abs(lejos(p)-R[i])<.12);if(f.length>1){const [a,b]=[f[0],f.at(-1)],h=p=>k.altura(...p);k.cara('solid','#7d4f41',[[a,h(a)+.28],[b,h(b)+.28],[b,h(b)+.42],[a,h(a)+.42]]);k.cara('solid','#7d4f41',[[b,h(b)+.28],[a,h(a)+.28],[a,h(a)+.42],[b,h(b)+.42]])}}
   }
-  yield
  }
- const e=borde([2767,7871],[2778,7865])
- if(n)banca(k,e,3,-1.8,n)
 }
-// Pórtico del patio inferior, vista desde la carrera 1 (enero de 2026).
-const patio=borde([2970.4,7732.9],[2959.6,7723.3])
-function portal(k,e,y,n){
- const u=e.l*.5,verde='#1c3632',piedra='#c5ab81'
- k.paño(e,0,e.l,y-.92,1.69,'solid',verde,.24)
- k.paño(e,u-3.13,u+3.13,y-.3,3.7,'solid','#f5f1e6',.255)
- k.paño(e,u-1.26,u+1.26,y-.25,2.85,'solid','#372b23',.27)
- const piso=k.altura(...e.p(u,1.7))
- k.caja(e,u,1.57,piso-.74,6.63,.81,3.42,'cement',piedra)
- const l=u-3.41,r=u+3.41,z=y+3.14
- k.caja(e,u,1.71,z-.17,6.82,.20,3.62,'solid','#5c4936')
- k.cubierta([e.p(l,0),e.p(l,3.58),e.p(r,3.58),e.p(r,0)],z,.94,'#a66349')
- for(let j=0;j<4;j++){
-  const a=u-2.91+1.94*j
-  k.caja(e,a,3.02,piso,.32,z-piso,.32,'solid',piedra)
-  if(!n)continue
-  k.caja(e,a,3.02,y+1.98,.50,.17,.50,'solid','#e2cdaa')
-  k.caja(e,a,3.02,piso,.47,.4,.47,'solid',piedra)
-  if(j===3)break
-  for(let i=0;i<10;i++){
-   const pt=h=>[e.p(a+.97-.97*Math.cos(h),3.19),y+2.07+.9*Math.sin(h)]
-   const b=pt(i*Math.PI/10),c=pt((i+1)*Math.PI/10)
-   k.cara('solid','#efe8d8',[c,b,[b[0],z],[c[0],z]])
-  }
+function* portal(k,y,n){
+ const verde='#1f4236',blanco='#f5f3ec',piedra='#d3b883',teja='#a66349'
+ terraza(k,n);yield
+ // Pórtico: columnas de piedra, tres arcos blancos y techo de teja a cuatro aguas.
+ const e=boca,u=e.l*.5,z=y+3.05,col=[-2.91,-.97,.97,2.91]
+ for(const d of col){
+  const pie=k.altura(...e.p(u+d,3.02))
+  k.caja(e,u+d,3.02,pie-.3,.52,.62,.52,'solid',piedra);k.volumen(circulo(...e.p(u+d,3.02),.17,n>1?10:6),pie+.3,z-1.15-pie-.3,'solid',piedra);k.caja(e,u+d,3.02,z-1.05,.5,.18,.5,'solid',piedra)
+  k.caja(e,u+d,3.02,z-.88,.3,.9,.3,'solid',blanco)
  }
- if(n)for(const a of [u-4.65,u,u+4.65]){
-  k.paño(e,a-1,a+1,y+4.14,1.56,'solid',verde,.21)
-  for(let j=-4;j<=4;j++)k.paño(e,a+j*.21-.021,a+j*.21+.021,y+4.1,1.63,'solid','#121919',.255)
-  for(let j=0;j<4;j++)k.paño(e,a-1,a+1,y+4.13+j*.51,.043,'solid','#121919',.26)
-  k.caja(e,a,.27,y+5.72,2.3,.12,.61,'clay','#a16448')
+ for(let j=0;j<3;j++)for(let i=0;i<(n>1?10:5);i++){
+  const N=n>1?10:5,pt=(h,v)=>[e.p(u+col[j]+.97-.82*Math.cos(h),v),z-.9+.72*Math.sin(h)],a=i*Math.PI/N,b=(i+1)*Math.PI/N
+  for(const [v,f] of [[3.17,1],[2.87,0]]){const q=[pt(b,v),pt(a,v),[pt(a,v)[0],z],[pt(b,v)[0],z]];k.cara('solid',blanco,f?q:q.reverse())}
+  if(n)k.cara('solid','#e3dfd3',[pt(a,3.17),pt(b,3.17),pt(b,2.87),pt(a,2.87)])
  }
+ for(const s of [-1,1])k.caja(e,u+s*3.06,1.6,z-.9,.16,.92,2.7,'solid',blanco)
+ {const P=(a,v,h)=>[e.p(u+a,v),h],A=[P(-3.6,-.3,z),P(3.6,-.3,z),P(3.6,3.75,z),P(-3.6,3.75,z)],B=[P(-1.3,.9,z+1.25),P(1.3,.9,z+1.25)]
+  for(const q of [[A[0],B[0],B[1],A[1]],[A[3],A[2],B[1],B[0]],[A[0],A[3],B[0]],[A[2],A[1],B[1]]])for(const r of [q,q.slice().reverse()])k.cara('clay',teja,r,r.flatMap(([[x,w]])=>[x*.35%64,w*.35%64]))
+  for(const q of [[A[3],A[2]],[A[0],A[3]],[A[2],A[1]]])for(const r of [q,q.slice().reverse()])k.cara('solid','#5c4030',[[r[0][0],z-.14],[r[1][0],z-.14],[r[1][0],z+.02],[r[0][0],z+.02]])
+  if(n)k.cara('solid','#d8cdb8',[A[0],A[1],A[2],A[3]].map(([p])=>[p,z-.02]))}
+ yield
+ const farol=(e,u,h)=>{k.caja(e,u,.3,h+.62,.05,.05,.6,'solid','#1d2322');k.caja(e,u,.52,h+.02,.3,.5,.3,'solid','#d9d3b2');for(const [a,b] of [[-.15,-.15],[.15,-.15],[.15,.15],[-.15,.15]])k.caja(e,u+a,.52+b,h,.045,.54,.045,'solid','#1d2322');k.caja(e,u,.52,h+.54,.4,.07,.4,'solid','#1d2322')}
+ // Casa larga: zócalo verde que baja con la ladera, mirador de madera, ventana con reja, avisos verdes y la torre.
+ const c=largo,q=(a,f,h0,h1,color,s)=>{for(let i=a;i<f-.01;i+=1.5){const b=Math.min(f,i+1.5),p=c.p(i,s),r=c.p(b,s),P=k.altura(...p),Q=k.altura(...r);k.cara('solid',color,[[r,Q+h0],[p,P+h0],[p,P+h1],[r,Q+h1]])}}
+ q(12.2,c.l,-.2,.95,verde,.12)
+ const m=k.altura(...c.p(16,1))+4.1
+ k.caja(c,16.2,.5,m,2.5,.95,1,'solid',verde);k.caja(c,16.2,.5,m+2.15,2.6,.22,1.05,'solid',verde);k.caja(c,16.2,.44,m+.95,2.3,1.2,.8,'solid','#2a3433')
+ for(let i=0;i<=5;i++)k.caja(c,15+i*.48,.95,m+.95,.08,1.2,.08,'solid',verde);k.caja(c,16.2,.62,m+2.36,3.1,.14,1.5,'clay',teja)
+ if(n){
+  const v=k.altura(...c.p(20,1))+1.05;k.paño(c,19.2,20.9,v,1.55,'solid',verde,.13);for(let i=0;i<7;i++)k.paño(c,19.28+i*.25,19.33+i*.25,v+.06,1.42,'solid','#0f1a17',.16)
+  k.paño(c,21.4,22.35,v+.15,1.15,'solid','#7fae3c',.14);for(let i=0;i<6;i++)k.paño(c,21.5,22.2-.12*(i%3),v+.28+i*.15,.045,'solid','#eef3dd',.155)
+  farol(c,18,v+2.1);farol(c,13.4,v+3.2)
+  const f=patio,w=k.altura(...f.p(3,1))+2.4
+  k.paño(f,0,f.l,y-1.6,2.5,'solid',verde,.12);farol(f,3,w+.8);farol(f,8.4,w+1)
+  k.paño(f,10.6,12.6,y+3.6,1.7,'solid',verde,.13);for(let i=0;i<7;i++)k.paño(f,10.72+i*.28,10.77+i*.28,y+3.65,1.6,'solid','#0f1a17',.18);k.caja(f,11.6,.3,y+5.35,2.5,.14,.8,'clay',teja)
+  k.paño(f,1.2,3.4,w-.6,.42,'solid','#7fae3c',.14);k.paño(f,1.4,2.7,w-.44,.06,'solid','#eef3dd',.155)
+  // Aviso redondo del teleférico y el funicular, en su poste.
+  const p=[2966.3,7733.6],h=k.altura(...p)+.2;k.barra(p,h,p,h+2.1,.045,'#4a3a30');const g=borde([p[0]+1,p[1]+.05],[p[0]-1,p[1]-.05])
+  for(const s of [.03,-.03]){const pts=Array.from({length:17},(_,i)=>[g.p(g.l/2+.52*Math.cos(i*Math.PI/8),s),h+2.5+.52*Math.sin(i*Math.PI/8)]);for(let i=1;i<17;i++){const t=[[g.p(g.l/2,s),h+2.5],pts[i],pts[i-1]];k.cara('solid','#6d9a36',s>0?t:t.reverse())}}
+  k.paño(g,g.l/2-.3,g.l/2+.3,h+2.46,.08,'solid','#f3f5ea',.045);k.paño(g,g.l/2-.22,g.l/2+.22,h+2.62,.2,'solid','#f3f5ea',.045);k.paño(g,g.l/2-.22,g.l/2+.22,h+2.2,.16,'solid','#f3f5ea',.045)
+ }
+ yield
+ // Torre de la esquina, con sus cornisas y la estrella.
+ const t=c.l-1.4,b0=k.altura(...c.p(t,.4))-.5
+ for(const [w,h0,h1] of [[2.7,0,6],[3.15,6,6.3],[2.5,6.3,9.6],[2.95,9.6,9.9],[2.2,9.9,12.6],[2.65,12.6,12.9],[1.6,12.9,13.7]])k.caja(c,t,-.25,b0+h0,w,h1-h0,w,'solid',h1-h0<.4?'#d9d3c4':blanco)
+ if(n){const pt=(a,r)=>[c.p(t+r*Math.sin(a),1.03),b0+7.9+r*Math.cos(a)];for(let i=0;i<8;i++){const r=i=>i%2?.16:i%4?.55:.75;k.cara('solid','#c9b98a',[[c.p(t,1.03),b0+7.9],pt((i+1)*Math.PI/4,r(i+1)),pt(i*Math.PI/4,r(i))])}}
 }
 // El pórtico, los cables y las cabinas del patio son de monserrateEstaciones.js, y el portón del camino, de monserrateSendero.js.
 export function murosInstitucionales(id,rect){
- if(id==='12_31')for(let j=0;j<4;j++)rect(...patio.p(patio.l/2-2.91+1.94*j,3.02),.36,.36)
+ if(id==='11_31')murosQuinta(rect)
+ if(id==='12_31')for(let j=0;j<4;j++)rect(...boca.p(boca.l/2-2.91+1.94*j,3.02),.4,.4)
  if(id==='8_33'){
   // El perímetro de la planta baja queda detrás de la cubierta pública.
   const p=[[1897.55,8371.5],[1957,8374.4],[1955.1,8414],[1896.25,8411.5]]

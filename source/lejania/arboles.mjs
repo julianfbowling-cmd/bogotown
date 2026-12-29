@@ -13,12 +13,18 @@ const RAIZ=fileURLToPath(new URL('../../',import.meta.url)),D=RAIZ+'dist/ciudad/
 const celdas=new Map()
 for(const s of ['','norte/','urbana/'])for(const f of readdirSync(D+s))if(/^-?\d+_-?\d+\.bin$/.test(f))celdas.set(f.slice(0,-4),D+s+f)
 const w=await preparar(false),{abrir}=await w.cargar('ciudad'),{copaLejana}=await w.cargar('arborizacion')
+// En estas celdas las copas respetan también los módulos de cada sitio (lagos, plazas y canchas del Simón Bolívar): sin esto, de lejos
+// el lago salía sembrado de árboles. Se puede ampliar a toda la ciudad; cada celda más carga sus módulos.
+globalThis.createImageBitmap??=async()=>({width:2048,height:2048,close(){}})
+globalThis.OffscreenCanvas??=class{getContext(){return {drawImage(){},getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)})}}}
+const {prepararSede}=await w.cargar('sedes'),conSitio=(i,j)=>i>=-16&&i<=-6&&j>=11&&j<=20
 const rgb=h=>(h>>19&31)<<11|(h>>10&63)<<5|h>>3&31
 const orden=(i,j)=>((j>>1)*4+(i>>1))*4+(j&1)*2+(i&1)
 const bloques=new Map();let n=0
 for(const [id,archivo] of celdas){
  const [i,j]=id.split('_').map(Number),a=Math.floor(i/8),b=Math.floor(j/8),clave=a+'_'+b
  let arboles
+ if(conSitio(i,j))await prepararSede(id)
  // Los mismos retiros de abrir(): obras, metro, TransMilenio y parques.
  try{arboles=abrir(JSON.parse(gunzipSync(readFileSync(archivo))),id)[3]}catch(e){console.warn(id,e.message);continue}
  const x0=a*2048-128-256,z0=b*2048-243-256,out=[]

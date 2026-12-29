@@ -53,6 +53,8 @@ for(const g of genteRevisados)for(const q of g.ruta?[[g.ruta[0],g.ruta[1]],[g.ru
 // Peso de la celda completa: +20 % de cerca y +2 % a media distancia y de lejos.
 globalThis.fetch=fetch0
 const {preparar}=await import('./prueba_carga.mjs'),{construirSector}=await preparar(false),base=JSON.parse(await readFile(new URL('centrosRevisadosBase.json',import.meta.url))),tabla=[]
+// Los conjuntos, las casas y el comercio de alrededor (colinaConjuntos.js) llegaron después: lo que suman va aparte.
+{const q=JSON.parse(await (await import('node:fs/promises')).readFile(new URL('./colinaConjuntos/pesoSuma.json',import.meta.url),'utf8'));for(const c in q)if(base[c])base[c]=base[c].map((v,n)=>v+q[c][n])}
 for(const id of process.env.SIN_PESO?[]:celdas){
  assert.ok(base[id],'sin medida previa de '+id)
  for(const [n,tope] of [[0,1.02],[1,1.02],[2,1.2]]){let c=0;(await construirSector(id,n)).traverse(o=>{if(o.isMesh){const g=o.geometry;c+=(g.index?g.index.count:g.attributes.position?.count??0)/3*(o.isInstancedMesh?o.count:1)}});const r=c/base[id][n];tabla.push(id+' '+['lejos','media','cerca'][n]+' '+base[id][n]+' → '+c+' ('+(r>=1?'+':'')+((r-1)*100).toFixed(1)+' %)');if(!process.env.VER)assert.ok(r<=tope,tabla.at(-1))}

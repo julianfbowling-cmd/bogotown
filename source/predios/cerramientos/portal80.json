@@ -1,0 +1,12 @@
+{
+"predio":"Portal de la 80 y sus patios de buses (Avenida Calle 80 con Transversal 100A)",
+"fuente":"Trazado: colaboradores de OpenStreetMap (ODbL). Tipo y alto: aérea reciente y fotos de calle de oct-2025. La reja de aletas y la de lámina calada las dibuja dist/portal80Plaza.js.",
+"dentro":[-7230,-300],
+"tramos":[
+ {"tipo":"reja-zocalo","alto":2.5,"color":"#2b2f31","zocalo":"#a9a69c","altoZocalo":0.3,"amplio":true,"puntos":[[-7413.5,-274.9],[-7389.3,-290.2],[-7302,-354.2],[-7295.9,-359.2],[-7286,-370.1],[-7277.8,-379.7],[-7272.9,-385.5],[-7269.7,-390.6],[-7267.6,-450.3],[-7264.9,-452.8],[-7261.6,-454.4],[-7188,-453.8],[-7179.1,-381],[-7165,-355.1],[-7160.5,-346.2],[-7157,-335.9],[-7155,-325.3],[-7154.8,-296.6],[-7156.6,-215.1],[-7138.4,-176],[-7128,-164.5]],"nombre":"patio norte"},
+ {"tipo":"reja-zocalo","alto":2.5,"color":"#2b2f31","zocalo":"#a9a69c","altoZocalo":0.3,"amplio":true,"puntos":[[-7123.5,-146],[-7130,-134.2],[-7197.4,-153.5],[-7210.2,-159.7]],"nombre":"patio norte, frente a la Calle 80"},
+ {"tipo":"muro-concreto","alto":2.6,"color":"#b4b0a6","amplio":true,"dentro":[-7300,-20],"puntos":[[-7467.8,-148.7],[-7470.5,-135.7],[-7473.2,-129.3],[-7458.9,-104.8],[-7428,-65.7],[-7395.1,-23.9],[-7360.5,23.1],[-7340.4,55.1],[-7318.9,78.4],[-7304.4,103.6],[-7295,125.2],[-7252.5,106.4]],"nombre":"muro hacia Villas del Madrigal"},
+ {"tipo":"reja-zocalo","alto":2.5,"color":"#2b2f31","zocalo":"#a9a69c","altoZocalo":0.3,"amplio":true,"retiro":1,"dentro":[-7200,30],"puntos":[[-7252.5,106.4],[-7251.7,115.7],[-7160.5,99.7],[-7150.1,14.1],[-7149.6,9.9],[-7146.7,-26],[-7146.7,-35],[-7149.2,-39.8],[-7154.1,-46],[-7159.2,-50.3],[-7168.6,-55],[-7181.4,-60],[-7198.5,-66.4],[-7244.4,-81.8],[-7252.6,-84.5],[-7287.1,-94.3]],"nombre":"patio sur, oriente y Calle 80"},
+ {"tipo":"reja-zocalo","alto":2.5,"color":"#2b2f31","zocalo":"#a9a69c","altoZocalo":0.3,"amplio":true,"dentro":[-7300,-20],"puntos":[[-7310.8,-101.7],[-7467.8,-148.7]],"nombre":"patio sur, Calle 80 al occidente del pórtico"}
+]
+}

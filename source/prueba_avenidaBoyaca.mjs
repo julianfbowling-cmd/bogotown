@@ -58,6 +58,8 @@ const marca=await cargar('chapineroTreceMarcas');for(const k of ['clinicacolina'
 for(const f of ['avenidaBoyaca.js','avenidaBoyacaMarcas.js'])assert.ok(!/fillText|font/.test(await readFile(dist(f),'utf8')))
 // 7. Peso [lejos, media, cerca] contra lo de antes (source/boyaca/pesos_antes.json; donde pasa otra zona, medido con ella y sin avenidaBoyaca.js): de cerca +20 %; media distancia y lejos, +2 %.
 const antes=JSON.parse(await readFile(new URL('./boyaca/pesos_antes.json',import.meta.url))),todas=process.argv.includes('--todas'),lista=todas?Object.keys(antes):['-19_-25','-20_-26','-17_-14','-17_-13','-16_-4','-18_4','-19_7','-19_10','-20_15','-20_16','-21_18','-22_21','-23_36','-22_42','-20_48']
+// Los conjuntos, las casas y el comercio de alrededor (colinaConjuntos.js) llegaron después: lo que suman va aparte.
+{const q=JSON.parse(await (await import('node:fs/promises')).readFile(new URL('./colinaConjuntos/pesoSuma.json',import.meta.url),'utf8'));for(const c in q)if(antes[c])antes[c]=antes[c].map((v,n)=>v+q[c][n])}
 let peor=[0,0,0]
 for(const c of lista){const f=[];for(const k of [0,1,2]){const g=await construirSector(c,k);let t=0;g.traverse(o=>{if(o.isMesh)t+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3*(o.isInstancedMesh?o.count:1)});f.push(Math.round(t));peor[k]=max(peor[k],t/antes[c][k]-1);assert.ok(t<=antes[c][k]*(k===2?1.2:1.02),`${c} nivel ${k}: ${t} contra ${antes[c][k]}`)}if(!todas)console.log(c,antes[c].join(' '),'->',f.join(' '))}
 console.log(lista.length,'cuadras; lo que más sube [lejos, media, cerca]:',peor.map(v=>(100*v).toFixed(1)+' %').join(', '));console.log(n,'predios,',copas,'árboles; correcto.');process.exit(0)

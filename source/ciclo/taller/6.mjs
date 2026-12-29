@@ -1974,13 +1974,13 @@ function medianaOccidentalOnce116(b,n){
       b.face('paint',[P(x,-2530.45,.252),P(x+1.18,-2530.45,.252),P(x+1.18,-2530.53,.252),P(x,-2530.53,.252)],0xf0eee3)
   }
   for(const x of [575.9,597.17,612.89]){
-    b.box('cement',0xa3a398,...P(x,-2527.30,.63),1.71,.137,.49,.244)
-    for(const d of [-.62,.62])b.box('cement',0x8e9587,...P(x+d,-2527.29,.43),.17,.34,.30,.244)
+    b.box('cement',0xa3a398,...P(x,-2527.30,.63),1.71,.137,.49,-.244)
+    for(const d of [-.62,.62])b.box('cement',0x8e9587,...P(x+d,-2527.29,.43),.17,.34,.30,-.244)
   }
   for(const [a,e] of [[577.32,596.31],[599.34,616.43]]){
-    const z=-2516.84
-    b.box('clay',ladrilloSurColina116,...P((a+e)*.5,z,.45),e-a,.52,.33,.245)
-    b.box('grass',0x7b8c60,...P((a+e)*.5,z+1.61,.244),e-a,.083,2.70,.245)
+    const z=-2513.64
+    b.box('clay',ladrilloSurColina116,...P((a+e)*.5,z,.45),e-a,.52,.33,-.245)
+    b.box('grass',0x7b8c60,...P((a+e)*.5,z+1.61,.244),e-a,.083,2.70,-.245)
   }
   if(n!==2)return
   for(const [x,z] of [[585.75,-2526.57],[599.20,-2527.04],[609.71,-2527.84]]){
@@ -1992,8 +1992,8 @@ function medianaOccidentalOnce116(b,n){
     b.rod('solid',0x6e8258,P(x,z,1.74),P(x+.11,z,2.57),.26,.22,9)
   }
   const x=607.25,z=-2526.55
-  b.box('solid',0xc4a04c,...P(x,z,.95),1.29,.62,.79,.245)
-  b.box('solid',0xd7ad50,...P(x,z,1.75),1.57,.112,1.02,.245)
+  b.box('solid',0xc4a04c,...P(x,z,.95),1.29,.62,.79,-.245)
+  b.box('solid',0xd7ad50,...P(x,z,1.75),1.57,.112,1.02,-.245)
   for(const dx of [-.60,.59])for(const dz of [-.33,.33])
     b.rod('solid',0x817055,P(x+dx,z+dz,1.12),P(x+dx,z+dz,1.71),.026,.023,7)
   for(const dx of [-.48,.47])
@@ -2770,7 +2770,7 @@ function viviendasOlivares116(b,[id,pisos,,ring],n,altura,T){
       for(let j=0;j<N;j++){
         if(olivares&&frente&&j===Math.floor(N*.5))continue
         const a=j*w+.30,e=(j+1)*w-.30
-        f('solid',0x534e4a,a,y-.046,e,y+1.87,.045)
+        f('solid',0x534e4a,a,e,y-.046,y+1.87,.045)
         f('glass',0x597071,a+.07,e-.07,y+.036,y+1.80,.065)
         if(n===2)f('steel',0x576260,(a+e)*.5-.021,(a+e)*.5+.021,y+.04,y+1.79,.079)
       }
@@ -3568,7 +3568,7 @@ function jardinesYMedianaPunto36Calle116(b,n){
   const S=57.83,Z=-2385.16
   b.rod('steel',0x7a8077,[S,.21,Z],[S,2.39,Z],.031,.028,8)
   b.rod('solid',0xd5d4c8,[S,2.21,Z-.021],[S,2.21,Z+.024],.174,.174,18)
-  const ax=67.18,az=-2390.42
+  const ax=67.18,az=-2397.7
   b.rod('solid',0x6e6752,[ax,.21,az],[ax+.07,10.43,az],.14,.038,9)
   for(const [k,h] of [4.22,5.65,6.94,8.16,9.26].entries()){
     for(let j=0;j<6;j++){

@@ -1,7 +1,9 @@
 // node source/prueba_choqueAereo.mjs
 import assert from 'node:assert/strict'
 import * as T from '../dist/three.module.min.js'
-import {choqueAereo,mapaAlturas} from '../dist/choqueAereo.js'
+import {choqueAereo,mapaAlturas,anotarTechos} from '../dist/choqueAereo.js'
+import {empacar,soltarMalla} from '../dist/soltar.js'
+import {techos} from '../dist/techos.js'
 import {crear,avanzar} from '../dist/avioneta.js'
 assert.equal(typeof crear,'function');assert.equal(typeof avanzar,'function')
 const caja=(x,z,w,h,l)=>new T.Mesh(new T.BoxGeometry(w,h,l).translate(x,h/2,z),new T.MeshBasicMaterial())
@@ -29,4 +31,14 @@ console.log('mapa de 130 mil triángulos',total.toFixed(1),'ms en turnos de',peo
 // Los cables no son un muro hasta el piso.
 {const hilo=new T.MeshBasicMaterial(),h=new T.Group();h.add(new T.Mesh(new T.BoxGeometry(40,.1,.1).translate(0,8,0),hilo))
  const libre=choqueAereo({ciudad:{activos:new Map([['0_0',{g:h}]])},altura:()=>0,mats:{hilo}});for(let k=0;k<9;k++)assert.ok(!libre({x:0,z:2,y:0,a:0,alabeo:0,cabeceo:0,u:5}),'se pasa por debajo de un cable')}
+// Celular: los vértices se sueltan al subir a la tarjeta gráfica y el techo del hangar tiene que seguir chocando.
+{const cuadra=(nombre,anota)=>{
+  const g=new T.Group();g.name=nombre;g.add(caja(-8900,-12400,40,17,30));techos.anotar=null;if(anota)anotarTechos({})
+  for(const o of g.children){for(const _ of empacar(T,o));soltarMalla(T,o);for(const a of Object.values(o.geometry.attributes))a.onUploadCallback?.();o.geometry.index.onUploadCallback()}
+  assert.equal(g.children[0].geometry.attributes.position.array.length,0,'la malla ya no tiene vértices');techos.anotar=null;return g
+ }
+ const vuela=(g,y)=>{const f=choqueAereo({ciudad:{activos:new Map([['-35_-48',{g,i:-35,j:-48}]])},altura:()=>0,mats:{}});let r=false;for(let k=0;k<9;k++)r=f({x:-8900,z:-12400,y,a:0,alabeo:0,cabeceo:0,u:30});return r}
+ const g=cuadra('Sector -35_-48 · 2',true);assert.ok(vuela(g,12),'en celular el techo de 17 m choca');assert.ok(!vuela(g,20),'y por encima se pasa')
+ // La que se armó antes de que hubiera avioneta pide rehacerse.
+ const vieja=cuadra('Sector -35_-48 · 2',false);vuela(vieja,12);assert.ok(vieja.userData.sinEspejo,'la cuadra sin alturas se rehace');assert.ok(!g.userData.sinEspejo)}
 console.log('Correcto')

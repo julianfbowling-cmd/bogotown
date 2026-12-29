@@ -5,7 +5,7 @@ import {lejana,cercoGLSL} from './sombraLejana.js'
 
 const lado=768
 const receptores=new Set(['pielPopular','carpinteria','road','paving','old','pavers','ladrilloVirrey','paint','grass','solid','cement','concretoFoto','brick','ladrilloFoto','clay',
- 'urbano','losa93a','adoquin93','adoquinUsaquen','travertino','rojo93','mural15','banca93','perforado15','trunk'])
+ 'urbano','losa93a','adoquin93','adoquinUsaquen','travertino','rojo93','mural15','banca93','perforado15','trunk','calleViva'])
 
 const combinar=`
  // El vector de oclusión apunta a la fachada cercana. Cuando el sol

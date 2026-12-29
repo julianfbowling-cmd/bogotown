@@ -84,8 +84,9 @@ for(const [t,s] of D.postesPlaza)assert.ok(dentro(D.plaza,...en({...D.ejePlaza,o
 const suma=[0,1,2].map(n=>Object.values(caras).reduce((s,c)=>s+c[n],0))
 assert.ok(suma[0]<suma[1]&&suma[1]<suma[2],'niveles '+suma)
 // Topes de lo que suma el módulo por celda [lejos, media, cerca]. Con el resto de la cuadra equivalen a +10 % de lejos y a
-// media distancia y +20 % de cerca frente a lo que había; la Estación pasa de cerca (+42 %) porque su celda estaba casi vacía.
-const topes={'3_35':[1160,3160,17400],'4_35':[400,1700,3700],'2_33':[645,1450,17000],'6_40':[1820,3580,21300]}
+// media distancia y +20 % de cerca frente a lo que había; la Estación pasa de cerca (+42 %) porque su celda estaba casi vacía,
+// y otros 700 por las ruedas y la caldera redondas.
+const topes={'3_35':[1160,3160,17400],'4_35':[400,1700,3700],'2_33':[645,1450,17900],'6_40':[1820,3580,21300]}
 for(const [i,c] of Object.entries(caras))for(const n of [0,1,2])assert.ok(c[n]<=topes[i][n],'peso de '+i+' en nivel '+n+': '+c[n]+' de '+topes[i][n])
 assert.ok(turno<2600,'pico por turno '+turno)
 console.log(JSON.stringify({predios:predios.size,triangulos:caras,turno}))

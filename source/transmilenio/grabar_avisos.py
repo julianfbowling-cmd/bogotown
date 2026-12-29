@@ -1,5 +1,6 @@
 """Graba los avisos a bordo de TransMilenio con sonido de parlante de bus.
-   ELEVENLABS_API_KEY=… python3 source/transmilenio/grabar_avisos.py carpeta_cruda [--prueba]
+   ELEVENLABS_API_KEY=… python3 source/transmilenio/grabar_avisos.py carpeta_cruda [--prueba] [--faltan]
+--faltan graba sólo lo que aún no está en dist/calle/tm y conserva los demás cortes.
 Lee estaciones y rutas de dist/recorridosTM.js. Escribe dist/calle/tm/*.mp3 y
 dist/avisosTM.js con el segundo donde empieza cada nombre: el mismo nombre sirve
 para «Próxima parada» y «Siguiente parada». Reutiliza lo ya grabado en la
@@ -11,7 +12,7 @@ from scipy.signal import butter,sosfilt,fftconvolve
 F=44100;RAIZ=Path(__file__).resolve().parents[2];SALIDA=RAIZ/'dist/calle/tm'
 VOZ=dict(nombre='Dipemo',id='j7XQZUnVCfhpa94EsaJS',modelo='eleven_v4')
 # Cómo se lee lo que en el tablero va abreviado. Los números van en letras.
-DICHO={2001:'Calle ciento ochenta y siete',2102:'Calle ciento sesenta y uno',2104:'Calle ciento cuarenta y seis',2105:'Calle ciento cuarenta y dos',2202:'Calle ciento veintisiete',2205:'Calle ciento seis',2300:'Calle cien',2303:'Calle ochenta y cinco',9122:'Calle setenta y dos',9119:'Calle cincuenta y siete',9118:'Calle cincuenta y tres',9116:'Avenida treinta y nueve',9114:'Calle veintiséis',9113:'Calle veintidós',9100:'Calle cuarenta sur',5005:'Transversal ochenta y seis',5102:'Avenida Américas',12001:'Carrera cuarenta y tres',12002:'Cé dé ese, Carrera treinta y dos',12004:'San Façón, Carrera veintidós',14003:'Avenida Jiménez',3011:'Suba, Calle cien',3009:'Avenida Suba',3003:'Veintiún Ángeles',3002:'Suba, Transversal noventa y uno',7002:'Centro Comercial Paseo Villa del Río',7007:'Calle treinta y ocho A sur',7008:'NQS, Calle treinta sur',7009:'Sena',7109:'CAD',7108:'Avenida El Dorado',7106:'El Campín',7105:'Tigo',7104:'Siete de Agosto',7102:'NQS, Calle setenta y cinco',4002:'Carrera noventa',4003:'Avenida Cali',4104:'Avenida sesenta y ocho',4105:'Carrera cincuenta y tres',4106:'Carrera cuarenta y siete',4000:'Portal Ochenta',10000:'Portal Veinte de Julio',10002:'Avenida Primero de Mayo',10010:'San Bernardo',6111:'Universidades, City U',6104:'Gobernación',6103:'CAN',6100:'Avenida Rojas',6002:'Normandía',6000:'Portal El Dorado',11009:'Avenida Esperanza',11007:'Calle trece',11006:'Colegio Nicolás Esguerra',3010:'Puente Largo',10001:'Country Sur',14001:'Estación de la Sabana'}
+DICHO={7505:'León Trece',2001:'Calle ciento ochenta y siete',2102:'Calle ciento sesenta y uno',2104:'Calle ciento cuarenta y seis',2105:'Calle ciento cuarenta y dos',2202:'Calle ciento veintisiete',2205:'Calle ciento seis',2300:'Calle cien',2303:'Calle ochenta y cinco',9122:'Calle setenta y dos',9119:'Calle cincuenta y siete',9118:'Calle cincuenta y tres',9116:'Avenida treinta y nueve',9114:'Calle veintiséis',9113:'Calle veintidós',9100:'Calle cuarenta sur',5005:'Transversal ochenta y seis',5102:'Avenida Américas',12001:'Carrera cuarenta y tres',12002:'Cé dé ese, Carrera treinta y dos',12004:'San Façón, Carrera veintidós',14003:'Avenida Jiménez',3011:'Suba, Calle cien',3009:'Avenida Suba',3003:'Veintiún Ángeles',3002:'Suba, Transversal noventa y uno',7002:'Centro Comercial Paseo Villa del Río',7007:'Calle treinta y ocho A sur',7008:'NQS, Calle treinta sur',7009:'Sena',7109:'CAD',7108:'Avenida El Dorado',7106:'El Campín',7105:'Tigo',7104:'Siete de Agosto',7102:'NQS, Calle setenta y cinco',4002:'Carrera noventa',4003:'Avenida Cali',4104:'Avenida sesenta y ocho',4105:'Carrera cincuenta y tres',4106:'Carrera cuarenta y siete',4000:'Portal Ochenta',10000:'Portal Veinte de Julio',10002:'Avenida Primero de Mayo',10010:'San Bernardo',6111:'Universidades, City U',6104:'Gobernación',6103:'CAN',6100:'Avenida Rojas',6002:'Normandía',6000:'Portal El Dorado',11009:'Avenida Esperanza',11007:'Calle trece',11006:'Colegio Nicolás Esguerra',3010:'Puente Largo',10001:'Country Sur',14001:'Estación de la Sabana'}
 # Otra toma para lo que salió poco claro.
 SEMILLA={'Próxima parada: Suba.':11}
 UNI='cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve'.split()
@@ -69,10 +70,13 @@ if __name__=='__main__':
     T+=[(f'g{i}',s,None) for i,s in enumerate(GENERALES)]
     T=list(dict((t[0],t) for t in T).values())
     if '--prueba' in sys.argv:T=[t for t in T if t[0] in('siguiente','e9110','e12002','e7105','g1') or t[0].startswith('r-c17')]
+    if '--faltan' in sys.argv:T=[t for t in T if not (SALIDA/(t[0]+'.mp3')).exists()]
     print(len(T),'avisos,',sum(len(t[1]) for t in T),'caracteres')
     with ThreadPoolExecutor(4) as p:R=list(p.map(hacer,T))
     print('créditos',sum(r[3] for r in R),'· segundos',round(sum(r[2] for r in R)),'· KB',sum(f.stat().st_size for f in SALIDA.glob('*.mp3'))//1024)
     for r in R[:8]:print(r)
     if '--prueba' not in sys.argv:
         cortes={int(r[0][1:]):round(r[1],2) for r in R if r[0][0]=='e'}
+        if '--faltan' in sys.argv:cortes={int(k):float(v) for k,v in re.findall(r'(\d+):([\d.]+)',re.search(r'cortesTM=\{(.*?)\}',(RAIZ/'dist/avisosTM.js').read_text())[1])}|cortes
+        cortes=dict(sorted(cortes.items()))
         (RAIZ/'dist/avisosTM.js').write_text('// Generado por source/transmilenio/grabar_avisos.py. No editar a mano.\n// Segundo donde empieza el nombre dentro de calle/tm/e<id>.mp3.\nexport const cortesTM='+json.dumps(cortes,separators=(',',':')).replace('"','')+f'\nexport const GENERALES={len(GENERALES)-1}\n'+"export const claveRuta=(ruta,destino)=>`r-${(ruta+'-'+destino).toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}`\n")

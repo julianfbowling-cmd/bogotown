@@ -36,6 +36,7 @@ export const acabados={
  pielPopular:[.82,0,1,.22],
  perforado15:[.48,0,1,.42],
  trunk:[.90,.08,.12,.16],
+ calleViva:[.86,0,1,.16],
  grass:[.80,0,1,.035]
 }
 const comun=[.78,0,1,.24]

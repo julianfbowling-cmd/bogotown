@@ -39,7 +39,8 @@ lugares=[
 ('ciudadbolivar','Lucero · Ciudad Bolívar',4.5518,-74.1422),
 ('portalusme','Portal de Usme',4.5324,-74.1182),
 ('monserrate','Acceso a Monserrate · Santa Fe',4.602998,-74.060742),
-('colina','Colina Campestre',4.7348,-74.0660)]
+('colina','Colina Campestre',4.7348,-74.0660),
+('soacha','San Mateo · Soacha',4.5848,-74.2035)]
 V=[];G=[];rutas=[];nombres=[]
 for k in sorted(celdas):
     v,_,zonas,*_=leer(dest/(nombre(*k)+'.bin'))

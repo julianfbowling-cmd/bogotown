@@ -30,6 +30,8 @@ export function enlazar(red){
  }
  return red
 }
+// Lo que anuncia el bus. Parado en su última parada ya es la ruta que sigue: el mismo bus sale de vuelta.
+export const servicio=q=>q.r.continuo&&q.indice>=q.r.paradas.length?q.r.siguiente:q.r
 export function sobreEje(r,d,out){
  if(d<0&&r.anterior?.continuo)return sobreEje(r.anterior,d+r.anterior.largo,out)
  if(d>r.largo&&r.continuo)return sobreEje(r.siguiente,d-r.largo,out)

@@ -35,6 +35,8 @@ assert.match(await readFile(new URL('../dist/ciudad.js',import.meta.url),'utf8')
 for(const c in datos.arboles)for(const [x,z] of datos.arboles[c])assert.ok(libre(x,z)>.5,'árbol en la calzada '+x+','+z)
 // Peso frente a la base (d6423632) [lejos, media, cerca]: la media distancia y lo lejano no suben más de 2 % en ninguna.
 const antes={'-14_-10':[6471,13942,62078],'-13_-10':[6653,10778,50239],'-12_-10':[6204,10314,57240],'-13_-9':[8923,19600,58750],'-12_-9':[9918,21565,62027],'-12_-8':[5909,13516,44932],'-11_-9':[7574,19585,81557],'-16_-10':[7843,21566,50903],'-15_-7':[12313,27335,73283],'-14_-6':[9661,27631,67590],'-13_-6':[8312,22439,68268],'-14_-5':[5501,17666,101744]}
+// Los conjuntos, las casas y el comercio de alrededor (colinaConjuntos.js) llegaron después: lo que suman va aparte.
+{const q=JSON.parse(await (await import('node:fs/promises')).readFile(new URL('./colinaConjuntos/pesoSuma.json',import.meta.url),'utf8'));for(const c in q)if(antes[c])antes[c]=antes[c].map((v,n)=>v+q[c][n])}
 let suma=[0,0]
 for(const c in antes){
  const r=[],humedal=c==='-11_-9'||c==='-14_-5'

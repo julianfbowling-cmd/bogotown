@@ -47,7 +47,7 @@ for(const [nombre,,refs,piezas] of pasarelasAutopista){
  const camino=[...[...punta[2]].reverse(),...tablero[2].slice(1),...otra[2].slice(1)]
  for(const l of [camino,[...camino].reverse()]){let previo=0,x0,z0;for(let i=1;i<l.length;i++){const a=l[i-1],b=l[i],L=hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(L/.3);if(L<.01)continue;for(let k=0;k<=n;k++){const x=a[0]+(b[0]-a[0])*k/n,z=a[1]+(b[1]-a[1])*k/n,aqui=x0!=null?previo+altura(x0,z0)-altura(x,z):0,h=peaton.piso(x,z,aqui);assert.ok(h>0,nombre+' sin piso en '+x.toFixed(1)+','+z.toFixed(1)+' a '+aqui.toFixed(2));previo=h;x0=x;z0=z;pasos++}}}
 }
-assert.equal(pasarelasAutopista.length,6);assert.ok(libre>4.7,'pasarela a '+libre.toFixed(2)+' m de la calzada')
+assert.equal(pasarelasAutopista.length,8);assert.ok(libre>4.7,'pasarela a '+libre.toFixed(2)+' m de la calzada')
 // 4. Cada cuadra: volúmenes nuevos sin pisar vías ni vecinos, frentes una sola vez, caras de tres o cuatro puntos y peso con tope.
 // Casas del puente de Venecia y predios de los puentes de la Avenida Bosa, ya demolidos.
 const demolidos=new Set([2211874321,2211874322,2211874323,2211874324,2211874372,2211874373,2211874374,2211874375,2211874376,2204735103,2204735104,2204735105,2204735106,2204739076])
@@ -72,4 +72,4 @@ for(const id of celdas){
 }
 const perdidos=Object.keys(F.frentes).map(Number).filter(n=>!vistos.has(n));assert.equal(perdidos.length,0,'frentes sin predio: '+perdidos)
 const peor=Object.entries(pesos).sort((a,b)=>b[1][2]-a[1][2])[0]
-console.log('Autopista Sur: '+vistos.size+' predios, '+pisos+' pisos, '+tajadas+' tajadas de pasto y '+copas+' árboles; gálibo del puente en obra '+galibo.toFixed(2)+' m; seis pasarelas, '+pasos+' pasos, '+libre.toFixed(2)+' m libres; '+comparados+' choques comparados; '+culatas+' costados de torre con ventanas; la celda más cargada '+peor[0],peor[1].join('/'));process.exit(0)
+console.log('Autopista Sur: '+vistos.size+' predios, '+pisos+' pisos, '+tajadas+' tajadas de pasto y '+copas+' árboles; gálibo del puente en obra '+galibo.toFixed(2)+' m; ocho pasarelas, '+pasos+' pasos, '+libre.toFixed(2)+' m libres; '+comparados+' choques comparados; '+culatas+' costados de torre con ventanas; la celda más cargada '+peor[0],peor[1].join('/'));process.exit(0)

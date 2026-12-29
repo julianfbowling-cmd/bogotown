@@ -74,11 +74,13 @@ export function fabricaBus(T,mats={}) {
   }
   // Tableros de ruta (luz) y número interno (pintura): subrayado y con el nombre
   // del operador debajo, sobre lo negro que baja al lado de la cabina.
+  // Paños de cada tablero: el del frente se curva con la trompa.
+  const TABLEROS=[10,1,1]
   function identificacion(numero,destino){
     const luz=lote(true),pintura=lote(true),[letra,cifras]=partirNumero(numero)
     const uv=tablero(destino),glifos=[letra,...cifras].map(glifo),n=glifos.length
-    rotulo(luz,trompa,0,-1,2.752,1.70,.262,uv,0xffffff,.012,10)
-    for(const l of lados)rotulo(luz,COSTADO[l],-9.32,-l,2.70,1.12,.19,uv,0xffffff,.014,1)
+    rotulo(luz,trompa,0,-1,2.752,1.70,.262,uv,0xffffff,.012,TABLEROS[0])
+    lados.forEach((l,i)=>rotulo(luz,COSTADO[l],-9.32,-l,2.70,1.12,.19,uv,0xffffff,.014,TABLEROS[i+1]))
     glifos.forEach((uv,i)=>{
       const k=i-(n-1)/2
       for(const l of lados)rotulo(pintura,COSTADO[l],-9.52-l*k*.138,-l,1.405,.131,.266,uv,0xffffff,.010,1)
@@ -91,6 +93,13 @@ export function fabricaBus(T,mats={}) {
     }
     rotulo(pintura,trompa,.62,-1,.712,n*.058,.010,blanco,0xffffff,.010,1)
     return fundir(encender(luz.terminar(),2.1),pintura.terminar())
+  }
+  // El frente y los dos costados son las tres primeras calcas de identificacion().
+  function cambiarDestino(g,destino){
+    const {uv}=g.attributes,[a,b,c,d]=tablero(destino)
+    let k=0
+    for(const n of TABLEROS)for(const v of [b,d])for(let i=0;i<=n;i++)uv.setXY(k++,a+(c-a)*(i/n),v)
+    uv.needsUpdate=true
   }
 
   // Trompa: parabrisas panorámico, ceja negra que sube al techo, chevrones y
@@ -521,8 +530,13 @@ export function fabricaBus(T,mats={}) {
       cercaAnterior=cerca;pAnterior=apertura
       if(cambioNivel)vestir()
     }
+    // En la terminal el mismo bus sigue por otra ruta.
+    function rotular(texto){
+      destino=texto;cambiarDestino(placa.geometry,texto)
+      if(tablero&&nivel===2)tablero.material=salon.letrero(texto)
+    }
     animar(0,0)
-    return {grupo,animar,interior:elegirInterior,conductor,cuerpos:partes.map(p=>p.carro)}
+    return {grupo,animar,rotular,interior:elegirInterior,conductor,cuerpos:partes.map(p=>p.carro)}
   }
   crear.materiales=[barniz,cristal,fachada,interior,señal,fuelleMat,salon.material]
   // Adelanta la geometría del salón completo (unos milisegundos) sin mostrarla.

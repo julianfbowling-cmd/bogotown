@@ -21,7 +21,8 @@
 //   concertina, grafiti, maleza true. El grafiti sólo va en muros y mira a la calle: grupos de pintas
 //                               distintas con tramos limpios. Todo muro lleva manchas de humedad y lavado
 //   ligero                      true: a media distancia se dibuja como de lejos (linderos largos en celdas livianas)
-//   columnas                    true, o {"cada":12,"color":"#...","ancho":0.4,"material":"cement|brick"}
+//   columnas                    true, o {"cada":12,"color":"#...","ancho":0.4,"material":"cement|brick"}. Con "fondo" es un
+//                               paño de muro de ese grueso, no un pilar cuadrado
 //   retiro                      metros que se corre la línea hacia adentro (el lindero cae en el andén)
 //   vanoLejos                   metros por paño a media distancia (6 por defecto). Más, sólo en terreno plano
 //   dentro                      punto interior del predio, si el general no sirve para este tramo
@@ -73,7 +74,7 @@ function estiloDe(t,lugar){
  if(t.seto){e.seto=true;e.altoSeto=t.seto.alto??r2(e.alto-.05);e.fondoSeto=t.seto.fondo??.8}
  if(t.columnas){
   const c=t.columnas===true?{}:t.columnas
-  e.columnas={cada:c.cada??12,ancho:c.ancho??.4,material:c.material??(t.tipo==='muro-ladrillo'?'brick':'cement'),color:c.color??e.zocalo??'#b9b6ad'}
+  e.columnas={cada:c.cada??12,ancho:c.ancho??.4,...c.fondo&&{fondo:c.fondo},material:c.material??(t.tipo==='muro-ladrillo'?'brick':'cement'),color:c.color??e.zocalo??'#b9b6ad'}
   if(!esColor(e.columnas.color)||!['cement','brick','solid'].includes(e.columnas.material))throw Error(lugar+': columnas mal descritas')
  }
  return e

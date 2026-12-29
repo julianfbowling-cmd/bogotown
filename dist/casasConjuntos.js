@@ -52,13 +52,15 @@ function medir(p,deCalle){
 }
 function vestir(q,{r,pisos,ficha,lote,predio}){
  const C=this.conjunto,M=medir(predio),{eje}=M,[fachada,cubierta,,decada,comercio]=ficha,id=predio[0]
- const clave=k=>revuelve(eje.cx/170,eje.cz/170,fachada+cubierta*8,decada,k),fila=M.grosor<13
+ // Donde se conoce el lindero (lugar), todo el conjunto comparte vestido y lo de afuera sigue con la receta del barrio.
+ const lugar=C.lugar?.(eje.cx,eje.cz);if(C.lugar&&!lugar)return
+ const clave=k=>lugar?revuelve(lugar.k,7,1,1,k):revuelve(eje.cx/170,eje.cz/170,fachada+cubierta*8,decada,k),fila=M.grosor<13
  let modo=null
- if(pisos>=4&&(lote>200||!predio[4].length&&lote>110)&&!(comercio&&lote<420))modo='bloque'
+ if(pisos>=4&&(lugar?lote>60:(lote>200||!predio[4].length&&lote>110)&&!(comercio&&lote<420)))modo='bloque'
  else if(pisos===3&&(lote>420||lote>190&&!predio[4].length)||pisos===2&&lote>240&&fila)modo='fila'
  else if(C.casona&&lote>45&&lote<1500)modo='casona'
  else if(lote>420)modo=comercio&&!C.casona&&pisos<3&&lote>700&&fachada<3?null:'salon'
- else if(!comercio&&clave(1)<(C.casas[min(4,pisos)]??0))modo='casa'
+ else if(!comercio&&(lugar&&pisos<4||clave(1)<(C.casas[min(4,pisos)]??0)))modo='casa'
  // En lotes en esquina o muy delgados el cobertizo de la terraza se saldría del predio.
  if(!modo){if(M.grosor<5||M.llena<.8)q.cobertizo=false;return}
  const suelta=modo==='casa'||modo==='casona',e=suelta||modo==='fila'?series[elegir(clave(2),C.series[pisos>2?1:0])]:bloques[elegir(clave(2),C.bloques)]
@@ -70,10 +72,10 @@ function vestir(q,{r,pisos,ficha,lote,predio}){
  if(modo==='casona'){muro=elegir(clave(4)*.4+propio*.6,C.casona);aguas=.42}
  if(G.medio>(modo==='casona'?17:10)||M.llena<.56&&!suelta||pisos>3&&modo==='casa')aguas=0
  if(aguas)aguas=min(aguas,2.7/G.medio)
- const lona=e.lona??'#ffffff',liso=modo==='casona'
+ const lona=lugar?.lona??e.lona??'#ffffff',liso=modo==='casona'
  Object.assign(q,{tipo:'bloque',bajo:muro,alto:muro,muro,placa:liso?'muro':e.placa,abajo:muro[1],fuerte:e.banda??muro[1],vuelo:0,zocalo:liso&&propio<.4?'laja':null,techo:liso?'teja':e.techo??'eternit',lona,
   alerito:false,cobertizo:false,comercio:0,recerco:null,uso:.94+.05*clave(5),sucio:.86,
-  co:{modo,e,M,G,aguas,id,clave:[1,2,3,4,5,6].map(k=>clave(10+k)),lado:M.lado||(revuelve(id,9)<.5?1:-1),calle:M.calle}})
+  co:{modo,e,M,G,aguas,id,cercado:!!lugar,clave:[1,2,3,4,5,6].map(k=>clave(10+k)),lado:M.lado||(revuelve(id,9)<.5?1:-1),calle:M.calle}})
  if(liso)q.sucio=.8
 }
 // Altura de la cubierta a dos aguas sobre su arranque, en un punto del mundo.
@@ -185,7 +187,7 @@ function casona(f){
 }
 // Cerramiento: murete, reja y seto en una sola línea frente a todo el bloque, aunque la fachada haga dientes.
 function cercar({b,n:nivel,q,T,ring,altura,piso,H,plano,col,vecino,id}){
- const k=q.co,{M,G}=k;if(k.modo==='casa'||k.modo==='casona'||!M.lado||M.llena<.6||G.largo<5)return
+ const k=q.co,{M,G}=k;if(k.cercado||k.modo==='casa'||k.modo==='casona'||!M.lado||M.llena<.6||G.largo<5)return
  const g=M.lado,O=1.24,[mm,cm]=k.modo==='fila'&&q.alto[0]==='panete'?['panete','#8d5a50']:q.alto,cM=col(cm),tapa=col('#d2ccbf'),blanco=col('#ffffff'),[a0,g0,e0,k0,,,fam]=piezas[k.e.reja]
  let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const [x,z] of ring){x0=min(x0,x);x1=max(x1,x);z0=min(z0,z);z1=max(z1,z)}
  const F=(s,o)=>[G.cx+G.ux*s-G.uz*g*(G.medio+o),G.cz+G.uz*s+G.ux*g*(G.medio+o)],D=(s,y,o)=>{const [x,z]=F(s,o);return [x,H(y),z]}
@@ -241,6 +243,7 @@ function techar(c){
 }
 // Dentro de un conjunto el andén lo hizo el urbanizador: tramos largos iguales, no uno por vecino.
 const comun={vestir,frente,casa:techar,franjas:null,tramoAnden:62}
+export const deConjunto={vestir,frente,casa:techar}
 // Casas de barrio de clase media junto a los conjuntos (Gilmar, Britalia, La Pradera): tres o cuatro pisos,
 // pañete ocre o gris y ladrillo, ventanales oscuros y portones de hierro.
 const vecinas={...popular,parteViva:.24,viejas:'panete',ventanales:['u2','u0','u1','u2','u3','u1'],ventanas:['s2','s0','s1'],

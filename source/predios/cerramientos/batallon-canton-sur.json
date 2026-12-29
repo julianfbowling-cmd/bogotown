@@ -15,7 +15,7 @@
    "altoZocalo": 0.8,
    "columnas": {
     "cada": 6.4,
-    "ancho": 2.2,
+    "ancho": 2.2, "fondo": 0.26,
     "material": "brick",
     "color": "#9c4a3a"
    },
@@ -100,7 +100,7 @@
    "altoZocalo": 0.8,
    "columnas": {
     "cada": 6.4,
-    "ancho": 2.2,
+    "ancho": 2.2, "fondo": 0.26,
     "material": "brick",
     "color": "#9c4a3a"
    },

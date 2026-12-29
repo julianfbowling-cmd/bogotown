@@ -40,11 +40,11 @@ await p.limpiar()
 const V=await import('./laCalera/vacios.mjs');for(const q of paginas)await V.cargarPagina(...q.split(',').map(Number)).catch(()=>{})
 let cielo=0;for(let k=40;k<eje.length;k+=k>1450?3:10)for(const ojo of [1.65,2.6]){const h=V.peor(eje[k][0],eje[k][1],ojo);if(h){cielo=max(cielo,h.grados);assert.ok(h.grados<2.1,`${h.grados.toFixed(1)}° de cielo desde ${eje[k].slice(0,2)} hacia ${h.rumbo}`)}}
 // --- Loma falsa de la malla lejana (loma.py) y cresta (cresta.py): los nodos puestos, el resto igual que antes. La suma es de los nodos que no son de estas dos cajas ni de las de
-// Monserrate y Guadalupe, que escriben sus propios guiones.
+// Monserrate y Guadalupe, ni de la de Soacha (source/soacha/relieve.py), que escriben sus propios guiones. Incluye los potreros de Guaymaral (guaymaralNorte/horizonte.mjs).
 {const b=gunzipSync(readFileSync(new URL('dist/ciudad/urbana/horizonte.bin',RAIZ))),d=new Int16Array(b.buffer.slice(b.byteOffset,b.byteOffset+b.length)),q=new Int32Array(d.length),cajas=['loma','cresta'].map(f=>leer('source/laCalera/'+f+'.json')),suma=createHash('sha256')
 for(let j=0;j<1056;j++){let a=0;for(let i=0;i<701;i++){const k=j*701+i;a+=d[k];q[k]=a+(j?q[k-701]:0)}}
-for(let j=0;j<1056;j++)for(let i=0;i<701;i++){const k=j*701+i,L=cajas.find(L=>i>=L.i0&&i<L.i0+L.ancho&&j>=L.j0&&j<L.j0+L.nuevo.length/L.ancho);if(L)assert.equal(q[k],L.nuevo[(j-L.j0)*L.ancho+i-L.i0],'falta correr loma.py o cresta.py en source/laCalera');else if(!(i>=461&&i<=486&&j>=564&&j<=595)&&!(i>=475&&i<=500&&j>=599&&j<=620))suma.update(q[k]+',')}
-assert.equal(suma.digest('hex').slice(0,16),'8e322584cececff0','cambió horizonte.bin fuera de las cuatro cajas')}
+for(let j=0;j<1056;j++)for(let i=0;i<701;i++){const k=j*701+i,L=cajas.find(L=>i>=L.i0&&i<L.i0+L.ancho&&j>=L.j0&&j<L.j0+L.nuevo.length/L.ancho);if(L)assert.equal(q[k],L.nuevo[(j-L.j0)*L.ancho+i-L.i0],'falta correr loma.py o cresta.py en source/laCalera');else if(!(i>=461&&i<=486&&j>=564&&j<=595)&&!(i>=475&&i<=500&&j>=599&&j<=620)&&!(i>=141&&i<=227&&j>=742&&j<=801))suma.update(q[k]+',')}
+assert.equal(suma.digest('hex').slice(0,16),'77afb7a51fce8b7a','cambió horizonte.bin fuera de las cinco cajas')}
 // --- Peaje, miradores y restaurantes: los predios que reemplaza el módulo existen, y nadie más pone casas ni árboles en la plaza.
 {const S=await import('../dist/laCaleraSitios.js');for(const id of Object.values(S.reemplazos))assert.ok(D[S.celdaCasas][1].some(e=>e[0]===id),'cambió el número del predio '+id)
 assert.equal(D['19_-3'][0].filter(v=>v[0]===150&&v[4]===1).length>=5,true,'faltan carriles del peaje')

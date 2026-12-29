@@ -2,8 +2,10 @@
 // propia malla, así que se choca con lo que se ve, volando o rodando. Los cables no cuentan: la casilla
 // los haría muro hasta el piso. Se hace por turnos de 1 ms y sólo cuando el avión se
 // acerca por debajo de su techo más alto: volando alto no cuesta nada.
+import {techos} from './techos.js'
+import {telefono} from './telefono.js'
 const LADO=2,MARGEN=16,N=(256+2*MARGEN)/LADO
-const BLANDOS=['follaje','ash','oak','trunk','briznas','grass','road','paint','paving','old','pavers','hilo']
+const BLANDOS=['follaje','ash','oak','trunk','briznas','grass','road','paint','paving','old','pavers','hilo','raya']
 export function* mapaAlturas(mallas,x0,z0,h=new Float32Array(N*N).fill(-1e9)){
  const poner=(i,j,y)=>{if(i>=0&&j>=0&&i<N&&j<N&&y>h[j*N+i])h[j*N+i]=y}
  const {floor,ceil,min,max,abs,hypot}=Math
@@ -35,16 +37,33 @@ export function* mapaAlturas(mallas,x0,z0,h=new Float32Array(N*N).fill(-1e9)){
 const PUNTOS=[[0,1,2.6],[0,1.2,-4.6],[0,.3,0],[-5.4,2.1,.3],[5.4,2.1,.3],[-2.7,2.1,.3],[2.7,2.1,.3]]
 // [segundos adelante, metros a la derecha], en orden de urgencia.
 const ADELANTE=[[0,0],[0,-22],[0,22],[2,0],[2,-22],[2,22],[4,0]]
+const blandosDe=mats=>new Set(BLANDOS.map(k=>mats[k]).filter(Boolean))
+const subir=(tope,m)=>{if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();return Math.max(tope,m.geometry.boundingBox.max.y)}
+// En celular la cuadra suelta sus vértices apenas suben a la tarjeta gráfica, y con ellos se iban los techos: el avión los atravesaba.
+// Mientras haya avioneta, cada malla deja aquí sus alturas antes de soltarse. La esquina sale del nombre que ciudad.js le da al grupo.
+const guardadas=new WeakMap(),anotadas=new WeakSet()
+export function anotarTechos(mats){
+ const blandos=blandosDe(mats)
+ techos.anotar=function*(m){
+  const g=m.parent,id=/^Sector (-?\d+)_(-?\d+)/.exec(g?.name??'');if(!id||!m.geometry.attributes.position)return
+  anotadas.add(m);if(blandos.has(m.material))return
+  let d=guardadas.get(g);if(!d)guardadas.set(g,d={h:new Float32Array(N*N).fill(-1e9),tope:-1e9})
+  d.tope=subir(d.tope,m)
+  yield* mapaAlturas([m],id[1]*256-128-MARGEN,id[2]*256-243-MARGEN,d.h)
+ }
+}
+if(telefono)import('./render.js').then(({mats})=>anotarTechos(mats))
 export function choqueAereo({ciudad,altura,mats}){
- const mapas=new WeakMap()
+ const mapas=new WeakMap(),blandos=blandosDe(mats)
  function datos(q){
   let d=mapas.get(q.g)
   if(!d){
-   const blandos=new Set(BLANDOS.map(k=>mats[k]).filter(Boolean))
-   const mallas=q.g.children.filter(m=>m.isMesh&&!m.isInstancedMesh&&m.geometry.attributes.position&&!blandos.has(m.material))
-   let tope=-1e9
-   for(const m of mallas){if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();tope=Math.max(tope,m.geometry.boundingBox.max.y)}
-   mapas.set(q.g,d={mallas,tope,h:null,pasos:null})
+   const todas=q.g.children.filter(m=>m.isMesh&&!m.isInstancedMesh&&m.geometry.attributes.position&&!blandos.has(m.material)&&!anotadas.has(m)),mallas=todas.filter(m=>m.geometry.attributes.position.array.length)
+   // Armada antes de que hubiera avioneta y ya sin vértices: pedirle a ciudad.js que la rehaga, por el mismo camino de los espejos.
+   if(techos.avisa&&mallas.length<todas.length)q.g.userData.sinEspejo=true
+   const {h=null,tope=-1e9}=guardadas.get(q.g)??{}
+   mapas.set(q.g,d={mallas,tope:mallas.reduce(subir,tope),h,pasos:null})
+   if(h&&mallas.length)d.pasos=mapaAlturas(mallas,q.i*256-128-MARGEN,q.j*256-243-MARGEN,h)
   }
   return d
  }

@@ -86,7 +86,7 @@ try{
   assert.equal(L.aBordo(),null,nombre+': ya no va a bordo');assert.ok(piso.enCerro,nombre+': de pie en el andén')
  }
  // Teleférico: del patio, por la escalera, al andén; arriba, por el corredor, a la puerta de la cumbre.
- llegar(2953.4,7731.8);assert.ok(!piso.enCerro);ir(...T.xz(-2.6,2.5),'Del andén de la calle a la escalera');ir(...T.xz(4.3,.94),'Escalera de abajo');ir(...T.xz(16.8,0),'Escalera de abajo')
+ llegar(2955,7738.4);assert.ok(!piso.enCerro);ir(2954.4,7732,'De la calle a la terraza');assert.ok(piso.enCerro,'La terraza de ladrillo se pisa');ir(...T.xz(-2.6,2.5),'De la terraza a la escalera');ir(...T.xz(4.3,.94),'Escalera de abajo');ir(...T.xz(16.8,0),'Escalera de abajo')
  viajar(tel,c=>c.t,c=>T.xz(c.t,0),true);assert.ok(p.z<7300,'Termina en la estación de arriba')
  for(const [t,d] of [[620.3,0],[622.3,2],[622.3,5.4],[618,5.4],[612.2,6]])ir(...T.xz(t,d),'Salida del teleférico')
  assert.ok(abs(cota()-altura(p.x,p.z)-.25)<.25,'La puerta empalma con el terreno de la cumbre')

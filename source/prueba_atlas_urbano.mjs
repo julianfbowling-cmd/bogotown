@@ -22,6 +22,8 @@ for(const [tag,,,x,z,a,,tablero] of paradasUrbanas){
   const d=Math.hypot(dx,dz)
   assert.ok(d<45 && dx*Math.sin(a)-dz*Math.cos(a)>.95*d,'Llegada frente a la estación inferior')
  }
+ // Al monumento se llega a pie: la cima no tiene calle. Se aparece en el sendero, mirándolo de cerca.
+ if(tag==='silencio'){const dx=2265.3-x,dz=6083.2-z,d=Math.hypot(dx,dz);assert.ok(d>12&&d<25&&dx*Math.sin(a)-dz*Math.cos(a)>.97*d,tag);continue}
  const d=atlas.proyectar(x,z)
  if(tablero)assert.ok(d&&Math.hypot(x-d[2],z-d[3])<9&&offsetPuente(x,z,a,tablero,true)>5,tag)
  else assert.ok(d&&Math.hypot(x-d[2],z-d[3])<2,tag)

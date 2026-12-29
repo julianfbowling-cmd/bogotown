@@ -182,6 +182,8 @@ const negocios={
  celulares:{van:[['colgados',5],['tablero',3]],extra:['tablero','cajas']},
  calle:{van:[['tinto',5],['fruta',5],['jugo',3],['empanada',4]],extra:[]}
 }
+// Lo que vende cada vitrina abierta de la lámina de comercio. t0 no dice: es la tienda, o queda detrás de otra.
+const deVitrina={t1:'moda',t2:'panaderia',t3:'drogueria',t4:'peluqueria',t5:'papeleria',t6:'celulares',t7:'fruver',t8:'miscelanea',t9:'comida'}
 const deAviso=['tienda','panaderia','peluqueria','ferreteria','papeleria','comida','miscelanea','llantas','carnes','drogueria','fruver','moda','celulares']
 const motos=['boxer','crypton','pulsar','nmax'],coloresMoto=[0x8c2226,0x1c1e22,0x2b4c86,0x55585c,0x1c1e22]
 function pesar(r,l){let s=0;for(const e of l)s+=e[1];s*=r();for(const e of l)if((s-=e[1])<0)return e[0];return l[0][0]}
@@ -233,15 +235,19 @@ export function* calle(b,frentes,T,mats,altura,d){
   const V=f.vistas,tipo=e=>e.tipo[0]+(/^.\d/.test(e.tipo)?'':'*'),abajo=V.filter(e=>e.y<.7&&e.h>1.7)
   const abiertos=abajo.filter(e=>tipo(e)==='t'),cortinas=abajo.filter(e=>tipo(e)==='c'&&e.w<3.2),nuevo=V.map(e=>/^ca_a_([a-z]+)\d+$/.exec(e.nombre)?.[1]).find(Boolean),aviso=V.find(e=>/^a\d+$/.test(e.nombre)),propio=f.q.B.rubros?.[aviso?.nombre??V.find(e=>f.q.B.rubros[e.nombre])?.nombre]
   let rubro=nuevo??propio??deAviso[+aviso?.nombre.slice(1)]??(abiertos.some(e=>e.nombre==='t1')?'moda':abiertos.length?'tienda':'calle')
-  if(victorino&&rubro!=='comida'&&azar[3]<.8)rubro=azar[3]<.62?'moda':'miscelanea'
   let entrada=toma(()=>azar[1],abiertos)
+  // Con varios negocios en la casa, sale la mercancía del local que abre y no la del primer aviso.
+  if(deVitrina[entrada?.nombre])rubro=deVitrina[entrada.nombre]
+  if(victorino&&rubro!=='comida'&&azar[3]<.8)rubro=azar[3]<.62?'moda':'miscelanea'
   // Con la cortina abajo no hay mercancía afuera: o el local abre, o sólo pasa un vendedor de carreta.
   if(!entrada&&cortinas.length&&negocios[rubro].dentro)entrada=toma(()=>azar[1],cortinas)
   else if(!entrada)rubro='calle'
   f.rubro=rubro
   const N=negocios[rubro],cierran=abajo.filter(e=>!abiertos.includes(e)&&!cortinas.includes(e)).map(e=>[e.s-e.w/2-.12,e.s+e.w/2+.12])
   // Frente al local abierto queda libre la entrada, de un metro largo, a un lado.
-  for(const e of abiertos.includes(entrada)?abiertos:entrada?[entrada,...abiertos]:abiertos){const g=azar[2]<.5?1:-1,c=e.s+g*(e.w/2-.5);cierran.push([c-.53,c+.53])}
+  for(const e of abiertos.includes(entrada)?abiertos:entrada?[entrada,...abiertos]:abiertos){const g=azar[2]<.5?1:-1,c=e.s+g*(e.w/2-.5);cierran.push([c-.53,c+.53])
+   // Ante el vecino de otro oficio no se pone nada.
+   if(!victorino&&deVitrina[e.nombre]&&deVitrina[e.nombre]!==rubro)cierran.push([e.s-e.w/2,e.s+e.w/2])}
   cierran.sort((a,e)=>a[0]-e[0]);const libres=[];let s=.12;for(const [a,e] of [...cierran,[f.L-.12,f.L]]){if(a-s>.6)libres.push([s,a]);s=max(s,e)}
   let tri=0
   const sacados=new Set()

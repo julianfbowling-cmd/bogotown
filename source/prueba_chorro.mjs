@@ -76,7 +76,7 @@ try{
    const validar=v=>assert.ok(v.every(Number.isFinite),v.join(','))
    const lote={
     face(material,p,color,uv){
-     assert.match(material,/^(cement|solid|clay|atlasChorro)$/)
+     assert.match(material,/^(cement|solid|clay|atlasChorro|difusorVirrey)$/)
      assert.match(color,/^#[a-f0-9]{6}$/)
      assert.ok(p.length===3||p.length===4)
      assert.equal(uv.length,p.length*2)

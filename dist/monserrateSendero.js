@@ -32,7 +32,7 @@ export function cotaSendero(s){
 const mediaEn=s=>{let y=0;for(let k=-2;k<=2;k++)y+=losa(max(0,min(LARGO,s+k*.5)));return y/5}
 
 // Descansos y miradores: la losa se ensancha hacia el lado que mira a la ciudad. [desde, hasta, lado (1 derecha), ancho]
-export const ensanches=[[744,761,1,1.7],[974,1000,-1,2],[1121,1137,-1,2.1],[1649,1665,1,2.1],[1762,1802,1,2.3]]
+export const ensanches=[[573,587,-1,2],[744,761,1,1.7],[893,907,-1,2.1],[974,1000,-1,2],[1121,1137,-1,2.1],[1233,1247,-1,2.1],[1649,1665,1,2.1],[1762,1802,1,2.3],[1894,1908,1,2.1],[1953,1967,1,1.9]]
 const medio=(s,lado)=>{
  let m=MEDIO
  for(const [a,b,l,w] of ensanches)if(l===lado&&s>a-2&&s<b+2)m+=w*max(0,min(1,(s-a+2)/2,(b+2-s)/2))
@@ -40,12 +40,17 @@ const medio=(s,lado)=>{
 }
 export const TUNEL=[1484,1524],PORTAL=2032,REGISTRADORAS=375
 // Puestos de vendedores: [metro, lado, largo, fondo, clase]. 0 artesanías bajo toldo, 1 bebidas con sombrilla, 2 caseta blanca.
-export const puestos=[[978,-1,2.6,1.2,1],[983.5,-1,2.6,1.2,1],[1129,-1,4.2,1.7,2],
+export const puestos=[[580,-1,2.4,1.2,1],[899,-1,2.4,1.2,1],[1240,-1,2.4,1.2,1],[1900.6,1,2.4,1.2,1],[978,-1,2.6,1.2,1],[983.5,-1,2.6,1.2,1],[1129,-1,4.2,1.7,2],
  [1767,1,4.2,1.25,0],[1773,1,4.2,1.25,0],[1779,1,2.4,1.2,1],[1785,1,4.2,1.25,0],[1791,1,4.2,1.25,0],[1797,1,2.4,1.2,1]]
+// Bancas de piedra contra el antepecho de los descansos, y canecas: [metro, lado].
+export const bancas=[[576,-1],[584.6,-1],[747.5,1],[757,1],[895.6,-1],[904,-1],[990,-1],[995,-1],[1124.4,-1],[1134,-1],[1236,-1],[1244.6,-1],[1652,1],[1661,1],[1896,1],[1905.4,1],[1956,1],[1963.6,1]]
+export const canecas=[[586.2,-1],[759.6,1],[905.9,-1],[997.4,-1],[1246.2,-1],[1663,1],[1907,1],[1959.8,1]]
 // Lo que estorba sobre la losa: [s0,s1,d0,d1], con d hacia la derecha.
 const estorbos=[
  [REGISTRADORAS-.55,REGISTRADORAS+.55,-.72,-.52],[REGISTRADORAS-.55,REGISTRADORAS+.55,.52,.72],
- ...puestos.map(([s,lado,l,fondo])=>{const m=medio(s,lado);return [s-l/2,s+l/2,...(lado>0?[m-fondo,m]:[-m,fondo-m])]})
+ ...puestos.map(([s,lado,l,fondo])=>{const m=medio(s,lado);return [s-l/2,s+l/2,...(lado>0?[m-fondo,m]:[-m,fondo-m])]}),
+ ...bancas.map(([s,lado])=>{const m=medio(s,lado);return [s-.95,s+.95,...(lado>0?[m-.6,m]:[-m,.6-m])]}),
+ ...canecas.map(([s,lado])=>{const m=medio(s,lado);return [s-.25,s+.25,...(lado>0?[m-.55,m]:[-m,.55-m])]})
 ]
 const LADO=16,rejilla=new Map(),clave=(i,j)=>i*4096+j
 for(let i=0;i<n-1;i++){
@@ -176,6 +181,12 @@ export function dibujarTramo(b,k,altura){
  if(dentro(1772))ermita()
  for(const [s,lado,c] of [[33,1,0],[290,1,1],[365,1,1],[562,1,1],[773,1,0],[962,1,0],[1257,1,1],[1470,-1,1],[1655,-1,1],[2003,-1,1]])if(dentro(s))aviso(s,lado,c)
  for(const q of puestos)if(dentro(q[0]))puesto(...q)
+ for(const [s,lado] of bancas)if(dentro(s)){
+  const m=medio(s,lado),d=lado*(m-.33),y=losa(s);for(const e of [-.65,.65])bloque('paving',0x8f8778,s+e,d,y-.5,.28,.92,.42);bloque('paving',0xa89c86,s,d,y+.42,1.9,.1,.5)
+ }
+ for(const [s,lado] of canecas)if(dentro(s)){
+  const d=lado*(medio(s,lado)-.3),y=losa(s),p=P(s,d,y);b.rod('solid',0x2f5d46,p,[p[0],p[1]+.78,p[2]],.2,.23,10);b.rod('solid',0x23332b,[p[0],p[1]+.78,p[2]],[p[0],p[1]+.84,p[2]],.25,.22,10)
+ }
  function porton(){
   const y=losa(14)
   for(const l of [-1,1]){

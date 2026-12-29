@@ -8,7 +8,10 @@ import {piezas} from './casasPiezas.js'
 import {pieles} from './casasPieles.js'
 import {celdasCasas,bloqueDe} from './casasIndice.js'
 import {porNegocio} from './casasBase.js'
-import {barrioDe,sortear,calzadaDe,andenDe,franjasEn} from './casasBarrios.js'
+import {celdasComercio} from './narinoVitrinas.js'
+import {sortear,calzadaDe,andenDe} from './casasBarrios.js'
+import {barrioDe,prepararReceta} from './casasComercio.js'
+import {franjasEn} from './casasFranjas.js'
 import {conjuntoDe} from './sedes.js'
 import {telefono,liviana} from './telefono.js'
 import {yaEntro,alEntrar} from './entrada.js'
@@ -51,6 +54,16 @@ async function leerLamina(fam,carpeta=CASAS('lamina'+fam),signal){
  const r=await fetch(carpeta+'carpinteria'+fam+'.webp?v='+celdasCasas.get(clave),{signal});if(!r.ok)throw noLlego('Carpintería',r)
  return createImageBitmap(await r.blob(),{premultiplyAlpha:'none',colorSpaceConversion:'none'}).catch(danada)
 }
+// Las láminas de comercio se encienden de noche como el difusor de las estaciones (render.js): alumbran sus propios colores, sin luces ni
+// caras de más. En la de gremios van de arriba abajo las vitrinas, los dibujos y las palabras; la fila de los bares alumbra más. En las
+// comunes sólo alumbra lo que narinoVitrinas.js pone con su tono de prendido (luzDe): el resto de la ciudad queda igual.
+// Un solo código para todas, con la clase en `luzLamina` (0, no alumbra): por familia serían cuatro programas, y en un celular sin enlace en
+// paralelo cada uno que nace jugando detiene la GPU de 50 a 300 ms.
+const CLASE={'':1,'-calle':1,'-vitrinas':2,'-gremios':3},LUZ=`if(luzLamina>.5){
+  float prendida=step(.96,vColor.r);
+  outgoingLight+=timeOfDay*diffuseColor.rgb*vec3(1.,.87,.68)*(luzLamina<1.5?step(.985,vColor.r)*step(vColor.r,.996)*.5:luzLamina<2.5?prendida*.42:
+   vMapUv.y>.7045?1.35:prendida*(vMapUv.x<.3325&&vMapUv.y>.3535&&vMapUv.y<.529?1.4:.42));
+ }`
 const listas={},paquetes=new Map()
 // Se piden al preparar la primera celda: quien sólo consulta predios no carga el motor gráfico.
 let addMat,calle,escena
@@ -64,8 +77,9 @@ export const materialesFamilia=(T,mats)=>material(T,mats)
 export async function cargarPiel(fam){await motor();const capas=await una(texturas,fam,primerasPieles);listas[fam]??={capas}}
 export const ponerPiel=(fam,T,mats)=>{if(listas[fam])materialDe(fam,T,mats)}
 export function prepararCelda(id){
- const fam=barrioDe(id)?.familia??''
- if(!pedidas.has(id))pedidas.set(id,Promise.all([una(paquetes,bloqueDe(id),k=>fetch('ciudad/casas/'+k+'.json?v='+celdasCasas.get(id)[0]).then(r=>{if(!r.ok)throw Error('Casas '+k);return r.json()})),motor(),...[...new Set(['','-calle',fam])].map(leerFamilia)])
+ // Las dos láminas de toda la ciudad de una vez; las otras las dice la receta.
+ const familias=()=>[...new Set([barrioDe(id)?.familia??'',...celdasComercio.has(id)?['-vitrinas','-gremios']:[]].flat())]
+ if(!pedidas.has(id))pedidas.set(id,Promise.all([una(paquetes,bloqueDe(id),k=>fetch('ciudad/casas/'+k+'.json?v='+celdasCasas.get(id)[0]).then(r=>{if(!r.ok)throw Error('Casas '+k);return r.json()})),motor(),leerFamilia(''),leerFamilia('-calle'),prepararReceta(id).then(()=>Promise.all([barrioDe(id)?.preparar?.(),...familias().map(leerFamilia)]))])
   .then(([f])=>{fichas[id]=f[id]}).catch(e=>{pedidas.delete(id);console.warn(e)}))
  return pedidas.get(id)
 }
@@ -137,7 +151,7 @@ function materialDe(fam,T,mats){
   },
   poner(t){q.t=m.map=t}}
  subidas.push(q)
- const m=materialLamina(T,LAMINA+fam,t)
+ const m=materialLamina(T,LAMINA+fam,t,fam)
  if(chicas.has(q.clave))mejorar(q)
  }
  if(!capas||mats[PIEL+fam])return
@@ -171,7 +185,11 @@ function materialDe(fam,T,mats){
  escena?.userData.subirCapas?.(p)
  materialPiel(T,PIEL+fam,blanco,uniforme,hondos)
 }
-const materialLamina=(T,clave,map)=>addMat(clave,null,{map,alphaTest:.45,side:T.DoubleSide,specular:0x2a2c2e,shininess:42})
+function materialLamina(T,clave,map,fam){
+ const m=addMat(clave,null,{map,alphaTest:.45,side:T.DoubleSide,specular:0x2a2c2e,shininess:42},LUZ),antes=m.onBeforeCompile
+ m.onBeforeCompile=(s,r)=>{antes.call(m,s,r);s.uniforms.luzLamina={value:CLASE[fam]??0};s.fragmentShader='uniform float luzLamina;\n'+s.fragmentShader}
+ return m
+}
 function materialPiel(T,nombre,blanco,uniforme,hondos){
  const m=addMat(nombre,null,{map:blanco,side:T.DoubleSide,specular:0x141414,shininess:10}),antes=m.onBeforeCompile,clave=m.customProgramCacheKey
  // La capa viaja en la parte entera de u (128 por capa); el relieve, en el alfa.
@@ -196,7 +214,7 @@ function materialPiel(T,nombre,blanco,uniforme,hondos){
 export async function anticipoCasas(T,mats){
  ({addMat}=await import('./render.js'))
  const geo=new T.BufferGeometry(),l=LAMINA+'-muestra',q=PIEL+'-muestra',mapa=()=>new T.Texture()
- const m=[materialLamina(T,l,mapa()),materialPiel(T,q,mapa(),{value:null},new Float32Array(32))]
+ const m=[materialLamina(T,l,mapa(),''),materialPiel(T,q,mapa(),{value:null},new Float32Array(32))]
  delete mats[l];delete mats[q]
  return m.map(m=>new T.Mesh(geo,m))
 }
@@ -330,6 +348,8 @@ export function* dibujar(b,t,n,d,altura,T,mats){
  }
  const vecino=(x,z,id)=>{for(const p of rejilla.get(floor(x/G)+'_'+floor(z/G))??[])if(p[0]!==id&&dentro(p[3],x,z))return p}
  const vestidos=vestirCelda(t.id,d[1],vecino);yield
+ // Un sitio hecho a mano que no llena su lote no tapa la medianera de al lado: ahí el muro baja hasta el suelo.
+ const noTapa=new Set(otros.flatMap(g=>[...g.mod.noTapa??[]]))
  const ventas=n===2?[]:null,lisa=barrioDe(t.id)?.mediaLisa
  // ¿Cae en una calzada de la cuadra? Los cercos de conjunto se miden desde el edificio y a veces daban en la vía.
  const enVia=(x,z)=>(d[0]??[]).some(([cm,,,r])=>{for(let i=1;i<r.length;i++){const [a,c]=r[i-1],u=r[i][0]-a,v=r[i][1]-c,t=max(0,min(1,((x-a)*u+(z-c)*v)/(u*u+v*v||1)));if(hypot(x-a-t*u,z-c-t*v)<cm*.01+.2)return true}return false})
@@ -337,7 +357,7 @@ export function* dibujar(b,t,n,d,altura,T,mats){
  const solidos=[]
  for(const p of d[1]){
   if(!f[p[0]]||ajeno(p[0]))continue
-  const q=vestidos.get(p[0]);casa(lote,lisa&&n===1?0:n,p,{...q,solidos,enVia,r:azarDe(q.semilla^0x2f6e2b1)},altura,T,vecino,ventas)
+  const q=vestidos.get(p[0]);casa(lote,lisa&&n===1?0:n,p,{...q,solidos,enVia,noTapa,r:azarDe(q.semilla^0x2f6e2b1)},altura,T,vecino,ventas)
   if(++k%4===0)yield
  }
  cercos.set(t.id,solidos)
@@ -371,7 +391,7 @@ function casa(b,n,[id,pisos0,,ring,frentes0],q,altura,T,vecino,ventas){
  for(const i of frentes){const [x,z]=ring[i],[X,Z]=ring[(i+1)%N],l=hypot(X-x,Z-z);if(l>mayor){mayor=l;principal=i}}
  // El piso se nivela con el andén del frente principal; en pendiente, cada puerta baja a su andén.
  const [px,pz]=ring[max(0,principal)],[qx,qz]=ring[(max(0,principal)+1)%N],piso=principal<0?suma/N:(altura(px,pz)+altura(qx,qz))/2
- {const h=asomado(ring,altura,piso+techo-.3);h?asomados.set(id,h):asomados.delete(id)}
+ {const h=asomado(ring,altura,piso+(q.nave?.h??techo)-.3);h?asomados.set(id,h):asomados.delete(id)}
  const corre=r()*3,plano=(m,p,c,uv)=>{const [k,E,f='']=pieles[m];b.face(PIEL+f,p,c,uv.map((v,i)=>i%2?v/E:k*128+64+v/E))}
  // En la cuesta el vecino de abajo queda más hondo: su techo también, y la medianera baja hasta él.
  const caida=r=>{let h=1e9;for(const [x,z] of r)h=min(h,altura(x,z));return min(0,h-piso)}
@@ -396,7 +416,7 @@ function casa(b,n,[id,pisos0,,ring,frentes0],q,altura,T,vecino,ventas){
   const losa=(a,e,y,h,o,c,m='solid')=>{cara(m,c,a,e,y,y+h,o);if(n<2)return;const t=[P(a,y+h,o),P(a,y+h,0),P(e,y+h,0),P(e,y+h,o)],d=[P(a,y,0),P(a,y,o),P(e,y,o),P(e,y,0)],uv=[a,0,a,o,e,o,e,0];if(m==='solid'){b.face(m,t,c,L4);b.face(m,d,c,L4)}else{plano(m,t,c,uv);plano(m,d,c,uv)}}
   const suelo=hondo-piso-.4
   if(!esFrente(i)){
-   const w=vecino(x+u*L/2+v*.35,z+v*L/2-u*.35,id),y=w?min(techo,alero(w[1])-.4+caida(w[3])):suelo
+   const w=vecino(x+u*L/2+v*.35,z+v*L/2-u*.35,id),y=w&&!q.noTapa?.has(w[0])?min(techo,alero(w[1])-.4+caida(w[3])):suelo
    if(y<techo-.05)cara(muro[0],muro[1],0,L,y,techo+antepecho)
    // Costado de esquina que da a la calle: ventanas arriba y alguna abajo, no un muro ciego de media cuadra.
    // Con su propia semilla, para no mover el sorteo del resto de la casa.
@@ -415,7 +435,8 @@ function casa(b,n,[id,pisos0,,ring,frentes0],q,altura,T,vecino,ventas){
    if(n===2&&!w&&!abierto&&L>4.2&&!vecino(x+u*L/2+v*2.6,z+v*L/2-u*2.6,id)&&r()<(q.B.grafiti??.34)){const s=2+r()*(L-4);poner(pintas[floor(r()*pintas.length)],s,.45+min(.2,max(-1.5,altura(x+u*s,z+v*s)-piso)),.02,min(3.4,L-.6))}
    continue
   }
-  const vuelo=q.vuelo&&L>2?q.vuelo:0,y1=ANDEN+PISO1
+  // Donde la calle pasa pegada a la fachada, el segundo piso no sale: quedaba atravesado sobre los carros.
+  const sobreVia=f=>[.12,.5,.88].some(t=>q.enVia?.(x+u*L*t+v*f,z+v*L*t-u*f)),vuelo=!q.vuelo||L<=2||sobreVia(q.vuelo*.4)?0:sobreVia(q.vuelo)?q.vuelo*.4:q.vuelo,y1=ANDEN+PISO1
   // Los dos lados de una esquina se prolongan para cerrar el volado.
   const giro=j=>{const [a,c]=ring[(j+N)%N],[e,g]=ring[(j+1+N)%N];return (e-a)*v-(g-c)*u}
   const A=vuelo&&esFrente(i-1)&&giro(i-1)>.3?-vuelo:0,E=vuelo&&esFrente(i+1)&&giro(i+1)<-.3?L+vuelo:L
@@ -442,10 +463,11 @@ function casa(b,n,[id,pisos0,,ring,frentes0],q,altura,T,vecino,ventas){
   const choca=(s0,s1,o0,o1)=>{const s=(s0+s1)/2,o=(o0+o1)/2;q.solidos.push([x+u*s+v*o,z+v*s-u*o,s1-s0,o1-o0,Math.atan2(v,u)])}
   const local={choca,b,n,T,q,r,i,L,A,E,u,v,P,H,x,z,vuelo,pisos,piso,techo,antepecho,principal:i===principal,altura,cara,poner,losa,plano,col,lejos,andenEn,vecino,id,cotas:COTAS}
   if(n===2&&q.comercio&&i===principal)ventas?.push(local)
-  // La receta puede dibujar el frente entero (devuelve true) o agregar piezas encima del común.
+  // La receta puede dibujar el frente entero (devuelve true), agregar piezas encima del común o hacerse cargo del primer piso (local.bajo).
   if(q.B.frente?.(local)===true)continue
   if(grande){nave(q,r,n,L,pisos,i===principal,techo,poner,losa,cara,lejos,col,andenEn);continue}
-  primero(q,r,n,L,i===principal,poner,losa,lejos,col,andenEn,(s,y,o,uv)=>b.face(LAMINA,[P(s-.3,y,o+.22),P(s-.3,y,o-.22),P(s+.3,y,o-.22),P(s+.3,y,o+.22)],col('#ffffff'),uv),
+  // La receta puede armar sólo el primer piso (devuelve true) y dejar aquí lo de arriba.
+  if(!local.bajo&&q.B.local?.(local)!==true)primero(q,r,n,L,i===principal,poner,losa,lejos,col,andenEn,(s,y,o,uv)=>b.face(LAMINA,[P(s-.3,y,o+.22),P(s-.3,y,o-.22),P(s+.3,y,o-.22),P(s+.3,y,o+.22)],col('#ffffff'),uv),
    (l,y,c)=>{const a=.15,e=l-.15,o=1.05,p=[P(a,y+2.34,.03),P(a,y+2.02,o),P(e,y+2.02,o),P(e,y+2.34,.03)];b.face('solid',[p[1],p[0],p[3],p[2]],col(c),L4);b.face('solid',p,col(c).multiplyScalar(.55),L4);cara('solid',col(c).multiplyScalar(.85),a,e,y+1.84,y+2.02,o)},
    (m,s,y)=>{const [a,g,e,k]=piezas[m],i=vuelo+.1,f=i+.55;if(pisos<2)return;for(const [A,E,d] of [[i,f,-.012],[f,i,.012]])b.face(LAMINA,[P(s+d,y,A),P(s+d,y+1.7,A),P(s+d,y+1.7,E),P(s+d,y,E)],new T.Color('#ffffff'),[e,1-g,e,1-k,a,1-k,a,1-g])},
    // Según el sitio y no al azar: así dos locales vecinos nunca repiten aviso.
@@ -494,7 +516,7 @@ function casa(b,n,[id,pisos0,,ring,frentes0],q,altura,T,vecino,ventas){
  if(q.B.casa?.(completo)!==true)cubierta(b,n,ring,q,H,techo,plano,col,T,r,principal)
 }
 // Primer piso: puerta, ventana con reja, garaje de lámina o local.
-const dePuerta=[11,2,12,...['moda','moda','miscelanea','peluqueria','celulares','papeleria'].flatMap(k=>porNegocio[k]??[])],deTienda=[0,6,10,1,...['tienda','tienda','panaderia','fruver','miscelanea'].flatMap(k=>porNegocio[k]??[])],cualquiera=[1,2,3,4,5,6,7,8,9,10,11,12,...Object.values(porNegocio).flat()]
+const dePuerta=[11,2,12,...['moda','moda','miscelanea','peluqueria','celulares','papeleria'].flatMap(k=>porNegocio[k]??[])],deTienda=[0,6,10,1,...['tienda','tienda','fruver','miscelanea'].flatMap(k=>porNegocio[k]??[])],cualquiera=[1,2,3,4,5,6,7,8,9,10,11,12,...Object.values(porNegocio).flat()]
 const pintas=Object.keys(piezas).filter(n=>/^b(ca_)?q\d+$/.test(n))
 function primero(q,r,n,L,principal,poner,losa,lejos,col,andenEn,tapaDe,toldo,bandera,turno){
  const o=lejos,lista=[],{puerta,garaje,reja}=q
@@ -527,11 +549,12 @@ function primero(q,r,n,L,principal,poner,losa,lejos,col,andenEn,tapaDe,toldo,ban
   s+=w+aire
  }
  if(locales&&n){
-  // El aviso corresponde a lo que se ve en la vitrina; con la cortina abajo puede ser cualquiera.
-  const van=lista.some(e=>e[0]==='t1')?dePuerta:lista.some(e=>e[0]==='t0')?deTienda:q.B.avisos?.length&&turno%5<2?q.B.avisos:cualquiera,e=van[floor(turno*.618034%1*van.length)],m=typeof e==='number'?'a'+e:e,W=min(L-.3,2.8*(L>5?1.25:1));if(q.vuelo)poner(m,L/2,ANDEN+PISO1-.3,q.vuelo+.09,W,.6);else poner(m,L/2,ANDEN+2.24,o+.06,W,.46)
+  // El aviso corresponde a lo que se ve en la vitrina; con la cortina abajo puede ser cualquiera. En una calle de comercio, los del oficio
+  // de la casa (suyos): si ese oficio no tiene avisos pintados, ninguno.
+  const van=q.B.suyos??(lista.some(e=>e[0]==='t1')?dePuerta:lista.some(e=>e[0]==='t0')?deTienda:q.B.avisos?.length&&turno%5<2?q.B.avisos:cualquiera);if(van.length){const e=van[floor(turno*.618034%1*van.length)],m=typeof e==='number'?'a'+e:e,W=min(L-.3,2.8*(L>5?1.25:1));if(q.vuelo)poner(m,L/2,ANDEN+PISO1-.3,q.vuelo+.09,W,.6);else poner(m,L/2,ANDEN+2.24,o+.06,W,.46)}
   if(n===2){
    if(r()<.5)toldo(L,ANDEN+andenEn(L/2),q.toldo)
-   if(r()<.45)bandera('n'+turno%4,r()<.5?.35:L-.35,ANDEN+2.9)
+   if(r()<.45&&!q.B.suyos)bandera('n'+turno%4,r()<.5?.35:L-.35,ANDEN+2.9)
   }
  }else if(n===2&&r()<.02)poner('a13',L/2,ANDEN+PISO1+.75,(q.vuelo||0)+.04,1.5,.36)
 }
@@ -566,7 +589,7 @@ function costados({q,ring,frentes,techo,plano,col,vecino,id,H,caida,cotas:{ANDEN
  const N=ring.length,tope=techo+(q.techo==='terraza'?.24:q.alerito?0:.32)
  for(let i=0;i<N;i++){
   const [x,z]=ring[i],[X,Z]=ring[(i+1)%N],L=hypot(X-x,Z-z);if(L<2.5||frentes.includes(i))continue
-  const u=(X-x)/L,v=(Z-z)/L,en=s=>vecino(x+u*s+v*.35,z+v*s-u*.35,id),alto=w=>w?min(techo,ANDEN+PISO1+max(0,round(w[1])-1)*PISO-.4+caida(w[3])):-1.2,m=en(L/2);if(!m)continue
+  const u=(X-x)/L,v=(Z-z)/L,en=s=>vecino(x+u*s+v*.35,z+v*s-u*.35,id),alto=w=>w&&!q.noTapa?.has(w[0])?min(techo,ANDEN+PISO1+max(0,round(w[1])-1)*PISO-.4+caida(w[3])):-1.2,m=en(L/2);if(!m)continue
   const y0=alto(m),y1=y0>=techo-.05?tope:y0+.1,K=max(3,round(L/2)),h=[];for(let k=0;k<K;k++)h.push(alto(en((k+.5)*L/K)))
   for(let k=0;k<K;){
    let e=k;while(e<K&&h[e]===h[k])e++

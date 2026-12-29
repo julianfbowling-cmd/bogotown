@@ -25,6 +25,11 @@ const frag=sombraNubesGLSL+sombraCerrosGLSL+aireSimpleGLSL+ortoGLSL+verdorGLSL+`
  #ifdef VUELO
  uniform float enVuelo;
  uniform sampler2D cuadras;
+ // Armada con diez metros de margen: bajo la orilla de la última cuadra el relieve sigue, y no queda un hilo de vacío.
+ bool armada(){
+  vec2 q=(mundo.xz+vec2(128.,243.))/4096.,r=vec2(10./4096.,0.);
+  return min(texture2D(cuadras,q).r,min(min(texture2D(cuadras,q+r).r,texture2D(cuadras,q-r).r),min(texture2D(cuadras,q+r.yx).r,texture2D(cuadras,q-r.yx).r)))>.5;
+ }
  #endif
  void main(){
   float d=distance(mundo.xz,cameraPosition.xz);
@@ -35,7 +40,7 @@ const frag=sombraNubesGLSL+sombraCerrosGLSL+aireSimpleGLSL+ortoGLSL+verdorGLSL+`
   // En los bordes del mapa hay sectores sin malla. Conservar el relieve
   // de respaldo si la cuadra todavía no está publicada.
   if(enVuelo>.5){
-   bool puesta=d<1450.&&texture2D(cuadras,(mundo.xz+vec2(128.,243.))/4096.).r>.5;
+   bool puesta=d<1450.&&armada();
    #ifdef FUNDIDO
    // La segunda capa: la foto aérea sobre las cuadras ya puestas, cada vez más transparente al acercarse.
    if(!puesta||d<600.)discard;
@@ -43,8 +48,11 @@ const frag=sombraNubesGLSL+sombraCerrosGLSL+aireSimpleGLSL+ortoGLSL+verdorGLSL+`
    if(puesta)discard;
    #endif
   }else
-  #endif
+  // A pie, donde no hay cuadra armada (el borde del mapa y sus huecos) el relieve llega hasta los pies; si no, el piso salía blanco.
+  if(d<215.&&armada())discard;
+  #else
   if(d<215.)discard;
+  #endif
   // El relieve de la terminal sigue hasta 24 km. La bruma de la
   // ciudad ya se encarga del suelo plano por debajo de los cerros.
   if(d>21500.&&fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))<smoothstep(21500.,23500.,d))discard;

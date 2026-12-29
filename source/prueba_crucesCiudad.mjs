@@ -56,13 +56,14 @@ if(zona.estacionesElevadas){
  const {cotaPiso,estacionesTM}=await import('../dist/pisoTM.js')
  for(const id in zona.estacionesElevadas){const e=estacionesTM.find(e=>e.id==id),p=e.piezas[0],x=p.puntos.reduce((s,q)=>s+q[0],0)/p.puntos.length,z=p.puntos.reduce((s,q)=>s+q[1],0)/p.puntos.length;const E=zona.estacionesElevadas[id];for(let k=0;k<E.length;k+=20)await cargarPagina(E[k][0],E[k][1]);await cargarPagina(x,z);const q=E.reduce((a,b)=>hypot(b[0]-x,b[1]-z)<hypot(a[0]-x,a[1]-z)?b:a),losa=q[2],s=cotaPiso(e,p,x,z,altura)-altura(q[0],q[1])-losa;assert.ok(s>1&&s<1.5&&losa>3,`Estación ${e.nombre}: andén a ${s.toFixed(2)} m de la losa`)}
 }
+// `a_ras`: canal de concreto que el relieve de 8 m no trae; el juego lo pinta a la cota de la calle y el puente sólo se arquea.
 // El agua junto a cada losa: plana, 1,5 m o más por debajo de la calzada que la cruza y nunca por encima del terreno de afuera.
 const mojado=(id,x,z)=>(celda(id)?.[2]??[]).some(([t,r])=>{const p=r.map(q=>[q[0]/10,q[1]/10]);if(t===9||t===10)return cerca(p,x,z)[0]<(t===9?1.3:3.3);if(t!==3)return false;let s=false;for(let i=0,j=p.length-1;i<p.length;j=i++)if(p[i][1]>z!==p[j][1]>z&&x<(p[j][0]-p[i][0])*(z-p[i][1])/(p[j][1]-p[i][1])+p[i][0])s=!s;return s})
 const idDe=(x,z)=>floor((x+128)/256)+'_'+floor((z+243)/256);let laminas=0
 for(const o of datos.tableros.filter(t=>t.losa||t.cauce)){
  const t=losas.find(t=>t[0]===o.grupo&&t[1]===o.nombre&&hypot(t[7][0][0]-o.eje[0][0],t[7][0][1]-o.eje[0][1])<260&&cerca(o.eje,t[7][3][0],t[7][3][1])[0]<.6);if(!t)continue
  const e=t[7],m=e[e.length>>1],agua=[]
- for(const p of e)if(mojado(idDe(p[0],p[1]),p[0],p[1])){laminas++;assert.ok(p[2]>1.5,`${o.cruce} bajo ${o.nombre}: agua a ${p[2].toFixed(1)} m de la calzada en ${p[0].toFixed(0)},${p[1].toFixed(0)}`)}
+ for(const p of e)if(mojado(idDe(p[0],p[1]),p[0],p[1])){laminas++;assert.ok(p[2]>(o.a_ras?.1:1.5),`${o.cruce} bajo ${o.nombre}: agua a ${p[2].toFixed(1)} m de la calzada en ${p[0].toFixed(0)},${p[1].toFixed(0)}`)}
  for(let a=-40;a<=40;a+=8)for(let b=-40;b<=40;b+=8){const x=m[0]+a,z=m[1]+b;if(!mojado(idDe(x,z),x,z))continue;await cargarPagina(x,z);agua.push(altura(x,z))}
  agua.sort((a,b)=>a-b);if(agua.length>4)assert.ok(agua[floor(agua.length*.9)]-agua[floor(agua.length*.1)]<1.1,`${o.cruce} junto a ${o.nombre} en ${m[0].toFixed(0)},${m[1].toFixed(0)}: la lámina sube ${(agua[floor(agua.length*.9)]-agua[floor(agua.length*.1)]).toFixed(1)} m`)
 }

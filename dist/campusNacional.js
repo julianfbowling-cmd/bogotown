@@ -100,19 +100,21 @@ function* estadio(k,n,d){
  for(const lado of ['occidente','oriente']){
   const {p,f}=secciones(d[lado]),filas=n===2?FILAS:n?3:1,alto=4.3
   const V=(i,t,h)=>k.punto(f(i,t),y+h)
+  // El terreno baja hacia un lado: el muro llega hasta el suelo para que la gradería no quede en el aire.
+  const pie=(i,t)=>V(i,t,min(-1,k.altura(...f(i,t))-y-.4))
   for(let i=1;i<p.length;i++){
    const a=i-1,b=i
-   cara('#a9a69b',V(a,0,-1),V(b,0,-1),V(b,0,.9),V(a,0,.9))
+   cara('#a9a69b',pie(a,0),pie(b,0),V(b,0,.9),V(a,0,.9))
    for(let r=0;r<filas;r++){
     const t=r/filas*.9,s=(r+1)/filas*.9,h=.9+(alto-.9)*r/filas,g=.9+(alto-.9)*(r+1)/filas
     cara(r%2?'#a19e94':'#aaa79c',V(a,t,h),V(b,t,h),V(b,s,h),V(a,s,h))
     cara('#7e7c74',V(a,s,h),V(b,s,h),V(b,s,g),V(a,s,g))
    }
    cara('#aaa79c',V(a,.9,alto),V(b,.9,alto),V(b,1,alto),V(a,1,alto))
-   cara(blanco,V(a,1,-1),V(b,1,-1),V(b,1,alto+1.15),V(a,1,alto+1.15))
+   cara(blanco,pie(a,1),pie(b,1),V(b,1,alto+1.15),V(a,1,alto+1.15))
    yield
   }
-  for(const i of [0,p.length-1]){cara('#c9c5ba',V(i,0,-1),V(i,1,-1),V(i,1,alto),V(i,0,.9))}
+  for(const i of [0,p.length-1]){cara('#c9c5ba',pie(i,0),pie(i,1),V(i,1,alto),V(i,0,.9))}
  }
  // Tribuna cubierta del oriente: cuerpo blanco y losa en voladizo sobre la gradería.
  const q=metros(d.tribuna),t=[[-1414,5300],[-1405.4,5354],[-1391,5350],[-1394,5297.5]]

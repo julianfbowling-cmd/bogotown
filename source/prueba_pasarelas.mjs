@@ -62,7 +62,8 @@ const plano=pasarelas(T,new T.Scene(),()=>0)
 let cantidad=0,pilares=0,cauces=0
 // Un puente puede venir repartido en varias entradas (el de Guadua: tablero, gemelo y rampas): vale el acceso de otra sólo si se tocan en una punta.
 const entradas=datosPasarelas.filter(q=>!q[1]),puntas=q=>q[3].flatMap(([, ,p])=>[p[0],p.at(-1)])
-const conAcceso=new Set(entradas.filter(q=>q[3].some(([, ,p])=>p.some(([, ,k])=>k===0))))
+// Uno que une dos plataformas (San Mateo) baja a la estación, y es ella la que sale a la calle: su punta trae el id.
+const conAcceso=new Set(entradas.filter(q=>q[3].some(([, ,p])=>p.some(([, ,k,id])=>k===0||id>0))))
 for(let antes=-1;antes!==conAcceso.size;){
  antes=conAcceso.size
  for(const q of entradas)if(!conAcceso.has(q)&&[...conAcceso].some(o=>puntas(o).some(a=>puntas(q).some(b=>Math.hypot(a[0]-b[0],a[1]-b[1])<.05&&Math.abs(a[2]-b[2])<.01))))conAcceso.add(q)
@@ -76,7 +77,7 @@ for(const entrada of datosPasarelas){
  for(const [tipo,ancho,puntos,soportes] of piezas){
   cantidad++
   pilares+=soportes.length
-  assert.ok(['footway','cycleway','steps'].includes(tipo)&&ancho>0&&puntos.length>1)
+  assert.ok(['footway','cycleway','steps','interior','interiorGradas'].includes(tipo)&&ancho>0&&puntos.length>1)
   for(const [x,z,k] of puntos)assert.ok([x,z,k].every(Number.isFinite)&&k>=0&&k<=1)
   for(const i of soportes)assert.ok(puntos[i]?.[2]>=.42,'Columna donde el piso está casi a ras: '+nombre) // en la punta también, si la punta queda en alto
   for(const dirección of [puntos,[...puntos].reverse()]){

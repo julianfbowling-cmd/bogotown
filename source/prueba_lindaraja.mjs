@@ -59,7 +59,9 @@ for(const c of m.celdasLindaraja)for(const n of [0,1,2]){
 assert.ok(malas<total*.001,'al revés '+malas+' de '+total)
 // --- Peso frente a la rama de Santa Bárbara, de donde sale ésta [lejos, media, cerca]. ---
 // Las dos -17 llevan ya Niza, universidades y Boyacá: medidas con ellas y sin lindaraja.js.
-const antes={'-20_-9':[3070,6584,24682],'-20_-8':[5098,10651,62229],'-19_-10':[6639,14018,42368],'-19_-9':[6993,13762,41542],'-19_-8':[6202,11953,47454],'-19_-7':[9065,22253,84581],'-18_-10':[5370,13687,38028],'-18_-9':[7301,15223,48301],'-18_-8':[7784,16026,49824],'-18_-7':[9921,25787,75262],'-17_-10':[6504,16400,54914],'-17_-9':[6872,17900,59286],'-17_-8':[9017,23339,73666]}
+const antes={'-20_-9':[3070,6584,24682],'-20_-8':[5098,10867,62229],'-19_-10':[6639,14018,42368],'-19_-9':[6993,13762,41542],'-19_-8':[6202,11953,47454],'-19_-7':[9065,22253,84581],'-18_-10':[5370,13687,38028],'-18_-9':[7301,15223,48301],'-18_-8':[7784,16026,49824],'-18_-7':[9921,25787,75262],'-17_-10':[6504,16400,54914],'-17_-9':[6872,17900,59286],'-17_-8':[9017,23339,73666]}
+// Los conjuntos, las casas y el comercio de alrededor (colinaConjuntos.js) llegaron después: lo que suman va aparte.
+{const q=JSON.parse(await (await import('node:fs/promises')).readFile(new URL('./colinaConjuntos/pesoSuma.json',import.meta.url),'utf8'));for(const c in q)if(antes[c])antes[c]=antes[c].map((v,n)=>v+q[c][n])}
 const pasados=[]
 for(const c in antes){const v=[];for(const n of [0,1,2]){const g=await construirSector(c,n);let t=0;g.traverse(o=>{if(o.isMesh)t+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3*(o.isInstancedMesh?o.count:1)});v.push(Math.round(t))}
  console.log(c,...v,'antes',...antes[c],v.map((t,n)=>Math.round((t/antes[c][n]-1)*100)+'%').join(' '));v.forEach((t,n)=>{if(t>antes[c][n]*(n===2?1.2:1.02))pasados.push(`${c} nivel ${n}: ${t}`)})}

@@ -10,7 +10,7 @@ globalThis.createImageBitmap??=async()=>({width:2048,height:512,close(){}})
 globalThis.OffscreenCanvas??=class{getContext(){return {drawImage(){},getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)})}}}
 const {cargar,construirSector}=await preparar(false),T=await import('../dist/three.module.min.js')
 const {altura,cargarPagina}=await cargar('relieve'),uni=await cargar('universidadesCandelaria')
-const otros=await Promise.all(['candelaria','candelariaTejido','centroHitos','uniandes','oro','teatrosHistorico'].map(m=>cargar(m)))
+const otros=await Promise.all(['candelaria','candelariaTejido','centroHitos','uniandes','oro','monserratePatio','monserrateQuinta','teatrosHistorico'].map(m=>cargar(m)))
 const dist=new URL('../dist/',import.meta.url),leer=p=>readFile(new URL(p,dist)),fetchReal=globalThis.fetch
 globalThis.fetch=async p=>new Response(await leer(String(p).split('?')[0]))
 const materiales=/^(cement|solid|glass|ladrilloFoto|concretoFoto|clay|paving|pavers|follaje|piedraCentro)$/

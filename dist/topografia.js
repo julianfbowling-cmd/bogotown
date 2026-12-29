@@ -19,6 +19,9 @@ function clasificar({min,max},vista){
 // vértice intermedio ya coincide con uno de la rejilla siguiente.
 const vert=`
  uniform highp sampler2D cotas;
+ #ifdef VUELO
+ uniform sampler2D cuadras;
+ #endif
  attribute vec2 inicio;
  varying vec3 mundo;
  varying vec3 normalCerro;
@@ -60,7 +63,16 @@ const vert=`
     normalCerro=mix(normalCerro,normalEn(j,y),mezcla);
    }
   }
-  mundo.y-=.15+21.*(1.-smoothstep(145.,380.,d));
+  float hundido=21.*(1.-smoothstep(145.,380.,d));
+  #ifdef VUELO
+  // Cerca de la cámara baja 21 m para no asomar entre las calles. Junto a un hueco sin cuadra no baja: se veía el vacío por la rendija.
+  if(hundido>0.){
+   vec2 q=(mundo.xz+vec2(128.,243.))/4096.,r=vec2(52./4096.,0.);
+   float armada=min(texture2D(cuadras,q).r,min(min(texture2D(cuadras,q+r).r,texture2D(cuadras,q-r).r),min(texture2D(cuadras,q+r.yx).r,texture2D(cuadras,q-r.yx).r)));
+   hundido*=step(.5,armada);
+  }
+  #endif
+  mundo.y-=.15+hundido;
   vec3 sitio=mundo;
   #ifdef FUNDIDO
   // Hacia el ojo por el mismo rayo: cae en el mismo píxel, pero delante de la calle y no de las fachadas.
@@ -88,11 +100,13 @@ function rejilla(T,nx,nz,s,cantidad){
  return geo
 }
 export function topografia(T,fondo,luz,frag,solEscena){
+ // cerros.js avisa con esta línea que hay retícula de cuadras; el vértice también la lee.
+ const vertice=frag.startsWith('#define VUELO')?'#define VUELO\n'+vert:vert
  if(fondo.length!==w*h)throw Error('Dimensiones del relieve')
  const alturas=new T.DataTexture(fondo,w,h,T.RedFormat,T.FloatType)
  alturas.needsUpdate=true
  const material=new T.ShaderMaterial({uniforms:{noche:luz,solEscena,cotas:{value:alturas}},side:T.DoubleSide,
-    vertexShader:vert,fragmentShader:frag})
+    vertexShader:vertice,fragmentShader:frag})
  const cajas=[]
  for(let z=0;z<h-1;z+=lado)for(let x=0;x<w-1;x+=lado){
   let menor=Infinity,mayor=-Infinity
@@ -128,7 +142,7 @@ export function topografia(T,fondo,luz,frag,solEscena){
  // La capa que funde la foto aérea con las cuadras (cerros.js). Comparte retícula y uniformes. El alfa
  // del lienzo no se toca: ahí se marca qué píxel es de gente o de un carro (render.js).
  function fundir(){
-  const m=new T.ShaderMaterial({uniforms:material.uniforms,defines:{FUNDIDO:1},vertexShader:vert,fragmentShader:frag,side:T.DoubleSide,
+  const m=new T.ShaderMaterial({uniforms:material.uniforms,defines:{FUNDIDO:1},vertexShader:vertice,fragmentShader:frag,side:T.DoubleSide,
    transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor})
   const capa=new T.Mesh(g,m)
   capa.name='Foto aérea sobre las cuadras';capa.frustumCulled=false;capa.renderOrder=11;capa.visible=false;malla.add(capa)

@@ -424,12 +424,14 @@ export function rematado(x,z){
 }
 // Para un tramo de bordillo, distancia desde cada punto hasta el bordillo que lo mira del otro lado del andén.
 // Devuelve null si no hay ninguno dentro del alcance: es lo normal y no cuesta nada más.
-export function enfrentados(bordes){
- const lado=16,casillas=new Map()
- for(const r of bordes)for(let k=1;k<r.length;k++){
+// `retirados`: bordillos que se quitaron porque su calle se volvió a trazar o sube a un puente. Del otro lado ya no hay andén que
+// se encuentre a mitad de camino: el que queda llega casi hasta donde estaban, sin morder la calzada.
+export function enfrentados(bordes,retirados=[]){
+ const lado=16,casillas=new Map(),todos=[...bordes,...retirados]
+ for(const [n,r] of todos.entries())for(let k=1;k<r.length;k++){
   const [a,b]=r[k-1],[c,d]=r[k],l=Math.hypot(c-a,d-b)
   if(l<.02)continue
-  const s={a,b,u:(c-a)/l,v:(d-b)/l,l}
+  const s={a,b,u:(c-a)/l,v:(d-b)/l,l,solo:n>=bordes.length}
   for(let i=Math.floor(Math.min(a,c)/lado);i<=Math.floor(Math.max(a,c)/lado);i++)for(let j=Math.floor(Math.min(b,d)/lado);j<=Math.floor(Math.max(b,d)/lado);j++){
    const q=i*65536+j,lista=casillas.get(q)
    if(lista)lista.push(s);else casillas.set(q,[s])
@@ -449,9 +451,9 @@ export function enfrentados(bordes){
    for(const s of cerca){
     const a=s.a-x-t*u,b=s.b-z-t*v,p=s.u*u+s.v*v,h=-(a*u+b*v)/p
     if(h<-.01||h>s.l+.01)continue
-    const w=(b*u-a*v)+(s.v*u-s.u*v)*h
+    let w=(b*u-a*v)+(s.v*u-s.u*v)*h
     // Un separador de una sola raya guarda sus dos bordes en la misma línea. En una esquina aguda no cuenta el vecino.
-    if(w>(p<-.985?-.06:.02)&&w<alcance&&w<m)m=w
+    if(w>(p<-.985?-.06:.02)&&w<alcance&&w<m)m=s.solo?w>2.57?m:Math.min(2.78,Math.max(.1,2*w-.1)):w
    }
    return m
   }

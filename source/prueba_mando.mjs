@@ -40,7 +40,7 @@ class Nodo extends EventTarget{
  stepUp(){this.value=String(Number(this.value)+1)}
  stepDown(){this.value=String(Number(this.value)-1)}
 }
-function pagina(){
+function pagina(userAgent=''){
  const doc=new EventTarget(),win=new EventTarget(),nodos=new Map(),registro={}
  const nodo=o=>new Nodo(doc,o)
  const clases=new Set()
@@ -59,7 +59,7 @@ function pagina(){
  let pads=[]
  const botones=Array.from({length:17},()=>({pressed:false,value:0})),ejes=[0,0,0,0]
  const g={connected:true,mapping:'standard',index:0,buttons:botones,axes:ejes}
- win.navigator={getGamepads:()=>{registro.consultas=(registro.consultas||0)+1;return pads}};win.innerWidth=1280;win.innerHeight=720
+ win.navigator={userAgent,getGamepads:()=>{registro.consultas=(registro.consultas||0)+1;return pads}};win.innerWidth=1280;win.innerHeight=720
  const p={seat:null}
  let clean=false,puede=true
  const contar=k=>()=>{registro[k]=(registro[k]||0)+1}
@@ -84,7 +84,7 @@ function pagina(){
 }
 const [A,B,X,Y,LB,RB,LT,RT,VISTA,MENU,L3,R3,ARRIBA,ABAJO,IZQ,DER]=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
 
-// --- Sólo en computador, y sólo cuando aparece un control -------------------------------------
+// --- En cualquier equipo, y sólo cuando aparece un control ------------------------------------
 {
  const dir=mkdtempSync(join(tmpdir(),'mando-')),quieto=()=>new Promise(r=>setTimeout(r,20))
  try{
@@ -107,13 +107,12 @@ const [A,B,X,Y,LB,RB,LT,RT,VISTA,MENU,L3,R3,ARRIBA,ABAJO,IZQ,DER]=[0,1,2,3,4,5,6
    }
   }
   const MAC='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',WIN='Mozilla/5.0 (Windows NT 10.0; Win64; x64)'
-  await probar('iPhone',{ua:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)',dedos:5,grueso:true,fino:false},false)
-  await probar('iPhone con raton y control ya conectados',{ua:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)',dedos:5,grueso:true,fino:true,ya:true},false)
-  // Con teclado y trackpad el iPad también tiene puntero fino: sigue siendo tableta.
-  await probar('iPad que dice ser Mac',{ua:MAC,dedos:5,grueso:true,fino:true},false)
-  await probar('Android',{ua:'Mozilla/5.0 (Linux; Android 15; Pixel 9)',dedos:5,grueso:true,fino:false},false)
-  await probar('Android con raton',{ua:'Mozilla/5.0 (Linux; Android 15; Pixel 9)',dedos:5,grueso:true,fino:true},false)
-  await probar('tableta Android en modo escritorio',{ua:'Mozilla/5.0 (X11; Linux x86_64)',dedos:5,grueso:true,fino:false},false)
+  await probar('iPhone',{ua:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)',dedos:5,grueso:true,fino:false},true)
+  await probar('iPhone con raton y control ya conectados',{ua:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)',dedos:5,grueso:true,fino:true,ya:true},true)
+  await probar('iPad que dice ser Mac',{ua:MAC,dedos:5,grueso:true,fino:true},true)
+  await probar('Android',{ua:'Mozilla/5.0 (Linux; Android 15; Pixel 9)',dedos:5,grueso:true,fino:false},true)
+  await probar('Android con raton',{ua:'Mozilla/5.0 (Linux; Android 15; Pixel 9)',dedos:5,grueso:true,fino:true},true)
+  await probar('tableta Android en modo escritorio',{ua:'Mozilla/5.0 (X11; Linux x86_64)',dedos:5,grueso:true,fino:false},true)
   await probar('portatil tactil',{ua:WIN,dedos:10,grueso:true,fino:true},true)
   await probar('Mac',{ua:MAC},true)
   await probar('Windows con control ya conectado',{ua:WIN,ya:true},true)
@@ -216,6 +215,24 @@ for(const api of [undefined,()=>{throw Error('bloqueada')}]){
  assert.equal(r.consultas,1,'no se busca en cada cuadro')
  m.conectar();m.leer();assert.equal(r.incompatible,1,'se avisa una sola vez')
  g.mapping='standard';m.conectar();m.leer();assert.equal(r.avisar,1)
+}
+
+// --- Mando genérico: Chrome en Android ya lo ordena, aunque diga mapping '' -----------------------
+{
+ const CHROME='Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36'
+ const generico=(ua,botones=16,ejes=4)=>{
+  const m=pagina(ua);m.g.mapping='';m.g.buttons=m.g.buttons.slice(0,botones);m.g.axes=m.g.axes.slice(0,ejes)
+  m.conectar();m.leer();return m
+ }
+ const m=generico(CHROME),{registro:r}=m
+ assert.equal(r.avisar,1);assert.equal(r.incompatible,undefined)
+ m.g.buttons[X]={pressed:true,value:1};m.leer();assert.equal(r.saltar,1);assert.ok(m.clases.has('mando'))
+ m.g.axes[1]=-1;m.leer();cerca(m.s.f,1)
+ for(const [que,q] of [['Firefox en Android',generico('Mozilla/5.0 (Android 15; Mobile; rv:150.0) Gecko/150.0 Firefox/150.0')],
+  ['Chrome en computador',generico('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36')],
+  ['faltan botones',generico(CHROME,10)],['falta una palanca',generico(CHROME,16,2)]]){
+  assert.equal(q.registro.avisar,undefined,que);assert.equal(q.registro.incompatible,1,que)
+ }
 }
 
 // --- Alternar entre mando, teclado y ratón --------------------------------------------------

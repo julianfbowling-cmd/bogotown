@@ -1,30 +1,34 @@
 // Huella que choca de los edificios hechos con fotos.
 //
 //   node source/huellas_foto.mjs     (unos cuatro minutos: primero audita la ciudad sin las huellas de ahora)
+//   node source/huellas_foto.mjs --cuadras i_j,i_j     rehace sólo esas y deja las demás como están
 //
 // El modelo de fotos no siempre llena el lote del catastro, que es lo que chocaba: donde se quedaba corto había una pared
 // invisible y donde se salía se atravesaba. Aquí se corta cada modelo a la altura del cuerpo, se llena por dentro y se
 // guarda su contorno en dist/ciudad/huellas, sólo para los predios donde la diferencia se alcanza a pie.
 import {createHash} from 'node:crypto'
-import {mkdirSync,readFileSync,rmSync,writeFileSync} from 'node:fs'
+import {mkdirSync,readdirSync,readFileSync,rmSync,writeFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {dentro,huellaDeCortes} from './huellas_foto_contorno.mjs'
 process.env.PAREDES_SIN_HUELLAS='1'
-let lista=process.argv[2]
-if(!lista){lista=join(tmpdir(),'paredes-'+process.pid+'.json');execFileSync(process.execPath,[fileURLToPath(new URL('./auditar_paredes.mjs',import.meta.url)),lista],{stdio:'inherit'})}
+const args=process.argv.slice(2),n=args.indexOf('--cuadras'),solo=n<0?null:args.splice(n,2)[1]
+let lista=args[0]
+if(!lista){lista=join(tmpdir(),'paredes-'+process.pid+'.json');execFileSync(process.execPath,[fileURLToPath(new URL('./auditar_paredes.mjs',import.meta.url)),lista,...solo?['--celdas',solo]:[]],{stdio:'inherit'})}
+// Cuadras de plazoletas y parques: ahí sí se camina lejos de la calzada.
+const A_PIE=new Set(['-14_20','-14_21'])
 const {armar,espacio,sedes:{conjuntoDe}}=await import('./auditar_paredes_mundo.mjs')
 const casas=new Set([await import('../dist/casasPopulares.js'),await import('../dist/quintaCamacho.js')])
 const aUnMetro=(r,x,z)=>dentro(r,x,z)||r.some(([a,b],i)=>{const [c,e]=r[(i+1)%r.length],u=c-a,v=e-b,t=Math.max(0,Math.min(1,((x-a)*u+(z-b)*v)/(u*u+v*v||1)));return Math.hypot(x-a-t*u,z-b-t*v)<1})
 const {a,b,c}=JSON.parse(readFileSync(lista)),{floor,round}=Math
 const celdas=new Map(),pedir=(c,f)=>{if(!celdas.has(c))celdas.set(c,[]);celdas.get(c).push(f)}
 // Lo que queda a más de 15 m de una calzada es fondo de manzana: no paga su peso en el archivo.
-for(const q of a)if(q.predio&&q.via<15)pedir(q.id,q)
-for(const q of b)if(q.via<15&&/Foto|solid|glass|steel/.test(q.mat))pedir(q.id,q)
+for(const q of a)if(q.predio&&(q.via<15||A_PIE.has(q.id)))pedir(q.id,q)
+for(const q of b)if((q.via<15||A_PIE.has(q.id))&&/Foto|solid|glass|steel/.test(q.mat))pedir(q.id,q)
 for(const q of c)pedir(q.id,{...q,grada:true})
-if(!process.argv[2])rmSync(lista)
+if(!args[0])rmSync(lista)
 const salida={},cuenta={iguales:0,huella:0,unida:0,abierta:0,deModulo:0}
 for(const [id,hallazgos] of [...celdas].sort()){
  const q=await armar(...id.split('_').map(Number))
@@ -52,6 +56,11 @@ for(const [id,hallazgos] of [...celdas].sort()){
 }
 // Un archivo por bloque de 8 x 8 cuadras: con uno solo, entrar al juego bajaba las de toda la ciudad.
 const carpeta=new URL('../dist/ciudad/huellas/',import.meta.url),bloques={}
+if(solo){
+ const antes=Object.assign({},...readdirSync(carpeta).map(f=>JSON.parse(readFileSync(new URL(f,carpeta)))))
+ for(const id in antes)if(!solo.split(',').includes(id))salida[id]=antes[id]
+ for(const [id,q] of Object.entries(salida).sort(([a],[b])=>a+',a'<b+',a'?-1:1)){delete salida[id];salida[id]=q}
+}
 rmSync(carpeta,{recursive:true,force:true});mkdirSync(carpeta,{recursive:true})
 for(const id in salida){const b=id.split('_').map(v=>floor(v/8)).join('_');(bloques[b]??={})[id]=salida[id]}
 const sellos={}

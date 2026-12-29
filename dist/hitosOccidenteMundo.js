@@ -273,11 +273,11 @@ const partes=[
  {p:[91,154],choca:[[.2,0,2.9,1.2],[-15.8,-2.5,6.8,3.4],[14.4,-2.5,7.6,3.4],[-10.4,-2.4,3.6,.2],[8.1,-2.4,4.6,.2],[-3.7,-2.4,1.4,.2]],arma:entrada},
  {p:[90,154],arma:plaza},
  {p:[70,45],...caja(4.6,4.6),arma:gravedad},{p:[112,29],choca:[[0,0,3,3]],arma:sillas},{p:[143.5,-93],choca:[[-9.5,-2,2.4,2.4],[0,10.5,2.4,2.4],[10.5,-7.5,2.4,2.4]],arma:mastiles},
- {p:[72,-51],choca:[[-1,8,27,19]],arma:rusa},{p:[158,-82],choca:[[21.4,-36.4,4.6,4.6]],arma:tobogan},{p:[153,107],choca:[[-9,0,34,36]],arma:infantil},{p:[117,84],...caja(9,9),arma:domo},
+ {p:[72,-51],choca:[[-1,7,30,23]],arma:rusa},{p:[158,-82],choca:[[21.4,-36.4,4.6,4.6]],arma:tobogan},{p:[153,107],choca:[[-9,0,34,36]],arma:infantil},{p:[117,84],...caja(9,9),arma:domo},
  {p:[47,-14],...caja(5,5),arma:aviones},{p:[13,-1],...caja(3,3),arma:girador,r:7.6,colores:tono,brazo:'#e6c64f'},{p:[139,-155],...caja(3,3),arma:girador,r:8.6,piso:'#a9b0b2',colores:['#39424a','#c73a35'],brazo:'#4a5257'},{p:[-21,35],...caja(3,3),arma:girador,r:5,colores:['#b064b5','#e2568f'],brazo:'#c9a3d0'},
- {p:[40,-69],...caja(10,8),arma:pendular},{p:[140,-125],...caja(26,26),arma:cono},{p:[126,5],...caja(12,12),arma:carrusel,r:7.4,y:4.6,alto:1.9,a:'#2d5f9e',c:'#eef0ee'},{p:[187,-147],...caja(16,16),arma:carrusel,r:10.6,y:4.4,alto:4,a:'#c23536',c:'#4a3a3c'},{p:[160,149],...caja(6,6),arma:carrusel,r:4.2,y:3.6,alto:1.8,a:'#d4453a',c:'#f0ece0'},
+ {p:[40,-69],...caja(10,8),arma:pendular},{p:[140,-125],choca:[0,1,2,3].map(i=>[0,0,29,12,i*PI/4]),arma:cono},{p:[126,5],...caja(12,12),arma:carrusel,r:7.4,y:4.6,alto:1.9,a:'#2d5f9e',c:'#eef0ee'},{p:[187,-147],...caja(16,16),arma:carrusel,r:10.6,y:4.4,alto:4,a:'#c23536',c:'#4a3a3c'},{p:[160,149],...caja(6,6),arma:carrusel,r:4.2,y:3.6,alto:1.8,a:'#d4453a',c:'#f0ece0'},
  {p:[38,100],arma:pista},{p:[57,92],choca:[[0,0,2,2]],arma:columpio},
- {p:[92,-2],...caja(26,26),arma:galpon(27,28,6.4,'#eff1ef','#5b8fc0',{curva:1.5})},{p:[50,22],giro:-.5,...caja(17,24),arma:galpon(18,25,5.6,'#e4e6d8','#3f86b8',{curva:1.4,rayas:'#6f8f62'})},{p:[111,-32],...caja(8,15),arma:galpon(8.6,15.5,3.6,'#9fcf3b','#7fae34',{curva:2.4})},
+ {p:[92,-2],...caja(27,28),arma:galpon(27,28,6.4,'#eff1ef','#5b8fc0',{curva:1.5})},{p:[50,22],giro:-.5,...caja(17,24),arma:galpon(18,25,5.6,'#e4e6d8','#3f86b8',{curva:1.4,rayas:'#6f8f62'})},{p:[111,-32],...caja(8,15),arma:galpon(8.6,15.5,3.6,'#9fcf3b','#7fae34',{curva:2.4})},
  {p:[120,-22],giro:.6,...caja(8,10),arma:galpon(8.5,10.5,3.8,'#62b4dc','#3a78a8')},{p:[80,33],giro:-.62,...caja(12,7),arma:galpon(13,7.5,3.6,'#2f74c0','#2b5587')},{p:[80,48],giro:.35,...caja(12,6),arma:galpon(12.5,6.5,3.6,'#28518f','#39424a')},{p:[78,81],...caja(7,11),arma:galpon(7.4,12,3.8,'#5bb4dc','#dcd6c8')},
  {p:[121,46],giro:.94,choca:[],arma:galpon(4.4,19,3.4,'#55595a',rojo,{abierta:true})},{p:[93.4,90],choca:[],arma:galpon(4.6,40,3.1,'#dfe4e6',gris,{curva:1.2,abierta:true})},{p:[78,131],choca:[],arma:galpon(7.5,31,3.6,'#565a5b',gris,{curva:1,abierta:true})},{p:[104,131],choca:[],arma:galpon(6.5,29,3.6,'#565a5b',gris,{curva:1,abierta:true})},
  {p:[-37,69],giro:-.16,...caja(24,46),arma:galpon(25,47,8,'#7d979c','#5e7378',{curva:5})},{p:[-42,-31],...caja(10,48),arma:graderia},{p:[-42,5],giro:.1,...caja(14,14),arma:galpon(14,15,6,'#2f66b8','#c0458c')},{p:[4,38],giro:-1.05,choca:[],arma:galpon(5,46,3.5,'#4c5052',gris,{abierta:true})},{p:[14,52],giro:-1.1,choca:[],arma:galpon(4.6,30,3.5,'#3f4345',gris,{abierta:true})},
@@ -286,6 +286,17 @@ const partes=[
  {p:[-14,-31],arma:k=>k.pisoLibre([[-19,19],[14,21],[18,14],[19,2],[13,-14],[2,-22],[-18,-20]],'#c9a27c','solid',.21)},
  {p:[-90,-18],arma:k=>parqueo(Object.assign(k,{v0:-32,v1:67}))},{p:[-90,113],arma:k=>parqueo(Object.assign(k,{v0:-64,v1:63}))}
 ]
+// Lo que gira o cuelga chocaba sin que se viera por qué: va dentro de una verja baja de color, del tamaño de su choque.
+function verja(k,[u,v,w,d,g=0],c){
+ const {n}=k,q=cos(g),t=sin(g),P=(a,e)=>[u+a*q-e*t,v+a*t+e*q],r=[P(-w/2,-d/2),P(w/2,-d/2),P(w/2,d/2),P(-w/2,d/2)]
+ for(let i=0;i<4;i++){
+  const a=r[i],b=r[(i+1)%4],L=hypot(b[0]-a[0],b[1]-a[1]),m=max(1,round(L/(n===2?1.6:6))),E=(s,y)=>[a[0]+(b[0]-a[0])*s,a[1]+(b[1]-a[1])*s,y]
+  for(const y of n===2?[.3,.72,1.15]:[.3,1.1])for(let j=0;j<max(1,round(L/7));j++){const N=max(1,round(L/7));k.poste('solid',c,E(j/N,y),E((j+1)/N,y),n===2?.035:.06,3)}
+  if(n)for(let j=0;j<m;j++)k.poste('solid','#e6e8e4',E(j/m,0),E(j/m,1.2),.045,4)
+ }
+}
+const conVerja=new Map([[rusa,'#c73a35'],[aviones,'#2f7fc4'],[pendular,'#2f7fc4'],[carrusel,'#f5c92e'],[girador,'#5d2f63'],[infantil,'#ef7d2b'],[graderia,'#9da3a6']])
+for(const [i,o] of partes.entries()){const c=conVerja.get(o.arma);if(c)partes[i]={...o,arma:function*(k,p){const pasos=o.arma(k,p);if(pasos?.next)yield* pasos;for(const q of o.choca??[])if(q[2]*q[3]>8){verja(k,q,c);yield}}}}
 const predios=[2209818133,...[208,209,210,211,212,213,214,215,216,217,218,219,223,225,226,227,228,229,230,231,232,233,234,235].map(i=>2209822000+i),2209826304,2209826305,2210326016,2210326017,2210326018,2210326019,2210326020]
 export const sitios=[{
  nombre:'Mundo Aventura',m:MUNDO,predios,celdas:['-22_38','-22_39','-21_37','-21_38','-21_39','-20_37','-20_38','-20_39'],partes,copas,zonas:[[1,lote]],

@@ -17,6 +17,7 @@ import {marcarActores} from './reconstruir.js'
 import {trazoReducido} from './trazoReducido.js'
 import {prepararLuz,atenuarRebote} from './iluminacion.js'
 import {resolucion,reduccionInicial} from './escala.js'
+import {materialRaya} from './rayas.js'
 import {vegetacion} from './vegetacion.js'
 import {variarSuelos} from './suelos.js'
 import {muros,murosGLSL,camposMuro,conPatina} from './patina.js'
@@ -209,10 +210,10 @@ function claveCodigo(m,nombre){
 // media. El color del vértice es el de la foto y no se debe oscurecer.
 const grano=media=>`diffuseColor.rgb=vColor*mix(1.,dot(texture2D(map,vMapUv).rgb,vec3(.2126,.7152,.0722))/${media},.6);`
 const granoFoto={ladrilloFoto:grano('.059'),concretoFoto:grano('.17')}
-// Muros bañados de luz de noche, con la fuerza en uv.x: cálida si es positiva (Monserrate) y azul si es negativa (Movistar Arena).
+// Muros bañados de luz de noche, con la fuerza en uv.x: cálida si es positiva (Monserrate) azul si es negativa y roja de -10 para abajo (la arena de El Campín).
 export function calDeNoche(){
  if(mats.calMonserrate)return
- const m=addMat('calMonserrate',null,{side:2},'outgoingLight+=timeOfDay*(vUv.x<0.?-vUv.x*vec3(.035,.13,1.):vColor*vUv.x*vec3(.24,.205,.15));')
+ const m=addMat('calMonserrate',null,{side:2},'outgoingLight+=timeOfDay*(vUv.x<-10.?-(vUv.x+10.)*vec3(.36,.002,.006):vUv.x<0.?-vUv.x*vec3(.0,.075,.44):vColor*vUv.x*vec3(.24,.205,.15));')
  m.defines={...m.defines,USE_UV:1}
 }
 export function addMat(key,map,props={},shader='',uniforms={}){
@@ -228,7 +229,7 @@ export function addMat(key,map,props={},shader='',uniforms={}){
  if(['grass','paving','old','pavers','paint','road'].includes(key))m.userData.radioSuelo=525
  const hoja=key==='oak'||key==='ash'||key==='follaje'||key==='briznas'
  const mate=hoja||['grass','paint','paving','old','pavers','cement','concretoFoto','solid','brick','ladrilloFoto','clay','ladrilloVirrey',
-  'trunk','urbano','travertino','adoquin93','adoquinUsaquen','losa93a','rojo93','mural15','perforado15','banca93'].includes(key)||key.startsWith('pielPopular')
+  'trunk','urbano','travertino','adoquin93','adoquinUsaquen','losa93a','rojo93','mural15','perforado15','banca93','calleViva'].includes(key)||key.startsWith('pielPopular')
  const indirecta=mats.iluminacion?.acepta(key)
  if(indirecta||shader||mate){
   const cristal=Object.values(uniforms).includes(mats.sonda)
@@ -267,7 +268,7 @@ export function addMat(key,map,props={},shader='',uniforms={}){
      #include <fog_fragment>
      float monte=smoothstep(20.,59.,vW.y)*(1.-enVuelo);
      float distCopa=length(vW.xz-cameraPosition.xz);
-     vec3 sombraCopa=mix(vec3(.098,.165,.135),vec3(.041,.049,.069),timeOfDay);
+     vec3 sombraCopa=mix(vec3(.040,.064,.018),vec3(.0016,.0029,.0015),timeOfDay);
      gl_FragColor.rgb=mix(gl_FragColor.rgb,sombraCopa,smoothstep(140.,365.,distCopa)*monte);
      if(distCopa>${copasVivas?'radioCopas-48.':radioArbol-48+'.'}){
       float coberturaArbol=smoothstep(${copasVivas?'radioCopas-48.,radioCopas':radioArbol-48+'.,'+radioArbol+'.'},distCopa);
@@ -398,6 +399,12 @@ export async function setup(){
  // Copia de `solid`: comparte su programa.
  const {onBeforeCompile,customProgramCacheKey}=mats.solid
  mats.hilo=Object.assign(mats.solid.clone(),{onBeforeCompile,customProgramCacheKey,userData:{...mats.solid.userData,sinSombra:true,sinReflejo:true}})
+ mats.raya=materialRaya(T,mats.solid)
+ // Huecos, bolsas y obras de la calle, con una sola lámina (calleViva.js). Una pasada: si no, three dibuja las dos caras aparte.
+ // La lámina llega después de entrar: hasta entonces la malla no se dibuja.
+ Object.assign(tex.calle_viva=new T.Texture(),{colorSpace:T.SRGBColorSpace})
+ addMat('calleViva','calle_viva',{transparent:true,alphaTest:.03,side:T.DoubleSide,forceSinglePass:true})
+ Object.assign(mats.calleViva.userData,{sinSombra:true,sinReflejo:true})
  addMat('steel',null,{side:T.DoubleSide,envMap:mats.env,combine:T.MixOperation,reflectivity:.28,specular:0x7f7f7f,shininess:58})
  // Postes y piezas delgadas: trazan a resolución completa (ver cars.js).
  reflejar(mats.steel,mats.sonda,false,'postes')
@@ -628,7 +635,7 @@ function dibujarCuadro(medirFase,detalle,avioneta){
 // Indexed, spatially chunked geometry with shared materials
 export class Batch{
  // Desde el aire no miden ni un píxel a más de 450 m, y cada uno es otra llamada de dibujo (encuadre.js).
- static menudos=new Set(['paint','senalSitp','senalVia','escaparates','difusorVirrey','warm','vidrioSitp'])
+ static menudos=new Set(['paint','raya','senalSitp','senalVia','escaparates','difusorVirrey','warm','vidrioSitp'])
  // Materiales sin mapa ni lectura de UV: no se guarda ni se sube el atributo uv (8 bytes menos por vértice).
  static sinUV=new Set(['solid','paint','steel','warm','hilo','difusorVirrey'])
  // El vidrio saca de vColor.r la semilla de cada cuarto (81.3*room): redondear a 16 bits apaga o corre ventanas.
@@ -895,6 +902,7 @@ export class Batch{
   }
   o.i.push(a,a+1,a+2);if(p.length===4)o.i.push(a,a+2,a+3)
  }
+ raya(p,c,uv){this.face('raya',p,c,uv)}
  box(m,c,x,y,z,w,h,d,angle=0){
   this.apoyoSalto?.(m,x,y,z,w,h,d,angle)
   let u=Math.cos(angle),v=Math.sin(angle)
@@ -956,7 +964,7 @@ export class Batch{
  *terminar(){
   let usados=0
   for(const o of Object.values(this.chunks)){
-   const mat=(this.materiales??mats)[o.m]
+   const mat=(this.materiales??mats)[o.m]??(o.m==='raya'?mats.raya??mats.solid:null)
    if(!mat)throw Error(o.m)
    const suelo=o.m==='baldosaT'||Batch.suelosNormales.has(o.m)||!!mat.userData?.normalesSuelo,dejaNormal=!this.compactar||suelo
    // Los suelos no: sus normales se vuelven a calcular por vértice sobre el relieve.
@@ -1027,7 +1035,7 @@ export class Batch{
    // También los avisos propios de cada calle: un material para dos o tres rectángulos.
    mesh.userData.menudo=Batch.menudos.has(o.m)||!!this.materiales&&Object.hasOwn(this.materiales,o.m)&&(g.index?.count??Infinity)<=72
    mesh.receiveShadow=true
-   mesh.castShadow=this.split&&!['road','paint','paving','old','pavers','grass','hilo'].includes(o.m)
+   mesh.castShadow=this.split&&!['road','paint','paving','old','pavers','grass','hilo','raya'].includes(o.m)
    if(o.m==='grass')mats.grass.vegetacion?.registrar(mesh,this.g,o.macizos,o.inicioRaices)
    this.g.add(mesh)
    Batch.grupoDe.set(mesh,this.g)

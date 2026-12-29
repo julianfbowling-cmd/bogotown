@@ -1453,7 +1453,7 @@ function pasoOcupado(x,z,u,v){
  if(x>1408&&x<1664&&z>6669&&z<7181&&museoTM?.nivelMuseo(x,z)!=null)return true
  // Los caminantes de superficie no cambian de nivel. Desviarlos desde
  // donde empieza el recorte de la rampa (7 cm), antes de que floten.
- return hueco94(x,z)||islote94(x,z)||excavado(x,z,.38,.07)||invasionTM(x,z,.38)||bloqueoTM(x,z,.35,altura)||carrilParalelo(x,z,u,v)||enCorredor(x,z)
+ return hueco94(x,z)||islote94(x,z)||excavado(x,z,.38,.07)||invasionTM(x,z,.38)||bloqueoTM(x,z,.35,altura)||carrilParalelo(x,z,u,v)||enCorredor(x,z)||!!scene.userData?.bultos?.(x,z,.25)
 }
 function resolverTramo({x,z,u,v,a,b,ancho,pareja,semilla,inicio,pisos}){
  const {A,B,start,fin,ancho:linea}=rutaPeatonal(x,z,u,v,a,b,ancho,bloqueo,pasoOcupado)
@@ -1634,7 +1634,7 @@ export function vida(p,dt,now,vecinas,inicial=false){
  // En esta pasada los vehículos ya no se mueven. Reutilizar sus cotas,
  // conservando la comprobación exacta de contacto de cada peatón.
  consultaPeatones.x=Infinity;consultaPeatones.preparada=false
- let cupoFrontal=limite,cupoTrasero=mobile?1:3
+ let cupoFrontal=limite-(p.atienden|0),cupoTrasero=mobile?1:3
  for(let i=0;i<cerca.length;i++){
   const q=cerca[i]
   if(q.reflejo?!cupoTrasero:!cupoFrontal){if(q.g){q.g.visible=false;if(i>=limite*2)retirar(q)}continue}

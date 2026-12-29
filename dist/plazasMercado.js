@@ -334,7 +334,8 @@ const bodega=(n,t)=>b=>{
  const {base,puertas:P,acero,faja,techo}=tonos[t],L=largoCo/2,W=anchoCo/2,N=11,m=largoCo/N
  for(const s of [1,-1]){
   const p=(u,y,o=0)=>[s*u,y,s*(W+o)],cara=(q,c)=>b.face('solid',q,c),paño=(u,v,y,h,c,o=0)=>cara([p(u,y,o),p(v,y,o),p(v,y+h,o),p(u,y+h,o)],c)
-  paño(-L,L,-1.2,5.8,tolete);paño(-L,L,4.6,2.4,faja)
+  // El patio baja hasta tres metros de una punta a otra: el muro sigue hasta el suelo.
+  paño(-L,L,-4,8.6,tolete);paño(-L,L,4.6,2.4,faja)
   // Cubierta del costado y alero de teja sobre el andén de cargue.
   cara([p(-L-.4,alero,.3),p(L+.4,alero,.3),p(L+.4,cumbrera,-W),p(-L-.4,cumbrera,-W)],techo)
   cara([p(-L,4.3,3.4),p(L,4.3,3.4),p(L,4.8),p(-L,4.8)],'#8c8880');if(!n)continue
@@ -373,7 +374,7 @@ function* bodegaDe(k,[,x,z,num,t]){
  for(const e of lados(q)){
   if(e.largo>40)continue
   const L=e.largo,p=(u,h,o=0)=>k.punto(desde(e,u,o),y+h)
-  k.paño(e,0,L,y-1.2,alero+1.2,'#9a5844',LAD);k.b.face(LAD,[p(L,alero),p(0,alero),p(L/2,cumbrera)],'#9a5844',[L*.5,0,0,0,L*.25,.85])
+  k.paño(e,0,L,y-4,alero+4,'#9a5844',LAD);k.b.face(LAD,[p(L,alero),p(0,alero),p(L/2,cumbrera)],'#9a5844',[L*.5,0,0,0,L*.25,.85])
   if(!k.n)continue
   k.paño(e,0,L,y,1.25,tonos[t].base,'solid',.03)
   for(const [a,b] of [[0,L/2],[L/2,L]])k.rod(desde(e,a,.1),desde(e,b,.1),y+(a?cumbrera:alero),y+(a?alero:cumbrera),.16,'#7d7c76')
@@ -383,16 +384,18 @@ function* bodegaDe(k,[,x,z,num,t]){
  }
 }
 function* naveGrande(k,q,[,tipo,h,techo,zocalo,num]){
- const p=horario(q),y=base(k,p)
+ // El suelo cambia varios metros a lo largo de estas naves: el muro baja hasta el punto más hondo del borde y en el más
+ // alto quedan a la vista al menos dos tercios. Con la cota del centro unas quedaban en el aire y otras enterradas.
+ const p=horario(q),cotas=lados(p).flatMap(e=>Array.from({length:ceil(e.largo/12)+1},(_,i)=>k.altura(...desde(e,min(e.largo,i*12))))),y=max(base(k,p),max(...cotas)-h*.33),z=max(1.2,y+.4-min(...cotas))
  for(const e of lados(p)){
   if(e.largo<.05)continue
   if(tipo==='parqueo'){
-   k.paño(e,0,e.largo,y-1.2,h+1.2,'#33363a')
+   k.paño(e,0,e.largo,y-z,h+z,'#33363a')
    for(let f=0;f<=4;f++)k.paño(e,0,e.largo,y+f*3-(f?0:1.2),f?1.15:2.1,'#aaa79d','cement',.12)
    if(k.n&&e.largo>4){const n=max(1,round(e.largo/7));for(let i=0;i<=n;i++){const u=min(e.largo-.3,max(.3,e.largo*i/n));k.paño(e,u-.28,u+.28,y,h,'#9c998f','cement',.2)}}
    yield;continue
   }
-  k.paño(e,0,e.largo,y-1.2,h+1.2,tipo==='comidas'?'#d8cfb4':'#9a5844',tipo==='comidas'?'solid':LAD)
+  k.paño(e,0,e.largo,y-z,h+z,tipo==='comidas'?'#d8cfb4':'#9a5844',tipo==='comidas'?'solid':LAD)
   if(!k.n||e.largo<4){yield;continue}
   k.paño(e,0,e.largo,y,tipo==='nave'?1.9:1.2,zocalo,'solid',.03)
   if(tipo==='nave'){

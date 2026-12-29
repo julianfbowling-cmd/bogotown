@@ -1,16 +1,18 @@
 // Flota troncal: buses que recorren recorridosTM.js de portal a portal.
 // Lejos del jugador solo avanza un número por bus. Cerca (560 m) entran a la
 // simulación completa: arrimo al andén, puertas, turnos por vagón y choques.
+import {cuadro} from './turnos.js'
 import {recorridosTM} from './recorridosTM.js'
-import {ATRAS,DELANTE,MEDIO,TERCERO,cajas,corredor,desvio,enlazar,posar,sobrante,sobreEje} from './marchaTM.js'
+import {ATRAS,DELANTE,MEDIO,TERCERO,cajas,corredor,desvio,enlazar,posar,servicio,sobrante,sobreEje} from './marchaTM.js'
 import {enMapa} from './cobertura.js'
 import {cierre,esperaPaso} from './calzadaCerrada.js'
 
 const {abs,atan2,ceil,cos,hypot,max,min,sin,sqrt}=Math
 export const rango=400
 const calzada=.188,espera=12.5,entrada=560,salida=680,crucero=8.6,pasoLimite=8
-// `cada` da un bus por carril cada 280 m; con 1,2 queda en unos 340 m.
-const holgura=1.2
+// `cada` da un bus por carril cada 280 m; con 0,9 queda en unos 250 m y la espera media en el andén baja de 58 a 44 s.
+// Con 0,7 ya se traban los cruces de Polo y el CAN.
+const holgura=.9
 const limitar=(x,a,b)=>min(b,max(a,x))
 // De cada cinco buses, dos son biarticulados. El número va con la letra de un
 // operador que tiene ese tipo de bus, y el consecutivo no se repite.
@@ -23,13 +25,14 @@ const dif=(a,b)=>atan2(sin(a-b),cos(a-b))
 
 export function flotaTM(capa,crear,altura,offsetPuente){
  const red=enlazar(recorridosTM.map(corredor)),flota=[],vehiculos=[],disponibles=[],detenidos=[]
- const manuales=new Set(),bodega=new Map(),puestos=new Map(),centro=[0,0],sonda={x:0,z:0,a:0,b:0}
+ const manuales=new Set(),bodega=[[],[]],puestos=new Map(),centro=[0,0],sonda={x:0,z:0,a:0,b:0}
  // Un puesto es un lugar de parada junto a un vagón. Lo comparten las rutas.
  for(const r of red)for(const p of r.paradas){
   const k=`${p.id}/${p.pieza}/${Math.round(p.x/8)}/${Math.round(p.z/8)}`
   if(!puestos.has(k))puestos.set(k,{estacion:p.id,nombre:p.nombre,pieza:p.pieza,lado:p.lado,bus:null})
   p.puesto=puestos.get(k)
  }
+ for(const r of red)r.rotulo=`${r.ruta} ${r.destino}`
  // Los recorridos enlazados forman ciclos. Repartir los buses a intervalos iguales.
  const vistos=new Set()
  for(const inicio of red){
@@ -89,16 +92,16 @@ export function flotaTM(capa,crear,altura,offsetPuente){
  function guardar(q){
   if(!q.modelo)return
   if(q.salon===2)q.modelo.interior?.(1)
-  const {grupo,rotulo}=q.modelo,clave=rotulo+(q.bi?' bi':'')
+  const {grupo}=q.modelo
   grupo.visible=false;grupo.removeFromParent()
-  if(!bodega.has(clave))bodega.set(clave,[])
-  bodega.get(clave).push(q.modelo)
+  bodega[+q.bi].push(q.modelo)
   q.modelo=null;q.obj=undefined
  }
+ function rotular(m,rotulo){if(m.rotulo!==rotulo){m.rotulo=rotulo;m.rotular?.(rotulo)}}
  function crearModelo(q){
   if(q.modelo)return
-  const rotulo=`${q.r.ruta} ${q.r.destino}`,m=bodega.get(rotulo+(q.bi?' bi':''))?.pop()??crear(numeroInterno(q.turno,q.bi),rotulo,q.bi)
-  m.rotulo=rotulo;m.grupo.visible=false;m.conductor?.(q.tomado?0:1);q.salon=1
+  const {rotulo}=servicio(q),m=bodega[+q.bi].pop()??crear(numeroInterno(q.turno,q.bi),rotulo,q.bi)
+  m.rotulo??=rotulo;rotular(m,rotulo);m.grupo.visible=false;m.conductor?.(q.tomado?0:1);q.salon=1
   q.modelo=m;q.obj=m.grupo;q.tomar=tomar;q.devolver=devolver
  }
  function retirar(q){
@@ -290,9 +293,10 @@ export function flotaTM(capa,crear,altura,offsetPuente){
    else if(d2<(rango+90)**2&&d2<distancia){candidato=q;distancia=d2}
    return
   }
-  // En la terminal cambia el letrero, sin que se note de cerca.
-  if(q.modelo&&!q.tomado&&q!==propio&&d2>90**2&&q.modelo.rotulo!==`${q.r.ruta} ${q.r.destino}`)guardar(q)
   crearModelo(q)
+  // En la terminal cambia el letrero, a la vista de quien espera en el andén.
+  const {rotulo}=servicio(q)
+  if(!q.tomado)rotular(q.modelo,rotulo)
   const {grupo,animar,interior}=q.modelo
   if(!grupo.parent)capa.add(grupo)
   const fx=x+DELANTE*sin(q.a),fz=z-DELANTE*cos(q.a),bx=x-ATRAS*sin(q.b),bz=z+ATRAS*cos(q.b)
@@ -313,7 +317,7 @@ export function flotaTM(capa,crear,altura,offsetPuente){
   const salon=q===propio||q.apertura>.05&&d2<18**2||q.salon===2&&d2<22**2&&q.p>0?2:1
   if(interior&&(salon!==q.salon||q===propio)){
    const s=q.r.paradas[q.indice-(q.p>0?1:0)]
-   const texto=salon<2?undefined:q!==propio||!s?`${q.r.ruta} ${q.r.destino}`:q.p>0?s.nombre:'Próxima: '+s.nombre
+   const texto=salon<2?undefined:q!==propio||!s?rotulo:q.p>0?s.nombre:'Próxima: '+s.nombre
    if(salon!==q.salon||texto!==q.aviso)interior(salon,texto)
    q.salon=salon;q.aviso=texto
   }
@@ -363,7 +367,7 @@ export function flotaTM(capa,crear,altura,offsetPuente){
   for(const q of [...vehiculos]){
    if(q.modelo||hypot(x-q.x,z-q.z)>rango+8)continue
    crearModelo(q)
-   if(performance.now()>=hasta){await new Promise(requestAnimationFrame);hasta=performance.now()+2}
+   if(performance.now()>=hasta){await cuadro();hasta=performance.now()+2}
   }
  }
  function bloqueo(x,z,r,desnivel=0,excepto=null){

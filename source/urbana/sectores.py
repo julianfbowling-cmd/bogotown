@@ -68,10 +68,12 @@ def sector(k):
                 via=n or ('Conector' if 'link' in h else 'Vía de servicio' if key=='service' else 'Vía local')
                 l=g.intersection(halo)
                 if not l.is_empty:franjas.append(l.buffer(cm/100,quad_segs=3))
+                # Una casa junto al lindero también mira a la calle que va por la celda de al lado.
+                ejes.extend(partes(g.intersection(caja(i,j,28)),'LineString'))
                 for seg in partes(g.intersection(lim),'LineString'):
                     p=compactar_linea(seg)
                     if len(p)<2:continue
-                    vias.append([cm,cat,via,p,sentido]);ejes.append(seg)
+                    vias.append([cm,cat,via,p,sentido])
                     for d in np.arange(rng.uniform(7,22),seg.length-3,26 if cat else 38):
                         a=seg.interpolate(d-1);b=seg.interpolate(d+1)
                         off=(cm/100+1.8)/max(.1,a.distance(b))

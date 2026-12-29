@@ -3,7 +3,6 @@
 // distancia, son una cara con las ventanas del sombreador (material `urbano`).
 import {alEje} from './autopistaSurDatos.js'
 import {borde,desde,entre,horario,recta} from './nacional.js'
-import {soacha} from './autopistaSurPisos.js'
 import {arco,cinta,disco,frase,gasolinera,mover,nave,palabra,placa,ponerEnMuro,totem} from './almacenesMarcas.js'
 const {abs,atan2,ceil,floor,hypot,max,min,round}=Math
 const LAD='ladrilloFoto',LISO='solid',vidrio='#55646c'
@@ -67,8 +66,6 @@ export const frentes={
  2999370021:['gris',3,{toldo:1}],2999370023:['gris',2,{toldo:1}],2999370024:['gris',3,{ladrillo:1,toldo:1}],
  2999370011:B(9,'#a8604a','#74726c',{frente:'nave',m:LAD}),2999370012:B(8,'#b9b6ab','#8f8d86',{frente:'nave'}),2999370013:B(8,'#b0aca0','#84827b',{frente:'nave'}),2999370014:B(6,'#b2654c','#34509a',{frente:'nave',m:LAD}),2999370015:B(5.5,'#d2d2cc','#e2e2dc',{frente:'nave'}),2999370016:B(7,'#cfd2cf','#d6d5cc',{frente:'nave'})
 }
-// Relleno de Soacha: casas de dos y tres pisos, y bodegas lisas al sur.
-for(const [id,p] of soacha)frentes[id]=p===1?B(7,['#c3c0b5','#a8604a','#b9b6ab'][id%3],['#84827b','#74726c','#8f8d86','#4f6fa3'][id%4]):['gris',p,{ladrillo:id%2}]
 export const sustituye=id=>id in frentes
 // La marquesina de una bomba choca en sus columnas, no en su huella.
 export const abiertos=new Set(Object.keys(frentes).filter(k=>frentes[k][0]==='bomba').map(Number))
@@ -256,8 +253,9 @@ function* terminal(k,r,y0,pie){
  k.piso(q,'#a9adab',()=>y0+H);yield
 }
 // Estación férrea de Bosa: casa baja de teja a dos aguas con alero sobre el andén.
+export const cuerpoFerrea=r=>{const {l,u0,u1,v0,v1}=ejeLargo(r);return recta(l,(u0+u1)/2,(v0+v1)/2,u1-u0-1.6,v1-v0-1.6)}
 function* ferrea(k,r,y0,pie){
- const {l,u0,u1,v0,v1}=ejeLargo(r),W=u1-u0,D=v1-v0,c=recta(l,(u0+u1)/2,(v0+v1)/2,W-1.6,D-1.6),L=lados(horario(c)),o=(u,v,y)=>k.punto(desde(l,u,v),y),teja='#a5523a'
+ const {l,u0,u1,v0,v1}=ejeLargo(r),c=cuerpoFerrea(r),L=lados(horario(c)),o=(u,v,y)=>k.punto(desde(l,u,v),y),teja='#a5523a'
  for(const e of L){k.paño(e,0,e.largo,pie,y0+3.6-pie,'#d9d3c2');if(k.n===2&&e.largo>8){for(let s=1;s<e.largo-1.6;s+=3.2)k.paño(e,s,s+1.3,y0+.1,2.4,'#5a3f30','solid',.04)}}
  yield;const m=(v0+v1)/2,h=y0+3.4,g=y0+5.2;k.b.face('solid',[o(u1,v0,h),o(u0,v0,h),o(u0,m,g),o(u1,m,g)].reverse(),teja);k.b.face('solid',[o(u0,v1,h),o(u1,v1,h),o(u1,m,g),o(u0,m,g)].reverse(),teja)
  for(const [u,s] of [[u0,1],[u1,-1]]){const p=[o(u,v0,h),o(u,m,g),o(u,v1,h)];k.b.face('solid',p,'#d9d3c2');k.b.face('solid',[...p].reverse(),'#d9d3c2')}

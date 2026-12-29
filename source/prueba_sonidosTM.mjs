@@ -13,7 +13,7 @@ const usados=new Set(['siguiente'])
 for(let i=0;i<=GENERALES;i++)usados.add('g'+i)
 for(const r of recorridosTM){
  if(r.ruta&&!SIN_GRABAR.has(claveRuta(r.ruta,r.destino)))usados.add(claveRuta(r.ruta,r.destino))
- for(const p of r.paradas){usados.add('e'+p.id);assert(cortesTM[p.id]>.8&&cortesTM[p.id]<1.7,'corte '+p.nombre)}
+ for(const p of r.paradas){if(SIN_GRABAR.has('e'+p.id))continue;usados.add('e'+p.id);assert(cortesTM[p.id]>.8&&cortesTM[p.id]<1.7,'corte '+p.nombre)}
 }
 let peso=0
 for(const n of usados){
@@ -40,6 +40,7 @@ for(const r of recorridosTM){
   q.indice++;for(q.p=12.5;q.p>0;q.p-=.25)paso();q.p=0
  }
  r.paradas.forEach((s,i)=>{
+  if(SIN_GRABAR.has('e'+s.id))return
   const a=oido.filter(o=>o.indice===i&&!o.p&&o.l[0][0]==='e'+s.id)
   assert(a.length>=1&&a.length<=2,`${r.ruta} ${s.nombre}: ${a.length} avisos`)
   const b=r.paradas[i+1];if(b&&!a[0].l.some(l=>l[0]==='e'+b.id))sinDos++

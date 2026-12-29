@@ -1,6 +1,7 @@
 """Genera dist/accesosTM.js: puentes peatonales y cruces a nivel de las estaciones.
 
 Uso: accesos.py referencia.json vias.json previas.json [id ...]   (ver README.md)
+ Con ids se resuelven sólo esas estaciones y se cambian en accesosTM.js; el resto queda como estaba.
  referencia.json trae los polígonos de puentes del IDU y vias.json (source/transmilenio/vias_accesos.py)
  los ejes peatonales y vehiculares de OSM con sus nodos. previas.json son las pasarelas
  que ya tenía el juego (previas_accesos.mjs). La planta sale de dist/plantaTM.js.
@@ -644,5 +645,11 @@ def escribir(nuevas,ramales,viejas,filas):
     print('reemplazadas',len(fuera),fuera)
     return t
 if __name__=='__main__':
-    redes,nuevas,ramales,M,ref,fichas,viejas,filas=principal()
+    redes,nuevas,ramales,M,ref,fichas,viejas,filas=principal(); solo=[int(a) for a in sys.argv[4:] if a.isdigit()]
+    if solo:
+        # Las demás redes salen del archivo ya publicado.
+        s=(ROOT/'dist/accesosTM.js').read_text(); lee=lambda n:json.loads('['+s.split(f'export const {n}=[')[1].split('\n]\n')[0]+']')
+        propias={'Estación '+f['nombre'] for f in fichas if f['id'] in solo}; de=lambda n:n.split(' · ')[0] in propias or n in propias
+        lugar={'Estación '+f['nombre']:k for k,f in enumerate(fichas)}
+        nuevas=sorted([p for p in lee('pasarelasTM') if not de(p[0])]+nuevas,key=lambda p:next((k for n,k in lugar.items() if p[0]==n or p[0].startswith(n+' · ')),999)); ramales=lee('ramalesTM'); filas=lee('crucesTM')
     t=escribir(nuevas,ramales,viejas,filas); (ROOT/'dist/accesosTM.js').write_text(t); print(len(nuevas),'puentes',len(ramales),'ramales',len(t)//1024,'KB')

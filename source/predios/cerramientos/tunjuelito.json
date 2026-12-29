@@ -1,0 +1,50 @@
+{
+ "predio": "Iglesia de San Carlos",
+ "fuente": "Catastro (CC BY 4.0) e imagen aérea.",
+ "dentro": [
+  -2041,
+  14775
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Atrio de la iglesia de San Carlos",
+   "puntos": [
+    [
+     -2042.0,
+     14759.4
+    ],
+    [
+     -2038.9,
+     14755.6
+    ],
+    [
+     -2018.8,
+     14769.1
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26282a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.7,
+   "columnas": {
+    "cada": 4.5,
+    "ancho": 0.5,
+    "material": "brick",
+    "color": "#a5563b"
+   }
+  }
+ ],
+ "porterias": [
+  {
+   "x": -2027.0,
+   "z": 14763.6,
+   "rumbo": 3.7,
+   "ancho": 4,
+   "tipo": "porton",
+   "hojas": "batientes",
+   "pilares": false,
+   "abierta": true
+  }
+ ]
+}

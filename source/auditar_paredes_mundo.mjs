@@ -18,6 +18,7 @@ const cambios={
  'render.js':()=>{const r=leer('render.js');return `
 import * as T from './three.module.min.js'
 import {reflejar} from './metal.js'
+import {materialRaya} from './rayas.js'
 import {brillo,darBrillo,corregirAlbedo,hojaClara,destelloGLSL} from './brillo.js'
 export {T}
 export const scene=new T.Scene(),mobile=false,renderer={shadowMap:{},capabilities:{getMaxAnisotropy:()=>1}},camera=null,hour=.5

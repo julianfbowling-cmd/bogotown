@@ -1,3 +1,4 @@
+import {raya} from './rayas.js'
 const tau=2*Math.PI
 const zinc='#bfc5ba', charcoal='#30413e', brick='#9c6249', concrete='#c2b7a4'
 const glass=['#8caa9e','#92ada2','#96b1a6','#8ba79a','#9bb1aa']
@@ -54,6 +55,12 @@ export function tools(b,altura,T,n){
  function strip(a,q,w,h,c,m='paving',conform=false){
   const l=len(a,q)
   if(l<.03)return
+  // Lo angosto y pintado es una raya: no se corta de lejos (rayas.js).
+  if(m==='solid'&&conform&&w<=.52&&n){
+   const N=Math.ceil(l/7.8),punto=(x,z)=>pos([x,z],h+cota([x,z]))
+   for(let i=0;i<N;i++)raya(b,mix(a,q,i/N),mix(a,q,(i+1)/N),w,c,punto)
+   return
+  }
   const s=[(a[1]-q[1])*w/l/2,(q[0]-a[0])*w/l/2]
   ground([[a[0]+s[0],a[1]+s[1]],[q[0]+s[0],q[1]+s[1]],[q[0]-s[0],q[1]-s[1]],[a[0]-s[0],a[1]-s[1]]],h,c,m,conform)
  }

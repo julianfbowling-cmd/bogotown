@@ -1,0 +1,2714 @@
+{
+ "predio": "Conjuntos de Ciudad Tunal",
+ "fuente": "Contornos de OpenStreetMap (ODbL).",
+ "dentro": [
+  -2712.7,
+  13866.3
+ ],
+ "tramos": [
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Guajira B",
+   "puntos": [
+    [
+     -2738.61,
+     13947.34
+    ],
+    [
+     -2790.95,
+     13903.55
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2712.7,
+    13866.3
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Guajira B",
+   "puntos": [
+    [
+     -2799.5,
+     13896.46
+    ],
+    [
+     -2804.24,
+     13892.57
+    ],
+    [
+     -2787.45,
+     13869.36
+    ],
+    [
+     -2774.97,
+     13882.58
+    ],
+    [
+     -2676.89,
+     13789.49
+    ],
+    [
+     -2631.27,
+     13828.58
+    ],
+    [
+     -2629.56,
+     13837.24
+    ],
+    [
+     -2665.36,
+     13878.16
+    ],
+    [
+     -2686.15,
+     13897.85
+    ],
+    [
+     -2710.09,
+     13925.83
+    ],
+    [
+     -2720.3,
+     13942.98
+    ],
+    [
+     -2734.54,
+     13946.37
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2712.7,
+    13866.3
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Meta",
+   "puntos": [
+    [
+     -2814.79,
+     13912.68
+    ],
+    [
+     -2810.72,
+     13912.33
+    ],
+    [
+     -2784.22,
+     13935.71
+    ],
+    [
+     -2779.12,
+     14013.55
+    ],
+    [
+     -2857.06,
+     14103.33
+    ],
+    [
+     -2867.92,
+     14102.04
+    ],
+    [
+     -2888,
+     14084.71
+    ],
+    [
+     -2901.03,
+     13924.08
+    ],
+    [
+     -2894.36,
+     13919.58
+    ],
+    [
+     -2822.94,
+     13913.38
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2845.5,
+    13997.6
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Nariño",
+   "puntos": [
+    [
+     -2919.34,
+     13917.84
+    ],
+    [
+     -2904.73,
+     13916.38
+    ],
+    [
+     -2897.62,
+     14009.02
+    ],
+    [
+     -2945.08,
+     14062.79
+    ],
+    [
+     -2999.96,
+     14066.87
+    ],
+    [
+     -3005.99,
+     14018.97
+    ],
+    [
+     -2919.34,
+     13917.84
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2946.8,
+    13998.4
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Risaralda",
+   "puntos": [
+    [
+     -2902.8,
+     14101.56
+    ],
+    [
+     -2880.43,
+     14121.82
+    ],
+    [
+     -2879.91,
+     14129.96
+    ],
+    [
+     -2988.46,
+     14255.15
+    ],
+    [
+     -2992.04,
+     14257.03
+    ],
+    [
+     -2995.22,
+     14256.36
+    ],
+    [
+     -3022.48,
+     14234.44
+    ],
+    [
+     -3034.98,
+     14092.15
+    ],
+    [
+     -2924.33,
+     14082.01
+    ],
+    [
+     -2910.72,
+     14094.38
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2970.7,
+    14160.8
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Condado Santa Lucia I",
+   "puntos": [
+    [
+     -3139.56,
+     14222.62
+    ],
+    [
+     -3069.3,
+     14216.16
+    ],
+    [
+     -3009.99,
+     14268.59
+    ],
+    [
+     -3010.07,
+     14280.03
+    ],
+    [
+     -3101,
+     14383.61
+    ],
+    [
+     -3131.31,
+     14355.59
+    ],
+    [
+     -3139.56,
+     14222.62
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3086.7,
+    14289.6
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Condado Santa Lucia II",
+   "puntos": [
+    [
+     -3334.9,
+     14356.38
+    ],
+    [
+     -3265.55,
+     14280.57
+    ],
+    [
+     -3176.02,
+     14348.49
+    ],
+    [
+     -3182.06,
+     14356.13
+    ],
+    [
+     -3319.28,
+     14369.67
+    ],
+    [
+     -3334.9,
+     14356.38
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3257.6,
+    14337.8
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Parque Real 1",
+   "puntos": [
+    [
+     -3247.96,
+     14386.53
+    ],
+    [
+     -3235.59,
+     14385.47
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3237,
+    14437.6
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Parque Real 1",
+   "puntos": [
+    [
+     -3225.28,
+     14384.59
+    ],
+    [
+     -3159.32,
+     14378.92
+    ],
+    [
+     -3149.46,
+     14379.98
+    ],
+    [
+     -3147.77,
+     14380.63
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3237,
+    14437.6
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Parque Real 1",
+   "puntos": [
+    [
+     -3132.26,
+     14395.85
+    ],
+    [
+     -3129.79,
+     14401.11
+    ],
+    [
+     -3130.1,
+     14406.44
+    ],
+    [
+     -3131.41,
+     14411.18
+    ],
+    [
+     -3163.81,
+     14445.16
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3237,
+    14437.6
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Parque Real 1",
+   "puntos": [
+    [
+     -3170.85,
+     14452.56
+    ],
+    [
+     -3177.9,
+     14459.95
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3237,
+    14437.6
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Parque Real 1",
+   "puntos": [
+    [
+     -3184.95,
+     14467.34
+    ],
+    [
+     -3196.22,
+     14479.17
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3237,
+    14437.6
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Parque Real 1",
+   "puntos": [
+    [
+     -3203.27,
+     14486.56
+    ],
+    [
+     -3210.32,
+     14493.96
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3237,
+    14437.6
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Parque Real 1",
+   "puntos": [
+    [
+     -3238.51,
+     14523.53
+    ],
+    [
+     -3249.59,
+     14535.26
+    ],
+    [
+     -3334.06,
+     14466.73
+    ],
+    [
+     -3336.65,
+     14393.39
+    ],
+    [
+     -3323.4,
+     14392.42
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3237,
+    14437.6
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Parque Real 1",
+   "puntos": [
+    [
+     -3313.86,
+     14391.69
+    ],
+    [
+     -3302.39,
+     14390.81
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3237,
+    14437.6
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Parque Real 1",
+   "puntos": [
+    [
+     -3292.84,
+     14390.08
+    ],
+    [
+     -3281.37,
+     14389.21
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3237,
+    14437.6
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Parque Real 1",
+   "puntos": [
+    [
+     -3271.81,
+     14388.47
+    ],
+    [
+     -3256.21,
+     14387.24
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3237,
+    14437.6
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Condado Santa Lucia III",
+   "puntos": [
+    [
+     -3416.86,
+     14213.35
+    ],
+    [
+     -3340.97,
+     14275.15
+    ],
+    [
+     -3313.92,
+     14242.34
+    ],
+    [
+     -3298.13,
+     14257.23
+    ],
+    [
+     -3283.34,
+     14269.92
+    ],
+    [
+     -3315.36,
+     14305.88
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3379.7,
+    14265.1
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Condado Santa Lucia III",
+   "puntos": [
+    [
+     -3342.17,
+     14336.24
+    ],
+    [
+     -3343.59,
+     14337.85
+    ],
+    [
+     -3347.88,
+     14334.32
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3379.7,
+    14265.1
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Condado Santa Lucia III",
+   "puntos": [
+    [
+     -3352.61,
+     14331.01
+    ],
+    [
+     -3361.96,
+     14326.24
+    ],
+    [
+     -3478.5,
+     14234.79
+    ],
+    [
+     -3447.01,
+     14196.88
+    ],
+    [
+     -3440.42,
+     14194.11
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3379.7,
+    14265.1
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Tunal Reservado I",
+   "puntos": [
+    [
+     -3202.24,
+     14170.91
+    ],
+    [
+     -3204.68,
+     14173.8
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3287.1,
+    14130.7
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Tunal Reservado I",
+   "puntos": [
+    [
+     -3210.77,
+     14181.01
+    ],
+    [
+     -3213.21,
+     14183.89
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3287.1,
+    14130.7
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Tunal Reservado I",
+   "puntos": [
+    [
+     -3219.3,
+     14191.11
+    ],
+    [
+     -3221.74,
+     14193.99
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3287.1,
+    14130.7
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Tunal Reservado I",
+   "puntos": [
+    [
+     -3227.83,
+     14201.2
+    ],
+    [
+     -3231.49,
+     14205.53
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3287.1,
+    14130.7
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Tunal Reservado I",
+   "puntos": [
+    [
+     -3249.57,
+     14212.38
+    ],
+    [
+     -3297.72,
+     14173
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3287.1,
+    14130.7
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Tunal Reservado I",
+   "puntos": [
+    [
+     -3372.76,
+     14111.8
+    ],
+    [
+     -3377.43,
+     14108
+    ],
+    [
+     -3324.43,
+     14045.11
+    ],
+    [
+     -3190.13,
+     14156.7
+    ],
+    [
+     -3195.66,
+     14163.17
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3287.1,
+    14130.7
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Tunal Reservado II",
+   "puntos": [
+    [
+     -3263.13,
+     14086.95
+    ],
+    [
+     -3286.32,
+     14067.36
+    ],
+    [
+     -3287.26,
+     14046.43
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3219.1,
+    14064.8
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Tunal Reservado II",
+   "puntos": [
+    [
+     -3288.93,
+     14010.71
+    ],
+    [
+     -3289.23,
+     14004.45
+    ],
+    [
+     -3261.64,
+     13973.74
+    ],
+    [
+     -3127.31,
+     14085.07
+    ],
+    [
+     -3184.88,
+     14153.3
+    ],
+    [
+     -3255.87,
+     14093.1
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3219.1,
+    14064.8
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "San Bartolomé",
+   "puntos": [
+    [
+     -3155.48,
+     14205.02
+    ],
+    [
+     -3159.94,
+     14151.2
+    ],
+    [
+     -3108.23,
+     14090.54
+    ],
+    [
+     -3093.1,
+     14088.98
+    ],
+    [
+     -3092.38,
+     14096.49
+    ],
+    [
+     -3040.21,
+     14091.64
+    ],
+    [
+     -3034.41,
+     14153.59
+    ],
+    [
+     -3074.52,
+     14198.97
+    ],
+    [
+     -3091.74,
+     14199.9
+    ],
+    [
+     -3155.48,
+     14205.02
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3098.7,
+    14146.8
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Norte de Santander",
+   "puntos": [
+    [
+     -3122.57,
+     13848.18
+    ],
+    [
+     -3078.69,
+     13805.69
+    ],
+    [
+     -3064.45,
+     13803.92
+    ],
+    [
+     -2935.27,
+     13912.19
+    ],
+    [
+     -2987.14,
+     13970.29
+    ],
+    [
+     -3128.42,
+     13853.44
+    ],
+    [
+     -3122.57,
+     13848.18
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3029.2,
+    13886.4
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Quindío",
+   "puntos": [
+    [
+     -3036.63,
+     13964.11
+    ],
+    [
+     -3004.77,
+     13990.99
+    ],
+    [
+     -3072.84,
+     14070.82
+    ],
+    [
+     -3113.66,
+     14073.81
+    ],
+    [
+     -3191.68,
+     14007.31
+    ],
+    [
+     -3189.6,
+     14004.36
+    ],
+    [
+     -3246.11,
+     13957.82
+    ],
+    [
+     -3230,
+     13941
+    ],
+    [
+     -3221.99,
+     13937.97
+    ],
+    [
+     -3095.46,
+     14036.37
+    ],
+    [
+     -3036.63,
+     13964.11
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3123.3,
+    14005.9
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Magdalena",
+   "puntos": [
+    [
+     -2910.85,
+     13786.74
+    ],
+    [
+     -2913.34,
+     13789.7
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2975.4,
+    13785.7
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Magdalena",
+   "puntos": [
+    [
+     -2919.58,
+     13797.13
+    ],
+    [
+     -2923.33,
+     13801.6
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2975.4,
+    13785.7
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Magdalena",
+   "puntos": [
+    [
+     -2929.58,
+     13809.05
+    ],
+    [
+     -2932.08,
+     13812.02
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2975.4,
+    13785.7
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Magdalena",
+   "puntos": [
+    [
+     -2938.33,
+     13819.47
+    ],
+    [
+     -2942.08,
+     13823.94
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2975.4,
+    13785.7
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Magdalena",
+   "puntos": [
+    [
+     -2948.33,
+     13831.38
+    ],
+    [
+     -2952.08,
+     13835.85
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2975.4,
+    13785.7
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Magdalena",
+   "puntos": [
+    [
+     -2955.83,
+     13840.32
+    ],
+    [
+     -2968.13,
+     13855.1
+    ],
+    [
+     -3052.77,
+     13784.09
+    ],
+    [
+     -2974.98,
+     13715.14
+    ],
+    [
+     -2906.22,
+     13773.49
+    ],
+    [
+     -2906.67,
+     13777.89
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2975.4,
+    13785.7
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Huila",
+   "puntos": [
+    [
+     -2820.03,
+     13674.35
+    ],
+    [
+     -2900.09,
+     13767.79
+    ],
+    [
+     -2905.02,
+     13768.36
+    ],
+    [
+     -2939.99,
+     13737.29
+    ],
+    [
+     -2943.51,
+     13687.45
+    ],
+    [
+     -2867.94,
+     13620.84
+    ],
+    [
+     -2819.92,
+     13665.17
+    ],
+    [
+     -2819.98,
+     13670.68
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2885.4,
+    13694.5
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Cesar",
+   "puntos": [
+    [
+     -2757.95,
+     13679.68
+    ],
+    [
+     -2771.91,
+     13679.7
+    ],
+    [
+     -2818.63,
+     13636.24
+    ],
+    [
+     -2821.04,
+     13622.01
+    ],
+    [
+     -2825.94,
+     13578.02
+    ],
+    [
+     -2803.45,
+     13558.09
+    ],
+    [
+     -2790.06,
+     13552.01
+    ],
+    [
+     -2780.54,
+     13546.53
+    ],
+    [
+     -2746.88,
+     13518.12
+    ],
+    [
+     -2738.65,
+     13515.7
+    ],
+    [
+     -2672.1,
+     13571.61
+    ],
+    [
+     -2671.92,
+     13579.14
+    ],
+    [
+     -2752.53,
+     13673.33
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2753.4,
+    13595.8
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Chocó",
+   "puntos": [
+    [
+     -2619.68,
+     13471.7
+    ],
+    [
+     -2511.5,
+     13574.96
+    ],
+    [
+     -2525.08,
+     13620.12
+    ],
+    [
+     -2528.44,
+     13626.64
+    ],
+    [
+     -2590.58,
+     13560.02
+    ],
+    [
+     -2638.51,
+     13562.64
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2598.9,
+    13538.9
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Chocó",
+   "puntos": [
+    [
+     -2648.84,
+     13563.22
+    ],
+    [
+     -2653.52,
+     13559.1
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2598.9,
+    13538.9
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Chocó",
+   "puntos": [
+    [
+     -2659.78,
+     13553.61
+    ],
+    [
+     -2686.55,
+     13530.22
+    ],
+    [
+     -2692.46,
+     13482.95
+    ],
+    [
+     -2642.33,
+     13449.88
+    ],
+    [
+     -2640.93,
+     13451.24
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2598.9,
+    13538.9
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Guajira A",
+   "puntos": [
+    [
+     -2905.9,
+     13818.37
+    ],
+    [
+     -2880.39,
+     13787.39
+    ],
+    [
+     -2875.67,
+     13782.29
+    ],
+    [
+     -2849.91,
+     13804.96
+    ],
+    [
+     -2787.72,
+     13869.08
+    ],
+    [
+     -2804.68,
+     13892.32
+    ],
+    [
+     -2909.1,
+     13899.38
+    ],
+    [
+     -2914.04,
+     13828.78
+    ],
+    [
+     -2905.9,
+     13818.37
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2861.3,
+    13851.1
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Cundinamarca",
+   "puntos": [
+    [
+     -2502.4,
+     13654.47
+    ],
+    [
+     -2490.38,
+     13613.68
+    ],
+    [
+     -2487.37,
+     13609.38
+    ],
+    [
+     -2470.22,
+     13609.2
+    ],
+    [
+     -2441.34,
+     13611.47
+    ],
+    [
+     -2359.54,
+     13699.86
+    ],
+    [
+     -2361.95,
+     13770.34
+    ],
+    [
+     -2396.66,
+     13769.18
+    ],
+    [
+     -2502.4,
+     13654.47
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2425,
+    13686.9
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Antioquia",
+   "puntos": [
+    [
+     -2426.12,
+     13519.14
+    ],
+    [
+     -2214.65,
+     13745.08
+    ],
+    [
+     -2222.35,
+     13751.57
+    ],
+    [
+     -2245.92,
+     13775.01
+    ],
+    [
+     -2297.07,
+     13773.83
+    ],
+    [
+     -2353.34,
+     13708.55
+    ],
+    [
+     -2353.23,
+     13698.04
+    ],
+    [
+     -2448.64,
+     13594.49
+    ],
+    [
+     -2446.79,
+     13541.19
+    ],
+    [
+     -2426.12,
+     13519.14
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2342.5,
+    13658
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Cauca",
+   "puntos": [
+    [
+     -2349.14,
+     13786.97
+    ],
+    [
+     -2247.05,
+     13793.63
+    ],
+    [
+     -2249.61,
+     13914.44
+    ],
+    [
+     -2294.78,
+     13912.45
+    ],
+    [
+     -2304.7,
+     13907.95
+    ],
+    [
+     -2313.87,
+     13901.73
+    ],
+    [
+     -2350.81,
+     13860.08
+    ],
+    [
+     -2349.14,
+     13786.97
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2294.5,
+    13847.2
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Atlántico",
+   "puntos": [
+    [
+     -2088.77,
+     13918.77
+    ],
+    [
+     -2091.68,
+     13921.5
+    ],
+    [
+     -2246.89,
+     13915.93
+    ],
+    [
+     -2242.83,
+     13789.38
+    ],
+    [
+     -2218.23,
+     13769.5
+    ],
+    [
+     -2204.56,
+     13756.39
+    ],
+    [
+     -2066.52,
+     13898.22
+    ],
+    [
+     -2081.5,
+     13911.95
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2171.7,
+    13860.2
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Caldas",
+   "puntos": [
+    [
+     -2195.04,
+     14017.99
+    ],
+    [
+     -2134.09,
+     14083.01
+    ],
+    [
+     -2187.09,
+     14132.36
+    ],
+    [
+     -2218.13,
+     14099.09
+    ],
+    [
+     -2220.91,
+     14101.66
+    ],
+    [
+     -2250.81,
+     14069.82
+    ],
+    [
+     -2195.04,
+     14017.99
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2191.3,
+    14076.3
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Boyacá",
+   "puntos": [
+    [
+     -2085.57,
+     14007.96
+    ],
+    [
+     -2089.09,
+     14068.15
+    ],
+    [
+     -2107.59,
+     14086.89
+    ],
+    [
+     -2112.49,
+     14081.19
+    ],
+    [
+     -2112.43,
+     14072.6
+    ],
+    [
+     -2193.29,
+     13989.62
+    ],
+    [
+     -2189.18,
+     13939.57
+    ],
+    [
+     -2085.2,
+     13943.33
+    ],
+    [
+     -2081.97,
+     13947.06
+    ],
+    [
+     -2084.97,
+     13997.8
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2128.2,
+    13999.7
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Bolívar",
+   "puntos": [
+    [
+     -2040.24,
+     14088.06
+    ],
+    [
+     -2080.29,
+     14046.48
+    ],
+    [
+     -2076.16,
+     13935.32
+    ],
+    [
+     -2058.94,
+     13918.62
+    ],
+    [
+     -2052.27,
+     13911.34
+    ],
+    [
+     -1962.48,
+     14002.46
+    ],
+    [
+     -1975.22,
+     14028.26
+    ],
+    [
+     -1956.32,
+     14048.82
+    ],
+    [
+     -2010.2,
+     14113.74
+    ],
+    [
+     -2040.24,
+     14088.06
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2026.1,
+    14012.7
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Córdoba",
+   "puntos": [
+    [
+     -2533.36,
+     13778.86
+    ],
+    [
+     -2517.08,
+     13744.59
+    ],
+    [
+     -2459.07,
+     13746
+    ],
+    [
+     -2424.6,
+     13781.72
+    ],
+    [
+     -2427.03,
+     13821.94
+    ],
+    [
+     -2415.66,
+     13834.6
+    ],
+    [
+     -2450.69,
+     13868.1
+    ],
+    [
+     -2533.36,
+     13778.86
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2469.2,
+    13798.6
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Caquetá",
+   "puntos": [
+    [
+     -2244.34,
+     14056.53
+    ],
+    [
+     -2253.74,
+     14065.12
+    ],
+    [
+     -2326.09,
+     13985.48
+    ],
+    [
+     -2322.85,
+     13982.83
+    ],
+    [
+     -2280.82,
+     13944.82
+    ],
+    [
+     -2269.82,
+     13938.01
+    ],
+    [
+     -2265.93,
+     13941.48
+    ],
+    [
+     -2255.86,
+     13951.65
+    ],
+    [
+     -2198.17,
+     14014.89
+    ],
+    [
+     -2201.34,
+     14017.72
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2264.7,
+    13998.9
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "Condado Santa Lucia II",
+   "puntos": [
+    [
+     -3265.29,
+     14280.24
+    ],
+    [
+     -3221.06,
+     14229.78
+    ],
+    [
+     -3147.68,
+     14223.58
+    ],
+    [
+     -3140.8,
+     14300.76
+    ],
+    [
+     -3175.78,
+     14348.1
+    ],
+    [
+     -3265.29,
+     14280.24
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#26292a",
+   "zocalo": "#a5563b",
+   "altoZocalo": 0.6,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3192.9,
+    14278.3
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "IED Ciudad de Bogotá",
+   "puntos": [
+    [
+     -3440.03,
+     14193.79
+    ],
+    [
+     -3372.92,
+     14112.33
+    ],
+    [
+     -3273.92,
+     14193.09
+    ],
+    [
+     -3341.03,
+     14274.55
+    ],
+    [
+     -3416.49,
+     14212.89
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#3a4f66",
+   "zocalo": "#b9b2a2",
+   "altoZocalo": 1.1,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3357,
+    14193
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "IED Marco Fidel Suarez",
+   "puntos": [
+    [
+     -3164.01,
+     13885.81
+    ],
+    [
+     -3128.7,
+     13853.84
+    ],
+    [
+     -3019.6,
+     13943.47
+    ],
+    [
+     -3095.5,
+     14035.77
+    ],
+    [
+     -3221.6,
+     13937.66
+    ],
+    [
+     -3174.36,
+     13895.16
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#3a4f66",
+   "zocalo": "#b9b2a2",
+   "altoZocalo": 1.1,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -3117.5,
+    13943.8
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "IED Jose Maria Cordoba",
+   "puntos": [
+    [
+     -2806.95,
+     13762.31
+    ],
+    [
+     -2757.09,
+     13718.89
+    ],
+    [
+     -2677.17,
+     13789.14
+    ],
+    [
+     -2774.87,
+     13881.99
+    ],
+    [
+     -2849.41,
+     13804.75
+    ],
+    [
+     -2806.95,
+     13762.31
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#3a4f66",
+   "zocalo": "#b9b2a2",
+   "altoZocalo": 1.1,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2761.4,
+    13798.5
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "IED Rafael Uribe Uribe",
+   "puntos": [
+    [
+     -2517,
+     13411.99
+    ],
+    [
+     -2462.85,
+     13471.69
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#3a4f66",
+   "zocalo": "#b9b2a2",
+   "altoZocalo": 1.1,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2543,
+    13473.2
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "IED Rafael Uribe Uribe",
+   "puntos": [
+    [
+     -2450.78,
+     13487.95
+    ],
+    [
+     -2522.71,
+     13564.2
+    ],
+    [
+     -2619.26,
+     13471.27
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#3a4f66",
+   "zocalo": "#b9b2a2",
+   "altoZocalo": 1.1,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2543,
+    13473.2
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "IED Rafael Uribe Uribe",
+   "puntos": [
+    [
+     -2640.53,
+     13450.96
+    ],
+    [
+     -2641.94,
+     13449.63
+    ],
+    [
+     -2591.7,
+     13417.74
+    ],
+    [
+     -2588.88,
+     13415.18
+    ],
+    [
+     -2541.88,
+     13384.46
+    ],
+    [
+     -2540.51,
+     13385.98
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#3a4f66",
+   "zocalo": "#b9b2a2",
+   "altoZocalo": 1.1,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2543,
+    13473.2
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "IED San Benito Abad",
+   "puntos": [
+    [
+     -2687.49,
+     15227.43
+    ],
+    [
+     -2691.31,
+     15227.4
+    ],
+    [
+     -2756.64,
+     15215.74
+    ],
+    [
+     -2748.05,
+     15146.38
+    ],
+    [
+     -2675.86,
+     15161.84
+    ],
+    [
+     -2676.33,
+     15163.87
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#3a4f66",
+   "zocalo": "#b9b2a2",
+   "altoZocalo": 1.1,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -2712.3,
+    15190
+   ]
+  },
+  {
+   "tipo": "reja-zocalo",
+   "nombre": "IED Rufino José Cuervo",
+   "puntos": [
+    [
+     -1157.25,
+     15253.38
+    ],
+    [
+     -1160.48,
+     15261.23
+    ],
+    [
+     -1173.82,
+     15254.94
+    ],
+    [
+     -1212.79,
+     15234.5
+    ],
+    [
+     -1209.21,
+     15222.88
+    ],
+    [
+     -1181.87,
+     15159.69
+    ],
+    [
+     -1169.66,
+     15168.44
+    ],
+    [
+     -1132.86,
+     15192.28
+    ],
+    [
+     -1136.83,
+     15205.3
+    ],
+    [
+     -1152.58,
+     15242.22
+    ]
+   ],
+   "alto": 2.3,
+   "color": "#3a4f66",
+   "zocalo": "#b9b2a2",
+   "altoZocalo": 1.1,
+   "ligero": true,
+   "amplio": true,
+   "dentro": [
+    -1173.4,
+    15211.3
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "x": -2829,
+   "z": 13913.9,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 3.05
+  },
+  {
+   "x": -2954.8,
+   "z": 14063.4,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": -0.06
+  },
+  {
+   "x": -2907.8,
+   "z": 14097.1,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 3.88
+  },
+  {
+   "x": -3126.6,
+   "z": 14359.7,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 0.71
+  },
+  {
+   "x": -3307.7,
+   "z": 14326.7,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 2.31
+  },
+  {
+   "x": -3262.6,
+   "z": 14387.8,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 3.07
+  },
+  {
+   "x": -3453.5,
+   "z": 14204.7,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 2.26
+  },
+  {
+   "x": -3203.4,
+   "z": 14024.1,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 3.82
+  },
+  {
+   "x": -3089.2,
+   "z": 14199.8,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": -0.05
+  },
+  {
+   "x": -3123.4,
+   "z": 13849,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 2.41
+  },
+  {
+   "x": -3139.8,
+   "z": 14051.7,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 0.71
+  },
+  {
+   "x": -3010.3,
+   "z": 13819.6,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 0.7
+  },
+  {
+   "x": -2914.3,
+   "z": 13661.8,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 2.42
+  },
+  {
+   "x": -2788.6,
+   "z": 13551.2,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 2.62
+  },
+  {
+   "x": -2648.7,
+   "z": 13454.4,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 2.56
+  },
+  {
+   "x": -2879.7,
+   "z": 13786.6,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 2.32
+  },
+  {
+   "x": -2439.2,
+   "z": 13722.9,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 0.83
+  },
+  {
+   "x": -2221.2,
+   "z": 13750.6,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": -0.7
+  },
+  {
+   "x": -2295.4,
+   "z": 13790.5,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 3.21
+  },
+  {
+   "x": -2078.9,
+   "z": 13909.5,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": -0.75
+  },
+  {
+   "x": -2138.2,
+   "z": 14078.8,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 3.94
+  },
+  {
+   "x": -2135.2,
+   "z": 13941,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 3.19
+  },
+  {
+   "x": -2059.7,
+   "z": 13919.3,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 2.38
+  },
+  {
+   "x": -2420.1,
+   "z": 13829.8,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 3.97
+  },
+  {
+   "x": -2266.5,
+   "z": 13941,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 3.87
+  },
+  {
+   "x": -3240.1,
+   "z": 14251.6,
+   "ancho": 6,
+   "tipo": "porton",
+   "caseta": true,
+   "color": "#2c302f",
+   "colorCaseta": "#a5563b",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 2.29
+  },
+  {
+   "x": -3435.3,
+   "z": 14188.1,
+   "ancho": 4,
+   "tipo": "porton",
+   "caseta": false,
+   "color": "#2f5f8f",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 2.27
+  },
+  {
+   "x": -3128.7,
+   "z": 13853.8,
+   "ancho": 4,
+   "tipo": "porton",
+   "caseta": false,
+   "color": "#2f5f8f",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 3.83
+  },
+  {
+   "x": -2757.1,
+   "z": 13718.9,
+   "ancho": 4,
+   "tipo": "porton",
+   "caseta": false,
+   "color": "#2f5f8f",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 3.87
+  },
+  {
+   "x": -2594.3,
+   "z": 13419.4,
+   "ancho": 4,
+   "tipo": "porton",
+   "caseta": false,
+   "color": "#2f5f8f",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 2.57
+  },
+  {
+   "x": -2748.1,
+   "z": 15146.4,
+   "ancho": 4,
+   "tipo": "porton",
+   "caseta": false,
+   "color": "#2f5f8f",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 3.36
+  },
+  {
+   "x": -1160.5,
+   "z": 15261.2,
+   "ancho": 4,
+   "tipo": "porton",
+   "caseta": false,
+   "color": "#2f5f8f",
+   "abierta": true,
+   "pilares": false,
+   "rumbo": 0.44
+  }
+ ]
+}

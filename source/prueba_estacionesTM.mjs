@@ -21,7 +21,7 @@ const TOL={carril:.8,costado:[.05,.35],asiento:[.75,1.9],puente:.12}
 await cargarRelieve()
 const fallas=[],falla=(e,tipo,texto)=>fallas.push({id:e.id,nombre:e.nombre,tipo,texto})
 const abiertas=estacionesTM.filter(e=>e.abierta),cerradas=estacionesTM.filter(e=>!e.abierta)
-assert.equal(estacionesTM.length,152);assert.equal(abiertas.length,145);assert.equal(cerradas.length,7)
+assert.equal(estacionesTM.length,156);assert.equal(abiertas.length,149);assert.equal(cerradas.length,7)
 const recorridos=existsSync(new URL('recorridosTM.js',dist))?(await import('../dist/recorridosTM.js')).recorridosTM:[]
 const pasajeros=existsSync(new URL('pasajerosTM.js',dist))?await import('../dist/pasajerosTM.js'):null
 const paradas=new Map()

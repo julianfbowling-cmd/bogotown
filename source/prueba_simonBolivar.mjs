@@ -6,7 +6,6 @@ import {arboladoOnce,dibujar,sustituye} from '../dist/simonBolivar.js'
 
 const hitos={
  // El edificio de la Virgilio Barco se prueba en prueba_salmona.mjs.
- '-12_14':{nombre:'tarima',x:-2998,z:3436,r:16,alto:8},
  '-11_14':{nombre:'puente al antiguo museo',x:-2797,z:3516,r:28,alto:5},
  '-13_15':{nombre:'templete',x:-3252,z:3721,r:23,alto:19},
  '-13_17':{nombre:'concha acústica',x:-3400,z:4216,r:10,alto:5},

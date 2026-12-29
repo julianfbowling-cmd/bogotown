@@ -1,0 +1,2078 @@
+{
+ "predio": "Conjuntos y oficinas de Soacha",
+ "fuente": "Linderos © colaboradores de OpenStreetMap (ODbL); tipo de reja visto en la calle, 2025.",
+ "dentro": [
+  -9500,
+  16150
+ ],
+ "tramos": [
+  {
+   "nombre": "Torres del Parque",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#b8674a",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9565.9,
+     16139.6
+    ],
+    [
+     -9503.9,
+     16191.2
+    ]
+   ],
+   "dentro": [
+    -9473.8,
+    16156.4
+   ]
+  },
+  {
+   "nombre": "Torres del Parque",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#b8674a",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9471,
+     16218.5
+    ],
+    [
+     -9444.3,
+     16240.6
+    ],
+    [
+     -9439.4,
+     16243.6
+    ]
+   ],
+   "dentro": [
+    -9473.8,
+    16156.4
+   ]
+  },
+  {
+   "nombre": "Torres del Parque",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#b8674a",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9432.7,
+     16242.3
+    ],
+    [
+     -9360.3,
+     16151.8
+    ],
+    [
+     -9359.6,
+     16151.5
+    ],
+    [
+     -9482.7,
+     16070.4
+    ]
+   ],
+   "dentro": [
+    -9473.8,
+    16156.4
+   ]
+  },
+  {
+   "nombre": "Torres del Parque",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#b8674a",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9502.2,
+     16057.1
+    ],
+    [
+     -9565.2,
+     16139.3
+    ]
+   ],
+   "dentro": [
+    -9473.8,
+    16156.4
+   ]
+  },
+  {
+   "nombre": "Loreto",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#c4794f",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9445.1,
+     15983.7
+    ],
+    [
+     -9396.5,
+     15924.9
+    ],
+    [
+     -9396.3,
+     15924.2
+    ],
+    [
+     -9381.9,
+     15935.3
+    ],
+    [
+     -9378.5,
+     15937.6
+    ],
+    [
+     -9369.7,
+     15926.8
+    ],
+    [
+     -9372.2,
+     15925.2
+    ],
+    [
+     -9245.8,
+     16005.7
+    ]
+   ],
+   "dentro": [
+    -9356.2,
+    15974.5
+   ]
+  },
+  {
+   "nombre": "Loreto",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#c4794f",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9245.1,
+     16005.7
+    ],
+    [
+     -9298.6,
+     16073.5
+    ],
+    [
+     -9298.7,
+     16074.2
+    ],
+    [
+     -9444.4,
+     15983.7
+    ]
+   ],
+   "dentro": [
+    -9356.2,
+    15974.5
+   ]
+  },
+  {
+   "nombre": "Los Cerezos",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#b0633f",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9472.9,
+     16297
+    ],
+    [
+     -9527.1,
+     16257.3
+    ]
+   ],
+   "dentro": [
+    -9592.6,
+    16258.8
+   ]
+  },
+  {
+   "nombre": "Los Cerezos",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#b0633f",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9566.9,
+     16221.5
+    ],
+    [
+     -9594.2,
+     16196.9
+    ]
+   ],
+   "dentro": [
+    -9592.6,
+    16258.8
+   ]
+  },
+  {
+   "nombre": "Los Cerezos",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#b0633f",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9613.2,
+     16198.8
+    ],
+    [
+     -9616.3,
+     16202.5
+    ],
+    [
+     -9616.9,
+     16202.8
+    ],
+    [
+     -9615,
+     16204.9
+    ],
+    [
+     -9614.3,
+     16206.1
+    ],
+    [
+     -9622.1,
+     16215.7
+    ]
+   ],
+   "dentro": [
+    -9592.6,
+    16258.8
+   ]
+  },
+  {
+   "nombre": "Los Cerezos",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#b0633f",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9664.2,
+     16266.8
+    ],
+    [
+     -9669.2,
+     16273
+    ],
+    [
+     -9669.8,
+     16273.4
+    ],
+    [
+     -9664.8,
+     16290.7
+    ],
+    [
+     -9546.4,
+     16387
+    ],
+    [
+     -9546.1,
+     16387.7
+    ],
+    [
+     -9473.6,
+     16297.3
+    ]
+   ],
+   "dentro": [
+    -9592.6,
+    16258.8
+   ]
+  },
+  {
+   "nombre": "Terraluna",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#c0693f",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9429.3,
+     16242.2
+    ],
+    [
+     -9421.3,
+     16242.9
+    ],
+    [
+     -9310.8,
+     16311.7
+    ],
+    [
+     -9286.9,
+     16331.7
+    ],
+    [
+     -9286.7,
+     16332.4
+    ],
+    [
+     -9225.7,
+     16254.8
+    ]
+   ],
+   "dentro": [
+    -9341.1,
+    16258.3
+   ]
+  },
+  {
+   "nombre": "Terraluna",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#c0693f",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9219,
+     16246.2
+    ],
+    [
+     -9216.5,
+     16243.1
+    ],
+    [
+     -9215.8,
+     16242.8
+    ],
+    [
+     -9357.1,
+     16153.1
+    ]
+   ],
+   "dentro": [
+    -9341.1,
+    16258.3
+   ]
+  },
+  {
+   "nombre": "Los Ciruelos",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#b0633f",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9412.2,
+     16490.5
+    ],
+    [
+     -9329.2,
+     16383.6
+    ],
+    [
+     -9328.5,
+     16383.3
+    ],
+    [
+     -9335.3,
+     16379.2
+    ]
+   ],
+   "dentro": [
+    -9429.4,
+    16371.4
+   ]
+  },
+  {
+   "nombre": "Los Ciruelos",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#b0633f",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9348,
+     16371.4
+    ],
+    [
+     -9360,
+     16364.3
+    ]
+   ],
+   "dentro": [
+    -9429.4,
+    16371.4
+   ]
+  },
+  {
+   "nombre": "Los Ciruelos",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#b0633f",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9438.9,
+     16317.4
+    ],
+    [
+     -9444,
+     16314.4
+    ]
+   ],
+   "dentro": [
+    -9429.4,
+    16371.4
+   ]
+  },
+  {
+   "nombre": "Los Ciruelos",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#b0633f",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9543.2,
+     16389.4
+    ],
+    [
+     -9412.5,
+     16489.8
+    ]
+   ],
+   "dentro": [
+    -9429.4,
+    16371.4
+   ]
+  },
+  {
+   "nombre": "Terragrande 4",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#c4845f",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9122.8,
+     16437
+    ],
+    [
+     -9167.1,
+     16398.3
+    ],
+    [
+     -9253.6,
+     16352.1
+    ],
+    [
+     -9255.5,
+     16343.7
+    ],
+    [
+     -9255.8,
+     16343
+    ],
+    [
+     -9188.8,
+     16258
+    ],
+    [
+     -9188.7,
+     16257.3
+    ],
+    [
+     -9053,
+     16350.9
+    ],
+    [
+     -9052.3,
+     16351
+    ],
+    [
+     -9122.6,
+     16436.3
+    ]
+   ],
+   "dentro": [
+    -9160.5,
+    16352.4
+   ]
+  },
+  {
+   "nombre": "Magnolios",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#b9683f",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9251.1,
+     16616.3
+    ],
+    [
+     -9111.2,
+     16720.9
+    ],
+    [
+     -9110.9,
+     16721.6
+    ],
+    [
+     -9060.1,
+     16655.9
+    ]
+   ],
+   "dentro": [
+    -9120.9,
+    16601.5
+   ]
+  },
+  {
+   "nombre": "Magnolios",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#b9683f",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9060,
+     16654.2
+    ],
+    [
+     -9072.2,
+     16632.4
+    ],
+    [
+     -9072,
+     16631.1
+    ],
+    [
+     -9077.1,
+     16599.6
+    ],
+    [
+     -9072.4,
+     16569.5
+    ],
+    [
+     -9072.1,
+     16568.9
+    ],
+    [
+     -9149,
+     16494.2
+    ],
+    [
+     -9149.2,
+     16493.5
+    ],
+    [
+     -9250.4,
+     16616.1
+    ]
+   ],
+   "dentro": [
+    -9120.9,
+    16601.5
+   ]
+  },
+  {
+   "nombre": "Balcones de Mercurio",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#6a6258",
+   "zocalo": "#b9b4a8",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10706.1,
+     16356
+    ],
+    [
+     -10710.9,
+     16343
+    ]
+   ],
+   "dentro": [
+    -10790.7,
+    16395.4
+   ]
+  },
+  {
+   "nombre": "Balcones de Mercurio",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#6a6258",
+   "zocalo": "#b9b4a8",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10743.4,
+     16353.5
+    ],
+    [
+     -10744.7,
+     16353.6
+    ],
+    [
+     -10749,
+     16339.8
+    ],
+    [
+     -10748.9,
+     16339.1
+    ],
+    [
+     -10783,
+     16352.7
+    ]
+   ],
+   "dentro": [
+    -10790.7,
+    16395.4
+   ]
+  },
+  {
+   "nombre": "Balcones de Mercurio",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#6a6258",
+   "zocalo": "#b9b4a8",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10853.9,
+     16381.5
+    ],
+    [
+     -10864,
+     16385.6
+    ],
+    [
+     -10875.6,
+     16394.1
+    ],
+    [
+     -10876.3,
+     16394.4
+    ],
+    [
+     -10868.5,
+     16485.1
+    ],
+    [
+     -10868.9,
+     16485.8
+    ],
+    [
+     -10739.7,
+     16447.3
+    ]
+   ],
+   "dentro": [
+    -10790.7,
+    16395.4
+   ]
+  },
+  {
+   "nombre": "Balcones de Mercurio",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#6a6258",
+   "zocalo": "#b9b4a8",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10727.3,
+     16443.5
+    ],
+    [
+     -10708.3,
+     16437.5
+    ]
+   ],
+   "dentro": [
+    -10790.7,
+    16395.4
+   ]
+  },
+  {
+   "nombre": "Balcones de Mercurio",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#6a6258",
+   "zocalo": "#b9b4a8",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10695.9,
+     16433.7
+    ],
+    [
+     -10691.1,
+     16432.2
+    ]
+   ],
+   "dentro": [
+    -10790.7,
+    16395.4
+   ]
+  },
+  {
+   "nombre": "Portal de Alcaparros",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#c8bfa8",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10932.5,
+     15925.8
+    ],
+    [
+     -10868.8,
+     15906.9
+    ],
+    [
+     -10868.1,
+     15907.1
+    ],
+    [
+     -10901.9,
+     15787.4
+    ]
+   ],
+   "dentro": [
+    -10937.5,
+    15775.5
+   ]
+  },
+  {
+   "nombre": "Portal de Alcaparros",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#c8bfa8",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10905.4,
+     15776
+    ],
+    [
+     -10932.7,
+     15687.8
+    ]
+   ],
+   "dentro": [
+    -10937.5,
+    15775.5
+   ]
+  },
+  {
+   "nombre": "Portal de Alcaparros",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#c8bfa8",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10939.2,
+     15666.9
+    ],
+    [
+     -10940.3,
+     15663.2
+    ],
+    [
+     -10940.3,
+     15662.4
+    ],
+    [
+     -10960.7,
+     15660.7
+    ],
+    [
+     -10995.8,
+     15679.4
+    ],
+    [
+     -10994.5,
+     15679
+    ],
+    [
+     -10963.1,
+     15796.5
+    ]
+   ],
+   "dentro": [
+    -10937.5,
+    15775.5
+   ]
+  },
+  {
+   "nombre": "Portal de Alcaparros",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#c8bfa8",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10962.1,
+     15800.3
+    ],
+    [
+     -10960.8,
+     15805.1
+    ],
+    [
+     -10962.5,
+     15806.6
+    ],
+    [
+     -10932.3,
+     15925.1
+    ]
+   ],
+   "dentro": [
+    -10937.5,
+    15775.5
+   ]
+  },
+  {
+   "nombre": "Parques de San Mateo II",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#bb6b44",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10083.4,
+     16501.2
+    ],
+    [
+     -9995.7,
+     16389.2
+    ],
+    [
+     -9995.6,
+     16388.5
+    ],
+    [
+     -9989.3,
+     16393.3
+    ]
+   ],
+   "dentro": [
+    -9946.3,
+    16472.6
+   ]
+  },
+  {
+   "nombre": "Parques de San Mateo II",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#bb6b44",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9977.5,
+     16402.3
+    ],
+    [
+     -9964.9,
+     16412
+    ]
+   ],
+   "dentro": [
+    -9946.3,
+    16472.6
+   ]
+  },
+  {
+   "nombre": "Parques de San Mateo II",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#bb6b44",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9953.1,
+     16421
+    ],
+    [
+     -9948.4,
+     16424.6
+    ]
+   ],
+   "dentro": [
+    -9946.3,
+    16472.6
+   ]
+  },
+  {
+   "nombre": "Parques de San Mateo II",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#bb6b44",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9930.8,
+     16433.3
+    ],
+    [
+     -9891.3,
+     16463.1
+    ],
+    [
+     -9890.6,
+     16463.2
+    ],
+    [
+     -9897.9,
+     16471.3
+    ],
+    [
+     -9898.5,
+     16472.6
+    ],
+    [
+     -9871.3,
+     16493.5
+    ],
+    [
+     -9870.6,
+     16493.6
+    ],
+    [
+     -9878,
+     16503
+    ]
+   ],
+   "dentro": [
+    -9946.3,
+    16472.6
+   ]
+  },
+  {
+   "nombre": "Parques de San Mateo II",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#bb6b44",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9950.6,
+     16595.8
+    ],
+    [
+     -9954.3,
+     16600.5
+    ],
+    [
+     -9953.2,
+     16599.6
+    ],
+    [
+     -10082.7,
+     16501.2
+    ]
+   ],
+   "dentro": [
+    -9946.3,
+    16472.6
+   ]
+  },
+  {
+   "nombre": "Parques de San Mateo I",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#2f5fb3",
+   "zocalo": "#a7a59d",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10273.3,
+     16828.2
+    ],
+    [
+     -10269,
+     16822.8
+    ],
+    [
+     -10268.8,
+     16822.1
+    ],
+    [
+     -10253.9,
+     16833.3
+    ]
+   ],
+   "dentro": [
+    -10247.7,
+    16885
+   ]
+  },
+  {
+   "nombre": "Parques de San Mateo I",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#2f5fb3",
+   "zocalo": "#a7a59d",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10247.6,
+     16838
+    ],
+    [
+     -10246.3,
+     16838.5
+    ],
+    [
+     -10210.8,
+     16789.9
+    ],
+    [
+     -10210.7,
+     16789.2
+    ],
+    [
+     -10131.3,
+     16850.7
+    ]
+   ],
+   "dentro": [
+    -10247.7,
+    16885
+   ]
+  },
+  {
+   "nombre": "Parques de San Mateo I",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#2f5fb3",
+   "zocalo": "#a7a59d",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10131.1,
+     16850.3
+    ],
+    [
+     -10143,
+     16865
+    ]
+   ],
+   "dentro": [
+    -10247.7,
+    16885
+   ]
+  },
+  {
+   "nombre": "Parques de San Mateo I",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#2f5fb3",
+   "zocalo": "#a7a59d",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10147.4,
+     16870.4
+    ],
+    [
+     -10153.6,
+     16878.1
+    ]
+   ],
+   "dentro": [
+    -10247.7,
+    16885
+   ]
+  },
+  {
+   "nombre": "Parques de San Mateo I",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#2f5fb3",
+   "zocalo": "#a7a59d",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10158.6,
+     16884.3
+    ],
+    [
+     -10173.7,
+     16902.9
+    ]
+   ],
+   "dentro": [
+    -10247.7,
+    16885
+   ]
+  },
+  {
+   "nombre": "Parques de San Mateo I",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#2f5fb3",
+   "zocalo": "#a7a59d",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10178,
+     16908.3
+    ],
+    [
+     -10181.8,
+     16913
+    ]
+   ],
+   "dentro": [
+    -10247.7,
+    16885
+   ]
+  },
+  {
+   "nombre": "Parques de San Mateo I",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#2f5fb3",
+   "zocalo": "#a7a59d",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10185.5,
+     16917.6
+    ],
+    [
+     -10191.8,
+     16925.4
+    ]
+   ],
+   "dentro": [
+    -10247.7,
+    16885
+   ]
+  },
+  {
+   "nombre": "Parques de San Mateo I",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#2f5fb3",
+   "zocalo": "#a7a59d",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10195.5,
+     16930
+    ],
+    [
+     -10204.9,
+     16941.6
+    ]
+   ],
+   "dentro": [
+    -10247.7,
+    16885
+   ]
+  },
+  {
+   "nombre": "Cumbres de San Mateo I",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#a7a59d",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9786.2,
+     16723.9
+    ],
+    [
+     -9660.4,
+     16822
+    ],
+    [
+     -9660.1,
+     16822.7
+    ],
+    [
+     -9603.6,
+     16750.8
+    ]
+   ],
+   "dentro": [
+    -9677.6,
+    16704
+   ]
+  },
+  {
+   "nombre": "Cumbres de San Mateo I",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#1c1d1f",
+   "zocalo": "#a7a59d",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -9596.3,
+     16741.4
+    ],
+    [
+     -9571.1,
+     16709.4
+    ],
+    [
+     -9570.4,
+     16709.1
+    ],
+    [
+     -9698.9,
+     16609.2
+    ],
+    [
+     -9697.9,
+     16609.6
+    ],
+    [
+     -9787.6,
+     16721.9
+    ]
+   ],
+   "dentro": [
+    -9677.6,
+    16704
+   ]
+  },
+  {
+   "nombre": "El Rincón de Santa Fe",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#5a4038",
+   "zocalo": "#8f4a3c",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10387.5,
+     16134.6
+    ],
+    [
+     -10388.9,
+     16110.8
+    ]
+   ],
+   "dentro": [
+    -10547.4,
+    16124.6
+   ]
+  },
+  {
+   "nombre": "El Rincón de Santa Fe",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#5a4038",
+   "zocalo": "#8f4a3c",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10385.3,
+     16112.2
+    ],
+    [
+     -10402.2,
+     16112.8
+    ]
+   ],
+   "dentro": [
+    -10547.4,
+    16124.6
+   ]
+  },
+  {
+   "nombre": "El Rincón de Santa Fe",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#5a4038",
+   "zocalo": "#8f4a3c",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10567.8,
+     16096.3
+    ],
+    [
+     -10569.5,
+     16112.8
+    ]
+   ],
+   "dentro": [
+    -10547.4,
+    16124.6
+   ]
+  },
+  {
+   "nombre": "El Rincón de Santa Fe",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#5a4038",
+   "zocalo": "#8f4a3c",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10573.8,
+     16125.7
+    ],
+    [
+     -10620.6,
+     16129.5
+    ]
+   ],
+   "dentro": [
+    -10547.4,
+    16124.6
+   ]
+  },
+  {
+   "nombre": "El Rincón de Santa Fe",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#5a4038",
+   "zocalo": "#8f4a3c",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10639.4,
+     16131
+    ],
+    [
+     -10655.4,
+     16132.3
+    ]
+   ],
+   "dentro": [
+    -10547.4,
+    16124.6
+   ]
+  },
+  {
+   "nombre": "El Rincón de Santa Fe",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#5a4038",
+   "zocalo": "#8f4a3c",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10707.1,
+     16136.4
+    ],
+    [
+     -10731.9,
+     16138.4
+    ]
+   ],
+   "dentro": [
+    -10547.4,
+    16124.6
+   ]
+  },
+  {
+   "nombre": "El Rincón de Santa Fe",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#5a4038",
+   "zocalo": "#8f4a3c",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10747.8,
+     16139.7
+    ],
+    [
+     -10752.8,
+     16140.1
+    ]
+   ],
+   "dentro": [
+    -10547.4,
+    16124.6
+   ]
+  },
+  {
+   "nombre": "El Rincón de Santa Fe",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#5a4038",
+   "zocalo": "#8f4a3c",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10749.5,
+     16139.4
+    ],
+    [
+     -10747.1,
+     16148
+    ]
+   ],
+   "dentro": [
+    -10547.4,
+    16124.6
+   ]
+  },
+  {
+   "nombre": "El Rincón de Santa Fe",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#5a4038",
+   "zocalo": "#8f4a3c",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10744,
+     16158.5
+    ],
+    [
+     -10747.4,
+     16156.9
+    ],
+    [
+     -10746.4,
+     16156.8
+    ]
+   ],
+   "dentro": [
+    -10547.4,
+    16124.6
+   ]
+  },
+  {
+   "nombre": "El Rincón de Santa Fe",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#5a4038",
+   "zocalo": "#8f4a3c",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10730.4,
+     16155.9
+    ],
+    [
+     -10712.5,
+     16154.9
+    ]
+   ],
+   "dentro": [
+    -10547.4,
+    16124.6
+   ]
+  },
+  {
+   "nombre": "El Rincón de Santa Fe",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#5a4038",
+   "zocalo": "#8f4a3c",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10666.5,
+     16152.3
+    ],
+    [
+     -10642.6,
+     16151
+    ]
+   ],
+   "dentro": [
+    -10547.4,
+    16124.6
+   ]
+  },
+  {
+   "nombre": "El Rincón de Santa Fe",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#5a4038",
+   "zocalo": "#8f4a3c",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10611.6,
+     16149.2
+    ],
+    [
+     -10572.8,
+     16147
+    ]
+   ],
+   "dentro": [
+    -10547.4,
+    16124.6
+   ]
+  },
+  {
+   "nombre": "El Rincón de Santa Fe",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#5a4038",
+   "zocalo": "#8f4a3c",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10555.9,
+     16145.5
+    ],
+    [
+     -10543,
+     16144.4
+    ]
+   ],
+   "dentro": [
+    -10547.4,
+    16124.6
+   ]
+  },
+  {
+   "nombre": "El Rincón de Santa Fe",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#5a4038",
+   "zocalo": "#8f4a3c",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10512.1,
+     16141.6
+    ],
+    [
+     -10483.3,
+     16139.1
+    ]
+   ],
+   "dentro": [
+    -10547.4,
+    16124.6
+   ]
+  },
+  {
+   "nombre": "El Rincón de Santa Fe",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#5a4038",
+   "zocalo": "#8f4a3c",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10442.3,
+     16138.2
+    ],
+    [
+     -10426.5,
+     16137.1
+    ]
+   ],
+   "dentro": [
+    -10547.4,
+    16124.6
+   ]
+  },
+  {
+   "nombre": "El Rincón de Santa Fe",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#5a4038",
+   "zocalo": "#8f4a3c",
+   "altoZocalo": 0.55,
+   "ligero": true,
+   "vanoLejos": 12,
+   "puntos": [
+    [
+     -10400.7,
+     16135.2
+    ],
+    [
+     -10384.9,
+     16134.1
+    ]
+   ],
+   "dentro": [
+    -10547.4,
+    16124.6
+   ]
+  },
+  {
+   "nombre": "Oficinas blancas",
+   "tipo": "reja-zocalo",
+   "alto": 2.6,
+   "color": "#1c1d1f",
+   "zocalo": "#a4553d",
+   "altoZocalo": 0.9,
+   "columnas": {
+    "cada": 9,
+    "color": "#a4553d",
+    "ancho": 0.7,
+    "material": "brick"
+   },
+   "puntos": [
+    [
+     -9240.6,
+     15138
+    ],
+    [
+     -9260,
+     15163.9
+    ]
+   ],
+   "dentro": [
+    -9225,
+    15170
+   ]
+  },
+  {
+   "nombre": "Oficinas de paneles",
+   "tipo": "reja-zocalo",
+   "alto": 3,
+   "color": "#a8986f",
+   "zocalo": "#b39c78",
+   "altoZocalo": 0.8,
+   "puntos": [
+    [
+     -9266,
+     15174
+    ],
+    [
+     -9276.4,
+     15187.8
+    ]
+   ],
+   "dentro": [
+    -9280,
+    15245
+   ]
+  },
+  {
+   "nombre": "Oficinas de paneles",
+   "tipo": "reja-zocalo",
+   "alto": 3,
+   "color": "#a8986f",
+   "zocalo": "#b39c78",
+   "altoZocalo": 0.8,
+   "puntos": [
+    [
+     -9283,
+     15196.6
+    ],
+    [
+     -9307,
+     15228.6
+    ]
+   ],
+   "dentro": [
+    -9280,
+    15245
+   ]
+  },
+  {
+   "nombre": "Catedral",
+   "tipo": "reja-zocalo",
+   "alto": 2.4,
+   "color": "#8a7346",
+   "zocalo": "#b0673f",
+   "altoZocalo": 0.5,
+   "puntos": [
+    [
+     -9843.8,
+     15349.4
+    ],
+    [
+     -9830.6,
+     15329.8
+    ]
+   ],
+   "dentro": [
+    -9860,
+    15326
+   ]
+  },
+  {
+   "nombre": "San Mateo Apóstol",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#8a7346",
+   "zocalo": "#b9a68c",
+   "altoZocalo": 0.12,
+   "puntos": [
+    [
+     -9773.5,
+     16975.6
+    ],
+    [
+     -9763.8,
+     16963.6
+    ]
+   ],
+   "dentro": [
+    -9784,
+    16955
+   ]
+  },
+  {
+   "nombre": "Capilla de San Mateo",
+   "tipo": "reja-zocalo",
+   "alto": 2.3,
+   "color": "#3a2f28",
+   "zocalo": "#b5ab98",
+   "altoZocalo": 0.5,
+   "columnas": {
+    "cada": 8,
+    "color": "#8f8b83",
+    "ancho": 0.9,
+    "material": "cement"
+   },
+   "puntos": [
+    [
+     -9736.2,
+     16621.2
+    ],
+    [
+     -9754.6,
+     16647.6
+    ]
+   ],
+   "dentro": [
+    -9764,
+    16622
+   ]
+  }
+ ],
+ "porterias": [
+  {
+   "nombre": "Torres del Parque",
+   "x": -9516.2,
+   "z": 16075.4,
+   "ancho": 6,
+   "tipo": "porton",
+   "color": "#1c1d1f",
+   "abierta": true,
+   "colorPilar": "#b8674a"
+  },
+  {
+   "nombre": "Loreto",
+   "x": -9441.9,
+   "z": 15979.8,
+   "ancho": 6,
+   "tipo": "porton",
+   "color": "#1c1d1f",
+   "abierta": true,
+   "colorPilar": "#c4794f"
+  },
+  {
+   "nombre": "Los Cerezos",
+   "x": -9478.5,
+   "z": 16292.9,
+   "ancho": 6,
+   "tipo": "porton",
+   "color": "#1c1d1f",
+   "abierta": true,
+   "colorPilar": "#b0633f"
+  },
+  {
+   "nombre": "Terraluna",
+   "x": -9220,
+   "z": 16240.1,
+   "ancho": 6,
+   "tipo": "porton",
+   "color": "#1c1d1f",
+   "abierta": true,
+   "colorPilar": "#c0693f"
+  },
+  {
+   "nombre": "Los Ciruelos",
+   "x": -9409.1,
+   "z": 16486.6,
+   "ancho": 6,
+   "tipo": "porton",
+   "color": "#1c1d1f",
+   "abierta": true,
+   "colorPilar": "#b0633f"
+  },
+  {
+   "nombre": "Terragrande 4",
+   "x": -9158.2,
+   "z": 16406.1,
+   "ancho": 6,
+   "tipo": "porton",
+   "color": "#1c1d1f",
+   "abierta": true,
+   "colorPilar": "#c4845f"
+  },
+  {
+   "nombre": "Magnolios",
+   "x": -9107.8,
+   "z": 16717.6,
+   "ancho": 6,
+   "tipo": "porton",
+   "color": "#1c1d1f",
+   "abierta": true,
+   "colorPilar": "#b9683f"
+  },
+  {
+   "nombre": "Balcones de Mercurio",
+   "x": -10875.9,
+   "z": 16399.4,
+   "ancho": 6,
+   "tipo": "porton",
+   "color": "#6a6258",
+   "abierta": true,
+   "colorPilar": "#b9b4a8"
+  },
+  {
+   "nombre": "Portal de Alcaparros",
+   "x": -10964.8,
+   "z": 15790.1,
+   "ancho": 6,
+   "tipo": "porton",
+   "color": "#1c1d1f",
+   "abierta": true,
+   "colorPilar": "#c8bfa8"
+  },
+  {
+   "nombre": "Parques de San Mateo II",
+   "x": -9962,
+   "z": 16592.9,
+   "ancho": 6,
+   "tipo": "porton",
+   "color": "#1c1d1f",
+   "abierta": true,
+   "colorPilar": "#bb6b44"
+  },
+  {
+   "nombre": "Parques de San Mateo I",
+   "x": -10188.6,
+   "z": 16921.5,
+   "ancho": 6,
+   "tipo": "porton",
+   "color": "#2f5fb3",
+   "abierta": true,
+   "colorPilar": "#a7a59d"
+  },
+  {
+   "nombre": "Cumbres de San Mateo I",
+   "x": -9723.9,
+   "z": 16772.5,
+   "ancho": 6,
+   "tipo": "porton",
+   "color": "#1c1d1f",
+   "abierta": true,
+   "colorPilar": "#a7a59d"
+  },
+  {
+   "nombre": "El Rincón de Santa Fe",
+   "x": -10396.3,
+   "z": 16112.6,
+   "ancho": 6,
+   "tipo": "porton",
+   "color": "#5a4038",
+   "abierta": true,
+   "colorPilar": "#8f4a3c"
+  },
+  {
+   "nombre": "Catedral",
+   "x": -9837.2,
+   "z": 15339.6,
+   "ancho": 5,
+   "tipo": "porton",
+   "color": "#8a7346",
+   "abierta": true,
+   "colorPilar": "#b0673f"
+  },
+  {
+   "nombre": "San Mateo Apóstol",
+   "x": -9768.6,
+   "z": 16969.6,
+   "ancho": 4,
+   "tipo": "porton",
+   "color": "#8a7346",
+   "abierta": true,
+   "colorPilar": "#8a7346"
+  },
+  {
+   "nombre": "Capilla de San Mateo",
+   "x": -9745.4,
+   "z": 16634.4,
+   "ancho": 4,
+   "tipo": "porton",
+   "color": "#3a2f28",
+   "abierta": true,
+   "colorPilar": "#8f8b83"
+  },
+  {
+   "nombre": "Oficinas blancas",
+   "x": -9253.4,
+   "z": 15155.4,
+   "ancho": 8,
+   "tipo": "porton",
+   "color": "#1c1d1f",
+   "abierta": true,
+   "colorPilar": "#a4553d"
+  }
+ ]
+}

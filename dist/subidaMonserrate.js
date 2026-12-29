@@ -5,16 +5,21 @@
 //   monserrateEstaciones.js   estaciones, pilona, cables, riel, túnel, cabinas y vagones
 //   monserrateMonte.js        matorral de la ladera junto al sendero, al riel y bajo el cable
 //   monserrateGente.js        caminantes y vendedores
-import {Batch,mobile} from './render.js'
+//   monserrateVida.js         gente de las dos cumbres y del camino, por instancias
+//   monserrateInterior.js     la nave de la basílica, por dentro
+import * as motor from './render.js'
 import {cargarPagina} from './relieve.js'
 import {registrarPaso} from './desniveles.js'
 import {pisosCerro} from './pisosCerro.js'
+import {aMundo} from './santuarioMonserrate.js'
+import {capaPatio,enPatio} from './monserratePatio.js'
+import {capaQuinta} from './monserrateQuinta.js'
 import {vacios,excavaciones} from './monserrateLineasDatos.js'
 import * as senda from './monserrateSendero.js'
 import {capa,preparar as prepararPisos,lineas,lado,tel,fun,T as L1,F as L2,PILONA,macizos,tr} from './monserrateLineas.js'
 import * as obra from './monserrateEstaciones.js'
 import {dibujarMonte,losetas,LOSETA} from './monserrateMonte.js'
-const {abs,atan,atan2,hypot,max,min}=Math
+const {abs,atan,atan2,hypot,max,min}=Math,{Batch,mobile}=motor
 const {caja}=senda
 const propias=[{...caja,solo:true,piso:senda.pisoSendero,choca:senda.chocaSendero,
  camara:(x,z,r,ojos)=>senda.enTunel(x,z,ojos-1.6)&&abs(senda.cercano(x,z,ojos-1.6)[1])+r>1.3,
@@ -27,21 +32,23 @@ export const enFoso=(x,z)=>vacios.some(([l,t0,t1,d0,d1])=>{const [t,d]=(l==='T'?
 // Árboles que no caben: sobre la losa, en las estaciones y en la vía.
 export function estorbaSubida(x,z,mata=false){
  if(x<2760||x>3540||z<6690||z>7745)return false
+ // La terraza de ladrillo de la estación de abajo.
+ if(enPatio(x,z))return true
  if(senda.sobreSendero(x,z,1.1))return true
  for(const [l,t0,t1,d0,d1] of vacios){const [t,d]=(l==='T'?L1:L2).td(x,z);if(t>t0-3&&t<t1+3&&d>d0-2&&d<d1+2)return true}
  for(const [L,t0,t1,d0,d1] of macizos){const [t,d]=L.td(x,z);if(t>t0-1.5&&t<t1+1.5&&d>d0-1.5&&d<d1+1.5)return true}
  const [t,d]=L2.td(x,z);if(!mata&&t>0&&t<420&&abs(d)<3.6)return true
  const [a,b]=L1.td(x,z);return a>0&&a<30&&abs(b)<5.5||abs(a-PILONA.t)<5&&abs(b)<5
 }
-// Piezas fijas: [x, z, radio a la vista, dibujo]. Los tramos del sendero y del riel, sólo cerca.
+// Piezas fijas: [x, z, radio a la vista, dibujo, si da sombra]. Los tramos del sendero y del riel, sólo cerca.
 const CERCA=mobile?110:190
-export function piezas(altura){
+export function piezas(altura,dentro){
  const r=[]
  for(let k=0;k*senda.TRAMO<senda.LARGO;k++){const [x,z]=senda.punto(min(senda.LARGO,(k+.5)*senda.TRAMO));r.push([x,z,CERCA,b=>senda.dibujarTramo(b,k,altura)])}
  for(let k=0;k<obra.TRAMOS_RIEL;k++){const [x,z]=L2.xz((k+.5)*obra.TRAMO_RIEL,0);r.push([x,z,mobile?200:420,b=>obra.dibujarRiel(b,k,altura)])}
  r.push([2966,7709,mobile?260:520,b=>obra.dibujarAbajo(b,altura)],[...L1.xz(624,3),mobile?300:700,b=>obra.dibujarTelArriba(b,altura)],
   [...L2.xz(638,5),mobile?300:700,b=>obra.dibujarFunArriba(b,altura)],[...L1.xz(PILONA.t,0),mobile?700:1500,b=>obra.dibujarPilona(b,altura)],
-  [3170,7500,1100,b=>obra.dibujarCables(b,altura)])
+  [3170,7500,1100,b=>obra.dibujarCables(b,altura)],...Array.from({length:dentro?.PARTES??0},(_,i)=>[...aMundo(13,24),mobile?70:110,b=>{motor.calDeNoche?.();dentro.dibujarInterior(b,i)},false]))
  return r
 }
 // Donde puede nacer una mata: fuera de vías, estaciones, predios y de los pisos y muros de la cumbre.
@@ -64,8 +71,8 @@ export function ubicar(o,c){
  o.position.set(x,c.y,z);o.rotation.set(0,-atan2(L.v,L.u),atan(c.m),'YXZ')
 }
 export function subidaMonserrate(T,scene,altura,{estatica=false,bloqueo=null}={}){
- let listo=null,abierto=false,lista=null,monte=null,coches=null,gente=null,pedida=false,cuadro=0
- function alistar(){return listo??=Promise.all(PAGINAS.map(([x,z])=>cargarPagina(x,z))).then(()=>{prepararPisos(altura);lista=piezas(altura).map(([x,z,r,f])=>({x,z,r,f,g:null}));monte=losetas().map(([i,j])=>({i,j,x:(i+.5)*LOSETA,z:(j+.5)*LOSETA,nivel:0,g:null}));abierto=true}).catch(e=>{listo=null;console.warn('Monserrate pendiente',e)})}
+ let listo=null,abierto=false,lista=null,monte=null,coches=null,gente=null,vida=null,llamada=false,ventas=false,pedida=false,cuadro=0
+ function alistar(){return listo??=Promise.all([import('./monserrateInterior.js'),...PAGINAS.map(([x,z])=>cargarPagina(x,z))]).then(([dentro])=>{prepararPisos(altura);lista=piezas(altura,dentro).map(([x,z,r,f,sombra=r<800])=>({x,z,r,f,sombra,g:null}));monte=losetas().map(([i,j])=>({i,j,x:(i+.5)*LOSETA,z:(j+.5)*LOSETA,nivel:0,g:null}));abierto=true}).catch(e=>{listo=null;console.warn('Monserrate pendiente',e)})}
  const lejos=(x,z)=>hypot(max(2790-x,0,x-3480),max(6700-z,0,z-7720))
  function montar(f,sombra){
   const g=new T.Group(),b=new Batch(g,false);f(b);b.finish()
@@ -75,6 +82,7 @@ export function subidaMonserrate(T,scene,altura,{estatica=false,bloqueo=null}={}
  function quitar(q){scene.remove(q.g);for(const o of q.g.children)o.geometry.dispose();q.g=null}
  // La loseta más cercana que falte o esté en otro nivel; una por turno.
  const libre=sitioLibre(altura,bloqueo)
+ if(!pisosCerro.some(c=>c.patio))pisosCerro.push({...capaPatio(altura),patio:true},capaQuinta(altura))
  function sembrar(q,nivel){
   if(q.g)quitar(q)
   q.nivel=nivel;if(nivel){q.g=montar(b=>dibujarMonte(b,q.i,q.j,nivel,altura,libre),nivel===2);scene.add(q.g)}
@@ -105,7 +113,7 @@ export function subidaMonserrate(T,scene,altura,{estatica=false,bloqueo=null}={}
   let turno=+(++cuadro%4===0)
   for(const q of lista){
    const l=hypot(p.x-q.x,p.z-q.z)
-   if(!q.g&&l<q.r&&turno){turno--;q.g=montar(q.f,q.r<800);scene.add(q.g)}
+   if(!q.g&&l<q.r&&turno){turno--;q.g=montar(q.f,q.sombra);scene.add(q.g)}
    else if(q.g&&l>q.r*1.2+20)quitar(q)
   }
   if(turno)crecer(p.x,p.z)
@@ -119,11 +127,15 @@ export function subidaMonserrate(T,scene,altura,{estatica=false,bloqueo=null}={}
   // La gente del camino se descarga al acercarse, no con el juego.
   if(!estatica&&!pedida&&d<150){pedida=true;import('./monserrateGente.js').then(m=>{gente=m.genteSendero(T,scene)}).catch(e=>{pedida=false;console.warn('Gente de Monserrate pendiente',e)})}
   gente?.(p,dt)
+  if(!estatica&&!llamada&&(d<200||hypot(p.x-4160,p.z-8480)<200)){llamada=true;import('./monserrateVida.js').then(m=>{vida=m.vidaCerros(T,scene)}).catch(e=>{llamada=false;console.warn('Vida de los cerros pendiente',e)})}
+  vida?.(p,dt)
+  // La mercancía del corredor de ventas, cuando ya se camina por él.
+  if(!estatica&&!ventas&&hypot(p.x-3395,p.z-7040)<230){ventas=true;import('./monserrate.js').then(async m=>{await m.prepararCelda();motor.calDeNoche?.();for(const [x,z,f] of m.mercado())lista.push({x,z,r:mobile?34:62,f,sombra:false,g:null})}).catch(e=>{ventas=false;console.warn('Mercado de Monserrate pendiente',e)})}
  }
  async function preparar(x,z){
   if(lejos(x,z)>900)return
   await alistar();if(!abierto)return
-  for(const q of lista)if(!q.g&&hypot(x-q.x,z-q.z)<min(q.r,260)){q.g=montar(q.f,q.r<800);scene.add(q.g)}
+  for(const q of lista)if(!q.g&&hypot(x-q.x,z-q.z)<min(q.r,260)){q.g=montar(q.f,q.sombra);scene.add(q.g)}
   crecer(x,z,true)
  }
  return {actualizar,preparar,get abierto(){return abierto}}

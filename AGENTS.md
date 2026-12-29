@@ -35,6 +35,7 @@ Do not run `--todo` or loop over `prueba_*.mjs`: they repeat what did not change
 | Houses by neighborhood | `casas*.js` |
 | Rendering, light and reflections | `render.js`, `film.js`, `reflejos.js`, `sombras.js`, `atmosfera.js`, `iluminacion.js` |
 | How much is drawn and how far | `nivelGrafico.js`, all in one place |
+| Potholes, garbage bags and small works | `calleViva.js`; its texture comes from `source/calle/lamina.py` |
 | Ground, terrain and bridges | `relieve.js`, `suelos.js`, `calles.js`, `desniveles.js`, `viaductos.js` |
 | Cars, traffic and collisions | `cars.js`, `autosReales.js`, `control.js`, `choques.js`, `movilidad.js`, `transito.js` |
 | Pedestrians and characters | `vida.js`, `modelosPersonas.js`, `personajes.js`, `protagonista.js` |

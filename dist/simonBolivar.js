@@ -413,62 +413,6 @@ function* espejosBarco(b,T,t,n,agua){
  }
 }
 
-const huellasPlaza=[
- [[-3026,3406],[-2977,3427],[-2955,3503],[-2917,3541],[-2887,3589],[-2876,3635],[-2819,3712],[-2794,3734],[-2834,3754],[-2864,3730],[-2892,3665],[-2914,3604],[-2945,3577],[-2970,3518],[-2992,3452],[-3027,3437]],
- puntos(-2919,3556,32,33,32),
-]
-
-function* plaza(b,T,t,n,altura){
- const a=[-3003,3419],c=[-2823,3739],alpha=Math.atan2(c[1]-a[1],c[0]-a[0])
- // El eje duro conserva las dos bandas longitudinales de césped de la foto aérea.
- for(const pts of huellasPlaza){
-  if(t!=='-11_14')break
-  suelo(b,T,pts,'paving',0xbebbb2,.28,6.4)
-  yield
- }
- const bordes=[
-  [[-3001,3421],[-2986,3470],[-2971,3530],[-2940,3593],[-2902,3662],[-2850,3728],[-2820,3752]],
-  [[-2968,3432],[-2930,3461],[-2895,3508],[-2867,3561],[-2842,3627],[-2817,3679],[-2797,3730]],
- ]
- if(t==='-11_14'){
-  for(const borde of bordes)yield* recorrido(b,borde,2.3,.297,'paving',0xc8c3b8,n===2?4:8)
-  if(n){
-   for(const bdr of bordes)for(let i=0;i<bdr.length-1;i++){
-    const p=interp(bdr[i],bdr[i+1],.38),q=interp(bdr[i],bdr[i+1],.77)
-    farola(b,...p,alpha+.9)
-    banca(b,...q,alpha)
-   }
-  }
- }
- if(t==='-12_14'){
-  // Montaje desmontable, de la familia de tarimas que se usa para eventos.
-  const x=-2998,z=3436,piso=altura(x,z)+.25,ang=alpha-Math.PI/2
-  const P=(u,v)=>[x+Math.cos(ang)*u-Math.sin(ang)*v,z+Math.sin(ang)*u+Math.cos(ang)*v]
-  const Y=(p,h)=>piso+h-altura(...p)
-  const bloque=(u,v,w,d,h,H,col)=>{
-   const p=P(u,v)
-   b.box('solid',col,p[0],Y(p,h),p[1],w,H,d,-ang)
-  }
-  bloque(0,0,27,11,.02,1.16,0x555652)
-  bloque(0,-5.4,26.8,.34,1.1,6.9,0x363b3a)
-  bloque(0,0,28.7,12.7,8.05,.47,0x4d524f)
-  for(const u of [-14.1,14.1])for(const v of [-5.8,5.8]){
-   const p=P(u,v)
-   b.box('solid',0x858a87,p[0],Y(p,.15),p[1],.42,8,.42,-ang)
-   if(n)for(let i=1;i<8;i++){
-    const A=P(u-.25,v),B=P(u+.25,v)
-    b.rod('solid',0x949994,vertice(A,Y(A,i)),vertice(B,Y(B,i+.52)),.045,.044,4)
-   }
-  }
-  if(n){
-   for(const u of [-12.7,12.7])for(let i=0;i<5;i++)bloque(u,4.76,.89,.56,2.25+i*.52,.47,0x292d2e)
-   for(let i=-5;i<=5;i++)bloque(i*2.15,5.98,.21,.21,7.7,.30,0x858882)
-   for(let k=0;k<6;k++)bloque(-9.8,6.1+k*.33,2.35,.408,.019,1.15-k*.172,0x676964)
-  }
-  yield
- }
-}
-
 function juego(b,T,n,pts,i,museo){
  let x=0,z=0
  for(const p of pts){x+=p[0]/pts.length;z+=p[1]/pts.length}
@@ -649,7 +593,6 @@ export function* dibujar(batch,t,n,_d,altura,T,mats={}){
  yield* zonaInfantil(b,T,sector,n,altura)
  yield* muelles(b,T,sector,n)
  yield* mobiliarioParque(b,sector,n)
- if(sector==='-12_14'||sector==='-11_14')yield* plaza(b,T,sector,n,altura)
  if(sector==='-11_14')yield* pasoMuseo(b,n,altura)
  if(sector==='-13_15')yield* templete(b,T,n,altura)
  if(sector==='-13_17')yield* concha(b,T,n,altura)

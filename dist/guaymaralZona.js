@@ -8,6 +8,7 @@ import {crear,dibujarConjunto} from './colegiosNorte.js'
 import {campus,cementerios} from './guaymaralZonaDatos.js'
 import {piezas} from './guaymaralZonaPiezas.js'
 import {altura,cargarPagina} from './relieve.js'
+import {invernadero,PRADO,azar,celdaDe} from './guaymaralCampoPiezas.js'
 const {hypot,min,max,abs,ceil,floor,round,sin,cos}=Math
 // Colegios, universidades y cementerios: los arma colegiosNorte.js con los datos de aquí.
 const lotes=Object.assign(crear(campus,2999230001,'guaymaralCampus'),{propias:piezas})
@@ -15,7 +16,7 @@ const jardines=crear(cementerios,2999235001,'guaymaralJardines')
 export const {parqueaderos}=lotes,sitios=campus,edificios=[...lotes.edificios,...jardines.edificios],sustituye=id=>lotes.sustituye(id)||jardines.sustituye(id)
 // Pisos de los cultivos: [material, color, metros por repetición, clave, tierra suelta].
 const pisos=[
- ['old',0x76604f,5.3,'zonaArada',1],['grass',0x567c52,7,'zonaOscuro'],['grass',0xa9a765,7,'zonaSeco'],['grass',0xd0ab6c,7,'zonaOcre'],['old',0xeee2cb,4.7,'zonaRecebo',1]
+ ['old',0x76604f,5.3,'zonaArada',1],['grass',0x78a872,7,'zonaOscuro'],['grass',0xabc48a,7,'zonaSeco'],['grass',0xc6d2a6,7,'zonaOcre'],['old',0xeee2cb,4.7,'zonaRecebo',1]
 ]
 const SUELTA=-32768 // la misma corrida de ciudad.js: le dice a suelos.js que es tierra y no concreto
 // Ejes rurales de la celda en metros: [semiancho, de tierra, [x,z,...]].
@@ -30,8 +31,6 @@ const deTierra=(id,x,z)=>ejes.get(id)?.some(([,t,r])=>t&&distancia(r,x,z)<1.2)
 // --- Humedal Guaymaral: un solo espejo a lo largo de sus brazos -----------------------------------------
 // El agua va plana en la laguna y baja hacia ella por los brazos. Cada orilla se busca en el relieve: la lámina entra bajo el
 // pasto hasta donde el suelo ya la tapa, así que el borde es el del terreno y no el de una cinta.
-const celdaDe=(x,z)=>floor((x+128)/256)+'_'+floor((z+243)/256)
-const azar=(x,z,k=0)=>{const s=sin(x*12.9898+z*78.233+k*37.719)*43758.5453;return s-floor(s)}
 // Filas cada 6 m con su normal.
 const brazos=humedal.map(e=>{
  const q=[];for(let i=1;i<e.length;i++){const [a,b]=[e[i-1],e[i]],m=ceil(hypot(b[0]-a[0],b[1]-a[1])/6);for(let k=i>1?1:0;k<=m;k++)q.push([0,1,2].map(c=>a[c]+(b[c]-a[c])*k/m))}
@@ -105,7 +104,7 @@ export const pradoBase=id=>campo[id]?enZona:null
 
 // Un solo tono de pasto en toda la zona. Va por cuadro y no por celda, para que el cambio con los potreros vecinos caiga debajo de la
 // Autopista, la Calle 201, la Calle 235 o la Carrera 120, y no en línea recta por la mitad de un potrero.
-const PRADO=['grass',0x99d49d,7,'zonaPasto'],enPrado=(x,z)=>enZona(x,z)&&x>-8646+(z+9715)*.2172&&z>(x<-6363?-13160-(x+7226)*.161:-13299-(x+6363)*.615)
+const enPrado=enZona
 const preparados=new WeakMap()
 export function pisoCentro(i,j,T){
  const id=i+'_'+j,o=campo[id]??(suyas.has(id)?{}:null);if(!o)return null
@@ -140,10 +139,13 @@ export function arboladoOnce(id,d){
  const o=campo[id];if(!o)return
  const [X,Z]=esquina(id),rurales=ejes.get(id)
  // Uno de cada ocho se ve también a media distancia y de lejos.
- const a=o.a??[];for(let k=0;k<a.length;k+=4)d[3].push(k/4%8?[a[k]/10+X,a[k+1]/10+Z,a[k+2],a[k+3],undefined,'campo']:[a[k]/10+X,a[k+1]/10+Z,a[k+2],a[k+3]])
+ // En el club Los Arrayanes los pone guaymaralNorte.js, que ya pasó por esta celda.
+ const a=d.guaymaralNorte?[]:o.a??[];for(let k=0;k<a.length;k+=4)d[3].push(k/4%8?[a[k]/10+X,a[k+1]/10+Z,a[k+2],a[k+3],undefined,'campo']:[a[k]/10+X,a[k+1]/10+Z,a[k+2],a[k+3]])
  // Donde va un invernadero no quedan las casas genéricas que el Catastro ponía debajo.
  for(const q of naves)d[1]=d[1].filter(p=>!dentroDe(q.r,p[3].reduce((v,c)=>v+c[0],0)/p[3].length,p[3].reduce((v,c)=>v+c[1],0)/p[3].length))
  if(id===celdaDe(...isla))for(const z of d[2])if(z[0]===2&&dentroDe(ISLA,z[1].reduce((v,p)=>v+p[0],0)/z[1].length,z[1].reduce((v,p)=>v+p[1],0)/z[1].length))z[2]='mapa'
+ // El suelo de los bosques del mapa salía como un parche oscuro de borde recto: bajo los árboles va el mismo pasto.
+ for(const z of d[2])if(z[0]===2&&!z[2])z[2]='mapa'
  // El agua del mapa que ya cubre el espejo de aquí: queda para el mapa, pero no se dibuja dos veces.
  if(mojadas.has(id))for(const z of d[2])if((z[0]===3&&z[1].some.bind(z[1])||(z[0]===9||z[0]===10)&&z[1].every.bind(z[1])||(()=>false))(([x,q])=>brazos.some(e=>e.some(p=>hypot(p.x-x,p.z-q)<p.w+14))))z[2]='humedal'
  // Celdas al tope a media distancia: los árboles que se agregan sólo se ven de cerca.
@@ -172,21 +174,7 @@ function franja(b,r,d,D,y,Y,c,largo){
   for(let k=0;k<m;k++){const s=k/m,e=(k+1)/m,q=[P(s,2,Y),P(e,2,Y),P(e,0,y),P(s,0,y)];b.face('old',q,c,q.flatMap(p=>[p[0]/4.7,p[2]/4.7+SUELTA]))}
  }
 }
-// Invernadero de plástico: naves en fila a lo largo del lado mayor, con cubierta de dos caídas y costados más opacos.
 const naves=Object.entries(campo).flatMap(([id,o])=>{const [X,Z]=esquina(id);return (o.i??[]).map(r=>({id,r:[0,2,4,6].map(k=>[r[k]/10+X,r[k+1]/10+Z])}))})
-function invernadero(b,r,n){
- const L=(p,q)=>hypot(p[0]-q[0],p[1]-q[1]);if(L(r[0],r[1])<L(r[1],r[2]))r=[r[1],r[2],r[3],r[0]]
- if((r[1][0]-r[0][0])*(r[2][1]-r[1][1])-(r[1][1]-r[0][1])*(r[2][0]-r[1][0])<0)r=[r[1],r[0],r[3],r[2]]
- const [A,B,C,D]=r,l=L(A,B),m=max(1,round(l/(n===2?8:n?24:40))),y0=altura((A[0]+C[0])/2,(A[1]+C[1])/2),P=(p,q,t,y)=>{const x=p[0]+(q[0]-p[0])*t,z=p[1]+(q[1]-p[1])*t;return [x,y+y0-altura(x,z),z]},T=[0xd9dee0,0xcdd4d7,0xe3e6e6]
- const cara=(c,...p)=>b.face('solid',p,c)
- for(let i=0;i<m;i++){
-  const s=i/m,e=(i+1)/m,k=(s+e)/2,c=T[(i*5+round(abs(A[0])))%3]
-  cara(c,P(D,C,s,2.9),P(D,C,k,4.7),P(A,B,k,4.7),P(A,B,s,2.9));cara(tenue(c),P(D,C,k,4.7),P(D,C,e,2.9),P(A,B,e,2.9),P(A,B,k,4.7))
-  if(n===2){cara(0xaeb8b6,P(A,B,s,-.4),P(A,B,s,2.9),P(A,B,k,4.7),P(A,B,e,2.9));cara(0xaeb8b6,P(A,B,s,-.4),P(A,B,e,2.9),P(A,B,e,-.4));cara(0xaeb8b6,P(D,C,e,-.4),P(D,C,e,2.9),P(D,C,k,4.7),P(D,C,s,2.9));cara(0xaeb8b6,P(D,C,e,-.4),P(D,C,s,2.9),P(D,C,s,-.4))}
- }
- for(const [p,q] of [[D,A],[B,C]])cara(0xb9c1c0,P(p,q,0,-.4),P(p,q,0,2.9),P(p,q,1,2.9),P(p,q,1,-.4))
-}
-const tenue=c=>(c&0xfefefe)-((c>>3)&0x1f1f1f)
 // Picadero: baranda de madera de dos travesaños alrededor de la arena, sólo de cerca.
 function* picadero(b,r){
  for(let k=0;k<r.length;k++){
@@ -251,7 +239,7 @@ function* lapidas(b,id,d){
   for(let e=ceil(e0/P);e*P<e1&&total<620;e++){
    for(let a=ceil(a0/Q);a*Q<a1&&total<620;a++){
     const s=a*Q,t=e*P,x=s*u-t*v,z=s*v+t*u;if(x<X||x>=X+256||z<Z||z>=Z+256||azar(floor(a/8),floor(e/3),7)<(c.id==='judio'?.7:.6)||azar(a,e)<.12)continue
-    const lejos=min(99,...internas.map(([W,r])=>distancia(r,x,z)-W));if(lejos<3.4||c.id!=='judio'&&lejos>10.5||!dentroDe(c.lindero,x,z)||casas.some(r=>dentroDe(r,x,z))||(d?.[3]??[]).some(q=>abs(q[0]-x)<1.2&&abs(q[1]-z)<1.2))continue
+    const lejos=min(99,...internas.map(([W,r])=>distancia(r,x,z)-W));if(lejos<3.4||c.id!=='judio'&&lejos>10.5||hypot(x+5808,z+10925)<4||hypot(x+5777,z+10943)<4||!dentroDe(c.lindero,x,z)||casas.some(r=>dentroDe(r,x,z))||(d?.[3]??[]).some(q=>abs(q[0]-x)<1.2&&abs(q[1]-z)<1.2))continue
     const p=(g,h)=>[x+u*l*g-v*w*h,.2,z+v*l*g+u*w*h];b.face('solid',[p(-1,1),p(1,1),p(1,-1),p(-1,-1)],[0xd5d3ca,0xc6c4bb,0xe0ded6][floor(azar(e,a)*3)]);total++
    }
    if(e%6===0)yield

@@ -9,6 +9,7 @@ import {telefono} from './telefono.js'
 //   abrir(i,t)                              // hoja i de puertasEstacion(e), t de 0 a 1
 //   for(const paso of crear.pasos(e));      // lo mismo por tandas de una pieza
 import {puertasBus} from './articulado.js'
+import {P as enPortal,sinMuebles} from './portalNortePlano.js'
 import {ANDEN,contiene,cotaGrupo,cotaPiso,estacionesTM,olvidarRasante,sueloDe} from './pisoTM.js'
 const {abs,atan2,ceil,cos,floor,hypot,max,min,PI,round,sin}=Math
 const limitar=(v,a,b)=>v<a?a:v>b?b:v
@@ -891,12 +892,24 @@ function edificio(o,e,p,st){ // vestíbulos y edificios sin boca propia
  }
 }
 
+// Portal del Norte: en el centro la cubierta sólo tapa la franja de abordaje, porque el núcleo de las escaleras la atraviesa.
+function cubiertaPartida(o,e,p,F,a,b,lona,k,paso){
+ const s=v=>{const [x,z]=enPortal(v,0);return (x-e.x-F.ox)*F.tx+(z-e.z-F.oz)*F.tz},[c0,c1]=e.claro.map(s),w=ancho(p,F,a+3)
+ cubierta(o,p,F,a,c0-.8,lona,paso);cubierta(o,p,F,c1+.8,b,lona,paso)
+ const q=ancho(p,F,(c0+s(-3))/2),afuera=abs(q[1]-w[1])<.6?1:-1,A=lona.alero,[d0,d1]=afuera>0?[q[0],q[1]+A]:[q[0]-A,q[1]]
+ const ps=[[c0,d0],[c1,d0],[c1,d1],[c0,d1]].map(([u,d])=>[X(F,u,d),Z(F,u,d)])
+ const perfil=[[-1,.06],[-.28,.31],[0,.4],[1,.7]].map(([f,y])=>[f*afuera,y*k]);if(afuera<0)perfil.reverse()
+ cubierta(o,{...p,ps,tipo:0},F,c0,c1,{...lona,alero:0,perfil,luz:[1],vuelo:0},paso)
+}
+
 function plataforma(o,e,p,st){ // andén abierto de portal
- const F=ejeDe(e,p),[a,b]=largo(p,F),l=b-a,W=p.area/l,alto=min(5.2,3.1+W*.2),zona=zonaTM(e)
+ const F=ejeDe(e,p),[a,b]=largo(p,F),l=b-a,W=p.area/l,alto=e.techo??min(5.2,3.1+W*.2),zona=zonaTM(e)
  const arco=st===estilos.fase3,k=min(1,W/12)
  const perfil=(arco?[[-1,0],[-.72,.62],[-.3,1.05],[.3,1.05],[.72,.62],[1,0]]:[[-1,.7],[-.5,.4],[-.36,.31],[0,.06],[.36,.31],[.5,.4],[1,.7]]).map(([f,y])=>[f,y*k])
  const techo=arco?0xc9cdca:0xaab2b4,alero=min(1.7,W*.16)
- cubierta(o,p,F,a,b,{alto,alero,perfil,luz:arco?[2]:[1,4],techo,canto:.3,vuelo:.8},l>120?12:8)
+ const lona={alto,alero,perfil,luz:arco?[2]:[1,4],techo,canto:.3,vuelo:.8},cada=l>120?12:8
+ if(e.claro)cubiertaPartida(o,e,p,F,a,b,lona,k,cada)
+ else cubierta(o,p,F,a,b,lona,cada)
  losetas(o,p,F,W>15?5:W>9?2.6:1.8)
  const alturaEn=f=>{for(let i=1;i<perfil.length;i++)if(f<=perfil[i][0]){const [u,v]=perfil[i-1],[x,y]=perfil[i];return alto+v+(y-v)*(f-u)/(x-u)}return alto+perfil.at(-1)[1]}
  const filas=W>17?[-.42,.42]:[0],acero=tinta(st.viga),claro=tinta(arco?0xd5d8d5:0x7d888d)
@@ -904,6 +917,7 @@ function plataforma(o,e,p,st){ // andén abierto de portal
  tramos(a,b,12,(u,v)=>{
   const s=(u+v)/2,w=ancho(p,F,s);if(!w)return
   const c=(w[0]+w[1])/2,r=(w[1]-w[0])/2,R=r+alero,i=numero++
+  if(e.claro&&sinMuebles(e,X(F,s,c)+e.x,Z(F,s,c)+e.z))return
   // Cercha transversal bajo la cubierta: cordones y diagonales.
   for(const [q,cercha] of [[s-3*(v-u)/12,W>9],[s+3*(v-u)/12,false]]){
    const n=W>9?6:4
@@ -1119,6 +1133,7 @@ export function fabricaEstacionTM(T,mats={}){
    testeros(o,p)
    if(p.tipo===5)plataforma(o,e,p,st)
    else if(p.tipo===0)vagon(o,e,p,st)
+   else if(p.entrada&&e.sinControl); // Portal de la 80: escaleras y control los dibuja portal80Acceso.js
    else if(p.entrada)acceso(o,e,p,st)
    else if(p.tipo===1||p.tipo===2)pasillo(o,e,p,st)
    else if(p.tipo===3&&p.area<150)pasillo(o,e,p,st)

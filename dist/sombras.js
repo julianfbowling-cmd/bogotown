@@ -111,7 +111,7 @@ const locales=`
   return mix(1.,luz*.25,f);
  }
 `
-const receptores=new Set(['road','paint','pavers','ladrilloVirrey','paving','grass','old','solid','cement','concretoFoto','adoquin93','losa93a'])
+const receptores=new Set(['road','paint','pavers','ladrilloVirrey','paving','grass','old','solid','cement','concretoFoto','adoquin93','losa93a','calleViva'])
 const penumbraArquitectura=new Set(['brick','ladrilloFoto','clay','urbano','travertino','rojo93','adoquinUsaquen'])
 export function sombras(T,renderer,camera,sun,ligero,hardware=false){
  const opciones=new URLSearchParams(globalThis.location?.search)

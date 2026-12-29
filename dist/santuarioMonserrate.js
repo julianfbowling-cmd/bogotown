@@ -25,7 +25,8 @@ export function contorno(){
  return r
 }
 // k(puntos, color, tipo, normal, baño): puntos en metros del juego; baño, luz de los reflectores de noche, por vértice.
-// n: 0 volúmenes con los vanos pintados; 1 con arcos; 2 con derrames, artesonado y molduras.
+// n: 0 volúmenes con los vanos pintados; 1 con arcos; 2 con derrames, artesonado, molduras y los vanos de la nave
+// abiertos: por dentro está monserrateInterior.js.
 export function* basilica(k,n,suelo){
  const P=(u,y,v)=>{const p=aMundo(u,v);return [p[0],y+PISO,p[1]]}
  // El haz sube desde el zócalo y se apaga con la altura; la torre lleva los suyos.
@@ -67,7 +68,7 @@ export function* basilica(k,n,suelo){
     // Recuadro de piedra alrededor del vano y barrotes de la ventana.
     const e=.16,g=.07,T=(s0,s1,t0,t1)=>cara([Q(s0,t0,-g),Q(s1,t0,-g),Q(s1,t1,-g),Q(s0,t1,-g)],f,o.marco,'solid')
     T(p-e,p,h0-e,h1+e);T(q,q+e,h0-e,h1+e);T(p,q,h0-e,h0);T(p,q,h1,h1+e)
-    if(!o.abierto)for(let i=1;i<4;i++){const x=p+(q-p)*i/4;cara([Q(x-.03,h0,D-.03),Q(x+.03,h0,D-.03),Q(x+.03,h1,D-.03),Q(x-.03,h1,D-.03)],f,C.rojo,'solid')}
+    if(!o.abierto||o.reja)for(let i=1;i<4;i++){const x=p+(q-p)*i/4;cara([Q(x-.03,h0,D-.03),Q(x+.03,h0,D-.03),Q(x+.03,h1,D-.03),Q(x-.03,h1,D-.03)],f,C.rojo,'solid')}
    }
   }
   r(s,b,y0,y1)
@@ -107,11 +108,9 @@ export function* basilica(k,n,suelo){
  cara([[.8,alto,.8],[26.2,alto,.8],[26.2,alto,4.9],[.8,alto,4.9]],[0,-1,0],n>1?C.ocre:'#d8c39b','cal',[.75,.75,.75,.75])
  if(n>1)for(let i=0;i<21;i++)for(let j=0;j<3;j++){const u=1.1+i*1.2,v=1.2+j*1.2;cara([[u,alto-.02,v],[u+.86,alto-.02,v],[u+.86,alto-.02,v+.86],[u,alto-.02,v+.86]],[0,-1,0],C.crema,'cal',[.8,.8,.8,.8])}
  // Fachada bajo el pórtico: puerta mayor de madera, dos puertas menores y la ventana.
- muro('u',4.9,4.3,21.3,0,alto,-1,[[6.4,7.2,2.3,3.9],[10.3,11.4,0,2.5],[13.1,15.9,0,3.7,{c:C.madera}],[17.6,18.7,0,2.5]])
+ muro('u',4.9,4.3,21.3,0,alto,-1,[[6.4,7.2,2.3,3.9],[10.3,11.4,0,2.5],[13.1,15.9,0,3.7,{c:C.madera,abierto:n>1}],[17.6,18.7,0,2.5]])
  if(n>1){
   for(const [a,b] of [[4.3,10.3],[11.4,13.1],[15.9,17.6],[18.7,21.3]]){caja(a,b,4.8,4.9,0,1.25,C.piedra,'piedra','da');caja(a,b,4.74,4.9,1.25,1.36,'#a88e65','solid','da')}
-  for(let i=0;i<4;i++)for(let j=0;j<5;j++){const u=13.24+i*.68,y=.2+j*.69;caja(u,u+.52,5.06,5.16,y,y+.53,'#94653b','solid','da')}
-  cara([[14.48,0,5.05],[14.52,0,5.05],[14.52,3.7,5.05],[14.48,3.7,5.05]],[0,0,-1],'#4b3019','solid')
  }
  yield
  // Galería occidental, abierta en arcos hacia la ciudad, y la corta del costado oriental.
@@ -121,13 +120,13 @@ export function* basilica(k,n,suelo){
  muro('u',24.1,.3,4.25,0,5.75,-1)
  const este=[[2,5,0,4.4,{arco:true,abierto:true}],[6.7,9.7,0,4.4,{arco:true,abierto:true}]]
  muro('v',26.4,1.1,12.2,0,5.6,1,este,C.cal,.45);if(n)muro('v',25.95,1.1,12.2,0,5.6,-1,este,C.cal,.01)
- muro('v',21.3,4.9,12.2,0,5.6,1);muro('u',12.2,21.3,26.4,0,5.6,-1,[[23.2,24.6,0,2.5,{c:C.madera}]])
+ muro('v',21.3,4.9,12.2,0,5.6,1);muro('u',12.2,21.3,26.4,0,5.6,-1,[[23.2,24.6,0,2.5,{c:C.madera,abierto:n>1}]])
  // Naves laterales: ventanales con recuadro de piedra y contrafuertes.
- const ventanas=[];for(let v=13.8;v<48;v+=5.6)ventanas.push([v,v+2.7,1.5,3.8,{marco:C.piedra,c:'#3a2a26'}])
+ const ventanas=[];for(let v=13.8;v<48;v+=5.6)ventanas.push([v,v+2.7,1.5,3.8,{marco:C.piedra,c:'#3a2a26',abierto:n>1,reja:true}])
  muro('v',26.4,12.2,51.9,0,5.6,1,ventanas)
  if(n)for(let v=17.9;v<50;v+=5.6)caja(26.4,26.8,v,v+.55,0,5.3,C.cal,'cal','i')
  if(n>1)caja(26.4,26.55,12.2,51.9,0,.7,C.piedra,'piedra','ia')
- muro('v',.3,39.4,51.9,0,5.75,-1,[[41,42.6,1.8,3.8,{c:'#3a2a26'}],[46,47.6,1.8,3.8,{c:'#3a2a26'}]])
+ muro('v',.3,39.4,51.9,0,5.75,-1,[41,46].map(v=>[v,v+1.6,1.8,3.8,{c:'#3a2a26',abierto:n>1,reja:true,marco:n>1?C.piedra:undefined}]))
  // Ala de la torre con su balcón cubierto de madera.
  muro('v',-2.8,24.1,39.4,0,5.4,-1,[[33,38.6,2.7,4.7,{c:C.rojo}]]);muro('u',24.1,-2.8,.3,0,5.6,-1);muro('u',39.4,-2.8,.3,0,5.6,1)
  if(n){caja(-4,-2.8,32.8,38.9,1.6,2.6,C.cal,'cal','r');for(const v of [33,35.8,38.6])caja(-3.95,-3.8,v,v+.15,2.6,4.9,C.rojo,'solid','at')
@@ -139,13 +138,13 @@ export function* basilica(k,n,suelo){
  faldon([[27.2,5.8,-.6],[27.2,5.8,52.2],[21,7.7,52.2],[21,7.7,5.6]],[[27.2,5.8,-.6],[27.2,5.8,52.2],[1,0,0]])
  yield
  // Nave mayor con claristorio.
- const claras=[];for(let v=9;v<49;v+=5.6)claras.push([v,v+1.6,8.6,9.8,{marco:n>1?C.piedra:undefined}])
+ const claras=[];for(let v=9;v<49;v+=5.6)claras.push([v,v+1.6,8.6,9.8,{marco:n>1?C.piedra:undefined,abierto:n>1,reja:true}])
  muro('v',5.4,5.6,51.9,7.4,10.3,-1,claras);muro('v',20.9,5.6,51.9,7.4,10.3,1,claras)
  faldon([[4.8,10.2,6.1],[4.8,10.2,52.3],[13.15,12.5,52.3],[13.15,12.5,6.1]],[[4.8,10.2,6.1],[4.8,10.2,52.3],[-1,0,0]])
  faldon([[21.5,10.2,6.1],[13.15,12.5,6.1],[13.15,12.5,52.3],[21.5,10.2,52.3]],[[21.5,10.2,6.1],[21.5,10.2,52.3],[1,0,0]])
  cara([[5.4,10.3,51.9],[20.9,10.3,51.9],[13.15,12.4,51.9]],[0,0,1],C.cal)
  // Hastial escalonado: banda de seis ventanas, cornisa, óculo y remate rojo.
- const seis=Array.from({length:6},(_,i)=>[9.05+i*1.4,10.25+i*1.4,7.95,9.35])
+ const seis=Array.from({length:6},(_,i)=>[9.05+i*1.4,10.25+i*1.4,7.95,9.35,{abierto:n>1}])
  muro('u',5.6,5.4,20.9,7.3,10.5,-1,seis);muro('u',5.6,7.5,18.8,10.5,11.4,-1)
  cara([[7.5,11.4,5.6],[18.8,11.4,5.6],[13.15,13.6,5.6]],[0,0,-1],C.cal)
  cara([[5.4,10.2,6.15],[20.9,10.2,6.15],[20.9,10.5,6.15],[5.4,10.5,6.15]],[0,0,1],C.cal)

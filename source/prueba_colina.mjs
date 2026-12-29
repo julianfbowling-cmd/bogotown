@@ -54,6 +54,8 @@ for(const c of ['-16_-15','-16_-16','-15_-16','-14_-16','-12_-16'])for(const n o
 }
 // Peso frente a la base (backlog/chico, 24-dic-2026) [lejos, media, cerca].
 const antes={'-16_-17':[4664,12450,33050],'-16_-16':[5356,14167,43199],'-16_-15':[7839,17644,56880],'-15_-17':[6491,16523,49770],'-15_-16':[10358,25161,65233],'-15_-15':[9479,20031,52046],'-14_-17':[7950,18353,49730],'-14_-16':[10069,28480,66513],'-14_-15':[6878,16466,61499],'-13_-17':[4067,10718,30085],'-13_-16':[5561,12754,43050],'-13_-15':[3624,9779,31980],'-12_-17':[6898,17889,49643],'-12_-16':[5207,12988,45565],'-12_-15':[4313,11788,42420]}
+// Los conjuntos, las casas y el comercio de alrededor (colinaConjuntos.js) llegaron después: lo que suman va aparte.
+{const q=JSON.parse(await (await import('node:fs/promises')).readFile(new URL('./colinaConjuntos/pesoSuma.json',import.meta.url),'utf8'));for(const c in q)if(antes[c])antes[c]=antes[c].map((v,n)=>v+q[c][n])}
 for(const c in antes){
  const r=[];for(const n of [0,1,2]){let t=0;(await construirSector(c,n)).traverse(o=>{if(o.isMesh)t+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3*(o.isInstancedMesh?o.count:1)});r.push(Math.round(t));assert.ok(t<=antes[c][n]*(n===2?1.2:1.02),`${c} se pasó del tope a nivel ${n}: ${t}`)}
  console.log(c,r.map((t,n)=>t+' ('+((t/antes[c][n]-1)*100).toFixed(1)+' %)').join('  '))

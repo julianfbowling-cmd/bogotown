@@ -1,0 +1,15 @@
+{
+"predio":"Parque San Andrés, canchas (Transversal 100A)",
+"fuente":"Contornos: colaboradores de OpenStreetMap (ODbL). Mallas vistas en la aérea reciente.",
+"dentro":[-7560,-600],
+"tramos":[
+ {"tipo":"malla-eslabonada","alto":5,"color":"#4d6b5c","colorPoste":"#4d6b5c","altoZocalo":0,"cerrado":true,"amplio":true,"puntos":[[-7570.1,-533.8],[-7622.8,-633.3],[-7554.8,-669],[-7501.2,-569.2]],"nombre":"cancha sintética grande"},
+ {"tipo":"malla-eslabonada","alto":4,"color":"#4d6b5c","colorPoste":"#4d6b5c","altoZocalo":0,"cerrado":true,"amplio":true,"dentro":[-7612,-555],"puntos":[[-7637,-571],[-7613,-525.1],[-7586.4,-539],[-7610.4,-585]],"nombre":"cancha sintética chica"},
+ {"tipo":"malla-eslabonada","alto":3.5,"color":"#3f4a50","colorPoste":"#3f4a50","altoZocalo":0,"cerrado":true,"amplio":true,"dentro":[-7502,-490],"puntos":[[-7503.4,-537.3],[-7466.3,-469.6],[-7501.1,-450.5],[-7538,-518.3]],"nombre":"tenis"}
+],
+"porterias":[
+ {"x":-7535.7,"z":-551.5,"ancho":3,"tipo":"porton","color":"#4d6b5c","hojas":"batientes","relleno":"malla","pilares":false,"alto":2.4},
+ {"x":-7599.7,"z":-532,"ancho":2.6,"tipo":"porton","color":"#4d6b5c","hojas":"batientes","relleno":"malla","pilares":false,"alto":2.4},
+ {"x":-7483.7,"z":-460,"ancho":2.6,"tipo":"porton","color":"#3f4a50","hojas":"batientes","relleno":"malla","pilares":false,"alto":2.4}
+]
+}

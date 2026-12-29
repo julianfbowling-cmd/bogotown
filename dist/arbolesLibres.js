@@ -2,6 +2,7 @@
 // ciudad.js pasa por aquí los árboles de cada cuadra, los del censo y los que agregan los módulos, y las copas
 // lejanas (source/lejania/arboles.mjs) salen de la misma lista.
 import {canchas} from './canchasDatos.js'
+import {vecinos} from './arbolesVecinos.js'
 const {cos,sin,abs,max,min}=Math
 // Avenidas cuyo separador se dibuja encima de la calzada, con sus árboles.
 const CON_SEPARADOR=new Set(['Avenida Calle 34','Avenida Calle 100'])
@@ -30,5 +31,7 @@ export function dentro(r,x,z){
 }
 export function arbolesLibres(id,[vias,,zonas,arboles]){
  const patios=zonas.filter(q=>q[0]===5&&q[2]==='asfalto').map(q=>q[1])
- return arboles.filter(([x,z])=>!enCancha(id,x,z)&&!enCalzada(vias,x,z)&&!patios.some(r=>dentro(r,x,z)))
+ // Los que quedan bajo el techo de un edificio de la cuadra de al lado, que aquí todavía no ha cargado.
+ const techos=vecinos[id]
+ return arboles.filter(([x,z])=>!enCancha(id,x,z)&&!enCalzada(vias,x,z)&&!patios.some(r=>dentro(r,x,z))&&!(techos&&techos.some(([a,b])=>abs(a-x)<.3&&abs(b-z)<.3)))
 }

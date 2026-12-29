@@ -1,19 +1,22 @@
 // Recintos anteriores a la renovación del estadio. Medidas en metros del mapa.
-import {minusculas,pincel,escribir} from './letraMinuscula.js'
+import {tools} from './parquesSalitre.js'
 const estadio={celda:'-3_17',predio:2217469445,x:-870.5,z:4335.7,angulo:-.417}
 const arena={celda:'-4_16',predio:2217100806,x:-1016.3,z:3998.7,angulo:-.417}
-const {abs,atan2,ceil,cos,hypot,max,min,PI,sin}=Math
+const {abs,atan2,ceil,cos,floor,hypot,max,min,PI,sin}=Math
 const vuelta=2*PI
 const concreto='#a7a59d', sombra='#494c4b', metal='#62686b', marfil='#dadcd7'
 const amarillo='#dfae38', rojo='#aa3935', azul='#285579', blanco='#e4e8df'
 const niveles=[12,36,80]
-const nivelCampo=3.16
+// La cancha va al nivel de la calle, pegada al terreno: se entra caminando por seis puertas, la galería de debajo de la grada y seis
+// bocas. GRADA: alto del primer escalón. GALERIA: hasta dónde llega el cuerpo bajo de la tribuna.
+const GRADA=1.35,GALERIA=47,BOCA=3.3,TECHO=3.5
+const largoEn=r=>31+16*(r-43)/23
 
 export function sustituye(id,sector){
  return (sector===estadio.celda&&id===estadio.predio)||(sector===arena.celda&&id===arena.predio)
 }
 
-function taller(b,s,altura){
+function taller(b,s,altura,T,n){
  const c=cos(s.angulo),q=sin(s.angulo),q0=q,base=altura(s.x,s.z)
  const transformar=([x,y,z],asentar)=>{
   const X=s.x+x*c-z*q,Z=s.z+x*q+z*c
@@ -36,7 +39,10 @@ function taller(b,s,altura){
  }
  // Cara con normales propias por vértice, o con su uv.
  const lisa=(m,color,p,normales,uv)=>{const q=normales?.map(([x,y,z])=>[x*c-z*q0,y,x*q0+z*c]);b.face(m,p.map(a=>transformar(a)),color,uv??p.flatMap(([x,y,z])=>[x*.22+z*.17,z*.22+y*.23]),q)}
- return {cara,piso,tubo,caja,lisa,transformar,base,altura}
+ // Suelo que sigue el terreno, con los puntos en metros del sitio.
+ const tl=T&&tools(b,altura,T,n),W=p=>{const [X,,Z]=transformar([p[0],0,p[1]],true);return [X,Z]}
+ const tapiz=(p,h,color,m,pegado=true)=>tl.ground(p.map(W),h,color,m,pegado),raya=(a,q,w,h,color)=>{const m=ceil(hypot(q[0]-a[0],q[1]-a[1])/7.5),P=i=>W([a[0]+(q[0]-a[0])*i/m,a[1]+(q[1]-a[1])*i/m]);for(let i=0;i<m;i++)tl.strip(P(i),P(i+1),w,h,color,'solid',true)}
+ return {cara,piso,tubo,caja,lisa,transformar,tapiz,raya,base,altura}
 }
 
 function capsula(q,r,largo,y){
@@ -57,47 +63,28 @@ function cotaDeSuelo(t,x,z){
 }
 
 function* cancha(t,n){
- const {cara,piso,tubo}=t
- // Franja drenante, línea de banda y césped con cortes a 7.5 m.
- for(let j=-8;j<8;j++){
-  const a=j*7.5,b=a+7.5
-  piso('grass',j%2?'#688749':'#597b43',-37,a,37,b,nivelCampo)
-  if(j%4===0)yield
+ const {tapiz,raya,tubo}=t,N=n===2?48:16
+ if(!n){// De lejos, prado y campo en dos planos.
+  tapiz(Array.from({length:16},(_,i)=>{const [x,,z]=capsula(i/16+.03,43.2,31,0);return [x,z]}),.34,0x63745d,'grass',false);tapiz([[-34.8,-52.5],[-34.8,52.5],[34.8,52.5],[34.8,-52.5]],.4,0x617f47,'grass',false);yield;return
  }
- const y=nivelCampo+.035
- const tinta=(x1,z1,x2,z2)=>piso('solid',blanco,x1,z1,x2,z2,y)
- for(const x of [-34,34])tinta(x-.095,-52.5,x+.095,52.5)
- for(const z of [-52.5,0,52.5])tinta(-34,z-.095,34,z+.095)
- const arco=(x,z,r,inicio,fin,pasos)=>{
-  const P=(a,d)=>[x+cos(a)*d,y,z+sin(a)*d]
-  for(let j=0;j<pasos;j++){
-   const a=inicio+(fin-inicio)*j/pasos,b=inicio+(fin-inicio)*(j+1)/pasos
-   banda(cara,'solid',blanco,P(a,r+.092),P(b,r+.092),P(a,r-.092),P(b,r-.092))
-  }
+ // Prado de borde a borde de la gradería y, encima, el campo en franjas de siete metros y medio.
+ for(let i=0;i<N;i++){
+  const [a,,b]=capsula(i/N,43.2,31,0),[c,,d]=capsula((i+1)/N,43.2,31,0),e=max(-31,min(31,b)),f=max(-31,min(31,d))
+  tapiz(abs(e-f)>.01?[[0,e],[a,b],[c,d],[0,f]]:[[0,e],[a,b],[c,d]],.185,0x63745d,'grass');if(i%4===3)yield
  }
- arco(0,0,9.15,0,vuelta,n?40:20)
- tinta(-.13,-.13,.13,.13)
+ const ancho=n===2?7.5:15;for(let j=-52.5/ancho;j<52.5/ancho;j++){tapiz([[-34.8,j*ancho],[-34.8,(j+1)*ancho],[34.8,(j+1)*ancho],[34.8,j*ancho]],.2,floor(j+9)%2?0x688749:0x597b43,'grass');yield}
+ const g=n===2?.13:.2,Y=.222,linea=(a,b)=>raya(a,b,g,Y,blanco),arco=(x,z,r,a,b,m)=>{for(let j=0;j<m;j++){const P=k=>{const q=a+(b-a)*k/m;return [x+cos(q)*r,z+sin(q)*r]};linea(P(j),P(j+1))}}
+ for(const x of [-34,34])linea([x,-52.5],[x,52.5]);for(const z of [-52.5,0,52.5])linea([-34,z],[34,z]);yield
+ arco(0,0,9.15,0,vuelta,n===2?28:16);linea([-.14,0],[.14,0]);yield
  for(const lado of [-1,1]){
   const fondo=lado*52.5
-  for(const [w,d] of [[20.16,16.5],[9.16,5.5]]){
-   const z=lado*(52.5-d)
-   for(const x of [-w,w])tinta(x-.095,min(fondo,z),x+.095,max(fondo,z))
-   tinta(-w,z-.095,w,z+.095)
-  }
-  const penal=lado*41.5
-  tinta(-.13,penal-.13,.13,penal+.13)
-  arco(0,penal,9.15,lado<0?.64:PI+.64,lado<0?PI-.64:vuelta-.64,n?16:8)
-  for(const x of [-34,34]){
-   const a=x>0?(lado>0?PI:PI/2):(lado>0?PI*1.5:0)
-   arco(x,fondo,1,a,a+PI/2,5)
-  }
-  const D=fondo+lado*1.9
-  const poste=(color,a,b,r,lados=5)=>tubo('solid',color,[a[0],a[1]+nivelCampo,a[2]],[b[0],b[1]+nivelCampo,b[2]],r,false,lados)
+  for(const [w,d] of [[20.16,16.5],[9.16,5.5]]){const z=lado*(52.5-d);for(const x of [-w,w])linea([x,fondo],[x,z]);linea([-w,z],[w,z])}
+  linea([-.14,lado*41.5],[.14,lado*41.5]);arco(0,lado*41.5,9.15,lado<0?.64:PI+.64,lado<0?PI-.64:vuelta-.64,n===2?10:6)
+  if(n===2)for(const x of [-34,34]){const a=x>0?(lado>0?PI:PI/2):(lado>0?PI*1.5:0);arco(x,fondo,1,a,a+PI/2,3)}
+  const D=fondo+lado*1.9,poste=(color,a,b,r,lados=5)=>tubo('solid',color,[a[0],a[1]+.2,a[2]],[b[0],b[1]+.2,b[2]],r,true,lados)
   for(const x of [-3.66,3.66]){
-   poste(blanco,[x,.02,fondo],[x,2.44,fondo],.075)
-   poste(blanco,[x,2.44,fondo],[x,2.16,D],.039)
-   poste(blanco,[x,.02,D],[x,2.16,D],.031)
-   if(n)poste(rojo,[x>0?33.7:-33.7,.02,fondo],[x>0?33.7:-33.7,1.43,fondo],.033)
+   poste(blanco,[x,.02,fondo],[x,2.44,fondo],.075);poste(blanco,[x,2.44,fondo],[x,2.16,D],.039);poste(blanco,[x,.02,D],[x,2.16,D],.031)
+   poste(rojo,[x>0?33.7:-33.7,.02,fondo],[x>0?33.7:-33.7,1.43,fondo],.033)
   }
   poste(blanco,[-3.66,2.44,fondo],[3.66,2.44,fondo],.075)
   if(n===2){
@@ -108,16 +95,16 @@ function* cancha(t,n){
  }
 }
 
-const letras={
- A:['010','101','111','101','101'], B:['110','101','110','101','110'],
- D:['110','101','101','101','110'], G:['111','100','101','101','111'],
- I:['111','010','010','010','111'], M:['10001','11011','10101','10001','10001'],
- N:['1001','1101','1011','1001','1001'], O:['111','101','101','101','111'],
- R:['110','101','110','101','101'], S:['111','100','111','001','111'],
- T:['111','010','010','010','010'], V:['101','101','101','101','010']
+// Color de la silletería según la aérea: oriente en rojo; occidente, rojo abajo y dorado arriba; las curvas, azul abajo y del naranja
+// al crema arriba, con el lado oriental en azul y rojo. q: vuelta (oriente, sur, occidente, norte); u: altura en la grada.
+const naranja='#cf7a2c',claro='#dcc58c'
+function silla(q,u){
+ const lado=Math.floor(q*4),t=q*4-lado
+ if(lado===0)return rojo
+ if(lado===2)return u<.42?rojo:amarillo
+ if(lado===1)return t<.25?rojo:t<.62||u<.42?azul:t<.84?amarillo:naranja
+ return t>.82?rojo:t>.55||u<.34?azul:t<.18?naranja:t<.37?amarillo:claro
 }
-const palabra=(texto)=>Array.from({length:5},(_,i)=>Array.from(texto,l=>letras[l]?.[i]??'00').join('0'))
-const mensajeOriente=palabra('IDRD BOGOTA')
 
 function* graderia(t,n){
  const {cara,tubo}=t
@@ -128,40 +115,42 @@ function* graderia(t,n){
   const P=(r,h,s)=>capsula(a,r,s,h),Q=(r,h,s)=>capsula(b,r,s,h)
   const lateral=i<segmentos/4||i>=segmentos/2&&i<segmentos*.75
   const alto=lateral?23.2:18.8
-  const codigo=mensajeOriente[0].length
-  const oriente=a<.25
+  const boca=n&&i%(segmentos/6)===0,baseGrada=GRADA
+  // Muro del borde del campo y, donde hay boca, sus dos costados y el dintel.
+  if(!boca)banda(cara,'cement','#a5a196',Q(43,-1,31),P(43,-1,31),Q(43,GRADA,31),P(43,GRADA,31))
+  else for(const F of [P,Q]){const p=[F(43,-1,31),F(GALERIA,-1,largoEn(GALERIA)),F(GALERIA,TECHO,largoEn(GALERIA)),F(43,GRADA,31)];cara('cement','#8f8b80',p);cara('cement','#8f8b80',[...p].reverse())}
+  // Pared interior de la galería y su piso.
+  if(n&&!boca)banda(cara,'cement','#9d998e',P(GALERIA,-1,largoEn(GALERIA)),Q(GALERIA,-1,largoEn(GALERIA)),P(GALERIA,TECHO,largoEn(GALERIA)),Q(GALERIA,TECHO,largoEn(GALERIA)))
+  if(n){const k=n===2?3:2,x=(f,F)=>{const r=43+12.8*f,q=F(r,0,31+17*min(1,(r-43)/11));return [q[0],q[2]]};for(let e=0;e<k;e++)t.tapiz([x(e/k,P),x((e+1)/k,P),x((e+1)/k,Q),x(e/k,Q)],.192,0x9f9b91,'paving')}
+  let abierta=boca
   for(let j=0;j<filas;j++){
    const u=j/filas,v=(j+1)/filas
-   const baseGrada=nivelCampo+.54
    const y=baseGrada+(alto-baseGrada)*u**1.24,H=baseGrada+(alto-baseGrada)*v**1.24
    const R=43+23*u,S=43+23*v
    const s=31+16*u,U=31+16*v
+   if(boca&&H<BOCA)continue
+   if(abierta){abierta=false;banda(cara,'cement','#8a867b',Q(R,BOCA-.6,s),P(R,BOCA-.6,s),Q(R,y,s),P(R,y,s));banda(cara,'cement','#77746a',Q(GALERIA,TECHO,largoEn(GALERIA)),P(GALERIA,TECHO,largoEn(GALERIA)),Q(R,BOCA-.6,s),P(R,BOCA-.6,s))}
    const pasillo=u>.38&&u<.46||u>.71&&u<.77
-   const sector=i%max(3,segmentos/12)
-   const pintura=oriente||lateral?amarillo:sector<3?rojo:azul
+   const pintura=silla((a+b)/2,u)
    const grada=pasillo?concreto:pintura
    banda(cara,'cement',concreto,Q(R,y,s),P(R,y,s),Q(R,H,s),P(R,H,s))
    banda(cara,'solid',grada,P(S,H,U),Q(S,H,U),P(R,H,s),Q(R,H,s))
    if(n!==2||pasillo)continue
-   const fila=4-min(4,Math.floor(max(0,u-.46)*13))
    for(let k=0;k<7;k++){
-    if(k===0&&i%3===0)continue
-    const x=a+(b-a)*(k+.12)/7,z=a+(b-a)*(k+.85)/7
-    const letra=Math.floor((1-(x-.017)/.216)*codigo)
-    const tono=oriente&&u>.47&&u<.86&&mensajeOriente[fila]?.[letra]==='1'?rojo:grada
+    const x=a+(b-a)*(k+.12)/7,z=a+(b-a)*(k+.85)/7,tono=grada
+    // Escalera de acceso, con el borde pintado de amarillo como en todo el estadio.
+    if(k===0&&i%3===0){const E=(q,r,h,l)=>capsula(q,r,l,h);cara('solid','#d2a63a',[E(x,R+.02,H+.012,s),E(x,S,H+.012,U),E(z,S,H+.012,U),E(z,R+.02,H+.012,s)].reverse());continue}
     const A=h=>capsula(x,R+.48,s+.22,h),B=h=>capsula(z,R+.48,s+.22,h)
     cara('solid',tono,[A(H+.14),B(H+.14),B(H+.43),A(H+.43)])
    }
   }
-  cara('solid','#63745d',[P(43,nivelCampo-.02,31),[0,nivelCampo-.02,0],Q(43,nivelCampo-.02,31)])
   // Pasillo exterior de hormigón, apoyos radiales y voladizos de la grada.
   banda(cara,'cement',concreto,P(67,alto+.24,47),Q(67,alto+.24,47),P(64,alto+.24,45),Q(64,alto+.24,45))
   // Intradós opaco con la cara visible hacia el peatón bajo la tribuna.
-  banda(cara,'cement','#928e84',Q(66,alto-1.15,47),P(66,alto-1.15,47),Q(47,5.4,33),P(47,5.4,33))
-  banda(cara,'cement','#8c8a80',Q(47,5.4,33),P(47,5.4,33),Q(43,nivelCampo-.22,31),P(43,nivelCampo-.22,31))
+  banda(cara,'cement','#928e84',Q(66,alto-1.15,47),P(66,alto-1.15,47),Q(GALERIA,TECHO,largoEn(GALERIA)),P(GALERIA,TECHO,largoEn(GALERIA)))
   // Tapas en los cuatro encuentros de cabeceras bajas con laterales altos.
   if(i%(segmentos/4)===0){
-   cara('solid','#99968a',[P(47,5.4,33),P(66,17.65,47),P(66,22.05,47),P(51,9.1,36)])
+   cara('solid','#99968a',[P(47,TECHO,33),P(66,17.65,47),P(66,22.05,47),P(51,9.1,36)])
    cara('solid','#a9a59a',[P(66,17.65,47),P(67,19.12,47),P(67,23.52,47),P(66,22.05,47)])
   }
   banda(cara,'cement',concreto,P(66,alto-1.13,47),Q(66,alto-1.13,47),P(67,alto+.32,47),Q(67,alto+.32,47))
@@ -187,7 +176,7 @@ function* techoEstadio(t,n){
   for(let i=0;i<secciones;i++){
    const A=inicio+(fin-inicio)*i/secciones,B=inicio+(fin-inicio)*(i+1)/secciones
    const P=(q,r,y)=>capsula(q,r,48,y)
-   const color=i%3===1?'#b8bdbe':'#c7cccb'
+   const color=i%3===1?'#dadedb':'#e6e8e4'
    banda(cara,'steel',color,P(A,68,alto-1.3),P(B,68,alto-1.3),P(A,68-profundo,alto),P(B,68-profundo,alto))
    banda(cara,'solid','#8e999a',P(A,68-profundo,alto-.50),P(B,68-profundo,alto-.50),P(A,68-profundo,alto),P(B,68-profundo,alto))
    if(n){
@@ -198,6 +187,13 @@ function* techoEstadio(t,n){
    }
    if(i%3===0)yield
   }
+ }
+ // Visera blanca de las curvas, más baja que las marquesinas, sobre ménsulas.
+ for(const [inicio,fin] of [[.266,.484],[.758,1.004]])for(let i=0;i<secciones;i++){
+  const A=inicio+(fin-inicio)*i/secciones,B=inicio+(fin-inicio)*(i+1)/secciones,P=(q,r,y)=>capsula(q,r,48,y)
+  banda(cara,'steel',i%3===1?'#dadedb':'#e6e8e4',P(A,68.6,22.6),P(B,68.6,22.6),P(A,56.5,24),P(B,56.5,24));banda(cara,'solid','#8e999a',P(B,68.6,22.45),P(A,68.6,22.45),P(B,56.5,23.85),P(A,56.5,23.85))
+  banda(cara,'solid','#cfd3d0',P(A,56.5,23.5),P(B,56.5,23.5),P(A,56.5,24.05),P(B,56.5,24.05));if(n){tubo('steel',metal,P(A,66.6,18.9),P(A,66.6,22.5),.12);tubo('steel',metal,P(A,66.6,19.6),P(A,60,23.3),.09)}
+  if(i%3===0)yield
  }
  // Cuatro mástiles de iluminación con celosías y matrices de luminarias.
  for(const x of [-50,50])for(const z of [-78,78]){
@@ -267,10 +263,10 @@ function* accesosEstadio(t,n){
    const q=atan2(z,x)+PI/2
    const h=cotaDeSuelo(t,x,z)
    caja('solid',azul,x,h+3.7,z,3.3,.49,.19,q)
-   if(n)for(const k of [-1,0,1])caja('steel','#7b827e',x+k*.95*cos(q),h+.81,z+k*.95*sin(q),.58,1.28,.48,q)
+   if(n)for(const k of [-1,1])caja('steel','#7b827e',x+k*1.95*cos(q),h+.81,z+k*1.95*sin(q),.58,1.28,.48,q)
   }
-  // Muro de fondo en sombra detrás de los huecos de acceso.
-  banda(cara,'cement','#444745',P(a,49,-1.5),P(b,49,-1.5),P(a,49,5.8),P(b,49,5.8))
+  // Cara de adentro del muro: se ve desde la galería.
+  if(n&&!calle)banda(cara,'cement','#8d897e',P(b,53.8,-1),P(a,53.8,-1),P(b,53.8,4.8),P(a,53.8,4.8))
   // Reja abierta en la plaza, con tramos retirados delante de los pórticos.
   if(n&&!calle){
    const p=h=>P(a,72,h),q=h=>P(b,72,h)
@@ -332,12 +328,13 @@ function* accesosEstadio(t,n){
  }
 }
 
-// Movistar Arena (foto desde la Carrera 30, febrero de 2026): tambor de siete hileras de cojines de ETFE, cincuenta por vuelta.
+// La arena, antes Movistar Arena y desde noviembre de 2026 El Corazón de Bogotá - Arena, un nombre de paso:
+// la fachada va sin letrero y la pantalla, con un corazón. Es un tambor de siete hileras de cojines de ETFE, cincuenta por vuelta.
 const COJINES=50,HILERAS=7,PISO1=3.3,HILADA=3.3
 const panza=[56.3,57,57.45,57.65,57.65,57.45,57,56.4]
-// Emblema de Movistar en una caja de ancho 1, por el eje del trazo.
-const emeMovistar=[[.12,.02],[.075,.22],[.07,.42],[.11,.57],[.2,.62],[.29,.54],[.36,.36],[.43,.17],[.52,.09],[.61,.15],[.68,.34],[.75,.54],[.84,.66],[.92,.61],[.945,.44],[.92,.17]]
-const redonda=minusculas(.14)
+// De noche el tambor es azul, con un bloque de cojines rojos a la izquierda de la pantalla vista desde la 30. Hileras de arriba abajo.
+const ROJOS=['11101111','11111111','11111111','01111110','01111111','00111110','00011100'],BORDE_ROJO=35
+const esRojo=(i,j)=>ROJOS[HILERAS-1-j]?.[BORDE_ROJO-i]==='1'
 function* edificioArena(t,n){
  const {cara,tubo,caja}=t,fino=n===2
  const sectores=[25,COJINES,COJINES][n],hileras=n?HILERAS:2,alto=HILADA*HILERAS/hileras,cima=PISO1+HILADA*HILERAS
@@ -371,7 +368,7 @@ function* edificioArena(t,n){
    const m=fino?.00022:0,g=fino?.055:0,y0=PISO1+j*alto+g,y1=PISO1+(j+1)*alto-g,tono=['#cfd2d2','#c9cdce','#d3d5d4'][(i*3+j*5)%3]
    const P=(s,v)=>{const y=(y0+y1)/2+v*(y1-y0)/2,q=u+s*((b-a)/2-m);return anillo(q,radio(y)+(s||v?0:.34),y)}
    const N=(s,v)=>{const q=(u+s*(b-a)/2)*vuelta,c=cos(q),z=sin(q),x=c-z*s*.42,w=z+c*s*.42,l=hypot(x,v*.62,w);return [x/l,v*.62/l,w/l]}
-   const L=v=>v<0?-.95:v?-.42:-.6
+   const rojo=n?esRojo(i,j):esRojo(i*2,j*3+2),L=v=>(v<0?-.95:v?-.42:-.6)-(rojo?10:0)
    const pieza=(s0,s1,v0,v1)=>t.lisa('calMonserrate',tono,[P(s0,v0),P(s0,v1),P(s1,v1),P(s1,v0)],[N(s0,v0),N(s0,v1),N(s1,v1),N(s1,v0)],[L(v0),0,L(v1),0,L(v1),0,L(v0),0])
    if(fino)for(const s of [-1,0])for(const v of [-1,0])pieza(s,s+1,v,v+1)
    else pieza(-1,1,-1,1)
@@ -387,29 +384,18 @@ function* edificioArena(t,n){
  for(let i=0;i<14;i++)poner('solid','#303841',qp,rp)([[-A+i*2*A/14,y0],[-A+(i+1)*2*A/14,y0],[-A+(i+1)*2*A/14,y1],[-A+i*2*A/14,y1]])
  yield
  if(n){
-  const s=rp+.06,B=9.1,luz=5,imagen=fino?6:3
-  for(let i=0;i<imagen;i++)lamina('calMonserrate',['#123a63','#1a4f80','#174472','#1f5b8e','#16406b','#113456'][i],qp,s,-B+i*2*B/imagen,-B+(i+1)*2*B/imagen,y0+.35,y1-.35,luz)
-  if(fino){
-   // Cartel propio: telón azul, cantante de espaldas a la luz, fecha en barras y el emblema del recinto.
-   const f=(c,p)=>{for(const q of p)poner('calMonserrate',c,qp,s+.05,luz)(q)}
-   f('#2f79b5',[[[-B,y1-1],[-5,y1-.35],[-3.6,y1-.35],[-B,y1-3]],[[-1,y0+.4],[1.4,y0+.4],[3.4,y1-.4],[2.2,y1-.4]],[[5.6,y0+.4],[7,y0+.4],[8.9,y1-2.4],[8.9,y1-.4]]])
-   f('#0c1420',[[[-4.9,y0+.4],[-1.8,y0+.4],[-2.4,y0+4.6],[-4.3,y0+4.6]],[[-4.3,y0+4.6],[-2.4,y0+4.6],[-2.8,y0+5.4],[-3.9,y0+5.4]],[[-4.1,y0+5.2],[-2.6,y0+5.2],[-2.7,y0+7],[-4,y0+7]],[[-2.6,y0+4.2],[-.3,y0+5.8],[-.6,y0+6.2],[-2.8,y0+4.9]]])
-   f('#e8edf0',[[[.6,y1-2.2],[8,y1-2.2],[8,y1-1.2],[.6,y1-1.2]],[[1.4,y1-4.2],[7.4,y1-4.2],[7.4,y1-3.6],[1.4,y1-3.6]]])
-   escribir(poner('calMonserrate','#f1f4f5',qp,s+.07,luz),redonda,'movistar arena',4.7,y1-6.1,.72,.07,8);pincel(poner('calMonserrate','#f1f4f5',qp,s+.07,luz),emeMovistar.map(([x,y])=>[.65+x*1.1,y1-6.1+y*1.1]),.16)
-   yield
+  // Fondo claro y un corazón rojo, por franjas: los dos lóbulos arriba y la punta abajo.
+  const s=rp+.06,B=9.1,luz=5,M=fino?10:4,alto=8.2,pie=(y0+y1)/2-alto/2
+  lamina('calMonserrate','#dfe3e4',qp,s,-B,B,y0+.35,y1-.35,luz*.8,fino?6:3)
+  // Curva del corazón: ancho a la altura v (0 abajo, 1 arriba); arriba de la muesca se parte en dos.
+  const curva=Array.from({length:121},(_,k)=>{const g=k/120*PI;return [16*sin(g)**3,13*cos(g)-5*cos(2*g)-2*cos(3*g)-cos(4*g)]}),e=alto/29
+  const cortes=y=>{const l=[];for(let k=1;k<curva.length;k++){const [x,h]=curva[k-1],[X,H]=curva[k];if((h-y)*(H-y)<=0&&h!==H)l.push(x+(X-x)*(y-h)/(H-h))}return [max(0,...l),l.length>1?min(...l):0]}
+  const rojo=poner('calMonserrate','#c8142c',qp,s+.06,luz)
+  for(let k=0;k<M;k++){
+   const a=-17+29*k/M,b=-17+29*(k+1)/M,[A0,a0]=cortes(min(11.9,a+.01)),[B0,b0]=cortes(min(11.9,b-.01)),Y=v=>pie+(v+17)*e
+   for(const m of [-1,1]){const q=[[m*a0*e,Y(a)],[m*A0*e,Y(a)],[m*B0*e,Y(b)],[m*b0*e,Y(b)]].filter(([x,y],i,l)=>{const [X,H]=l[(i+1)%4];return hypot(X-x,H-y)>.02});if(q.length>2)rojo(q)}
   }
- }
- if(n){
-  // Letrero de lámina: canto oscuro detrás y cara clara encendida de noche, sobre el riel que lo une a la pantalla.
-  const qt=.5072,y=PISO1+3*HILADA-1,m='difusorVirrey'
-  lamina('solid','#5a6366',qt,58.05,-16.4,12.6,y+.86,y+1.08,0,fino?14:6)
-  const capas=fino?[['solid','#51798a',58.25,.1],[m,'#dfe6e8',58.5,0]]:[[m,'#dfe6e8',58.4,0]]
-  for(const [mat,color,r,d] of capas){
-   const p=poner(mat,color,qt,r)
-   escribir(p,redonda,'movistar arena',.4+d,y-d,2.5,.07,n===2?14:8)
-   pincel(p,(n===2?emeMovistar:emeMovistar.filter((_,i)=>i%2===0||i===15)).map(([x,h])=>[-16.7+d+x*4.3,y-.35-d+h*4.3]),.66)
-   yield
-  }
+  yield
  }
  // Lucernario largo sobre la cúpula.
  caja('steel','#d5d9d7',-2,28.9,0,40,1.5,11.4)
@@ -441,9 +427,23 @@ function* equipamientoArena(t,n){
 
 // La piel de la Arena se enciende de noche con el material de los muros de Monserrate.
 export async function prepararCelda(id){if(id===arena.celda)(await import('./render.js')).calDeNoche()}
-export function* dibujar(b,t,n,d,altura){
+// Lo que choca del estadio: la gradería entre bocas, el muro entre puertas, columnas, reja, escaleras, rampas y mástiles.
+const solidosEstadio=(()=>{
+ const c=cos(estadio.angulo),q=sin(estadio.angulo),l=[],W=([x,,z])=>[estadio.x+x*c-z*q,estadio.z+x*q+z*c]
+ const tira=(A,B,grueso)=>{const a=W(A),b=W(B);l.push([(a[0]+b[0])/2,(a[1]+b[1])/2,hypot(b[0]-a[0],b[1]-a[1])+.12,grueso,atan2(b[1]-a[1],b[0]-a[0])])}
+ for(let i=0;i<96;i++)if(i%16)for(const r of [44,46.1])tira(capsula(i/96,r,largoEn(r),0),capsula((i+1)/96,r,largoEn(r),0),2.2)
+ for(let i=0;i<72;i++)if(i%12){tira(capsula(i/72,54,48,0),capsula((i+1)/72,54,48,0),.5);tira(capsula(i/72,72,48,0),capsula((i+1)/72,72,48,0),.2)}
+ for(let i=0;i<96;i+=2){const a=W(capsula(i/96,57.3,44,0));l.push([...a,1,1,0])}
+ for(const e of [-1,1]){for(const z of [-59,4,54]){const x=e*(abs(z)>55?60:63);l.push([...W([x,0,z-4.9]),3.3,5.2,estadio.angulo])}l.push([...W([e*66.4,0,-29]),7.2,4.5,estadio.angulo])}
+ for(const z of [-53.45,53.45])l.push([...W([0,0,z]),7.4,1.9,estadio.angulo])
+ for(const x of [-50,50])for(const z of [-78,78])l.push([...W([x,0,z]),3.9,3.9,estadio.angulo])
+ return l
+})()
+export const huellasCentro=predio=>predio===estadio.predio?[]:undefined
+export function murosInstitucionales(id,rect){for(const p of solidosEstadio)if(Math.floor((p[0]+128)/256)+'_'+Math.floor((p[1]+243)/256)===id)rect(...p,0,false)}
+export function* dibujar(b,t,n,d,altura,T){
  if(t.id===estadio.celda){
-  const h=taller(b,estadio,altura)
+  const h=taller(b,estadio,altura,T,n)
   yield* plaza(h,n,(q,r,y)=>capsula(q,r,48,y),66.5,75,q=>q>.17&&q<.35?3:0)
   yield* cancha(h,n)
   yield* graderia(h,n)
@@ -460,18 +460,10 @@ export function* dibujar(b,t,n,d,altura){
 }
 
 function* explanadaOriente(t,n){
- const {piso,caja,tubo}=t
+ const {caja,tubo}=t
  // La explanada oriental conecta Transversal 28 con los accesos bajos.
  // Su borde oriental se mantiene separado de la calzada existente.
- for(let z=-46;z<50;z+=8){
-  piso('paving',z%16===2?'#bdb6a8':'#d4cdc1',74,z,104,z+8,.21,true)
-  piso('pavers','#a38b76',87.1,z,88.15,z+8,.224,true)
-  if(n===2){
-   for(const x of [79,94,101])piso('solid','#a7a396',x,z,x+.06,z+8,.226,true)
-   piso('paving','#c4b698',75,z+.2,103,z+.55,.228,true)
-  }
-  if((z+46)%16===0)yield
- }
+ // El piso de ladrillo con bandas lo pone campinBarrio.js en toda la plazoleta.
  if(n)for(const z of [-37,-17,12,39]){
   // Bancas de concreto con madera y lámparas en el retiro entre puertas.
   caja('cement',concreto,91,.34,z,2.8,.39,5.2,0,true)

@@ -204,9 +204,11 @@ export function bordillosEnSuperficie(bordes,id,jardines){
  if(!datos)return bordillosDeZonas(bordes,id)
  const [ajustes,huerfanos]=datos
  if(jardines)for(let k=huerfanos.length-1;k>=0;k--)jardines.splice(huerfanos[k],1)
- return bordes.flatMap((borde,i)=>{
+ // Los que salen se guardan aparte: el andén de enfrente todavía mide contra ellos hasta dónde puede llegar (ciudad.js).
+ const retirados=[],quedan=bordes.flatMap((borde,i)=>{
   const cortes=ajustes[i]
   if(!cortes)return [borde]
+  for(const k of cortes)if(borde[k])retirados.push([borde[k-1].slice(),borde[k].slice()])
   const piezas=[]
   let desde=0
   for(const hasta of cortes){
@@ -216,6 +218,8 @@ export function bordillosEnSuperficie(bordes,id,jardines){
   if(borde.length-desde>1)piezas.push(borde.slice(desde))
   return piezas
  })
+ if(retirados.length)quedan.retirados=retirados
+ return quedan
 }
 
 // El código del programa es común a todos los recortes del suelo (recortes.js).
