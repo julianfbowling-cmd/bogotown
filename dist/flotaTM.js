@@ -2,7 +2,7 @@
 // Lejos del jugador solo avanza un número por bus. Cerca (560 m) entran a la
 // simulación completa: arrimo al andén, puertas, turnos por vagón y choques.
 import {recorridosTM} from './recorridosTM.js'
-import {ATRAS,DELANTE,MEDIO,cajas,corredor,desvio,enlazar,posar,sobreEje} from './marchaTM.js'
+import {ATRAS,DELANTE,MEDIO,TERCERO,cajas,corredor,desvio,enlazar,posar,sobrante,sobreEje} from './marchaTM.js'
 import {enMapa} from './cobertura.js'
 import {cierre,esperaPaso} from './calzadaCerrada.js'
 
@@ -12,6 +12,13 @@ const calzada=.188,espera=12.5,entrada=560,salida=680,crucero=8.6,pasoLimite=8
 // `cada` da un bus por carril cada 280 m; con 1,2 queda en unos 340 m.
 const holgura=1.2
 const limitar=(x,a,b)=>min(b,max(a,x))
+// De cada cinco buses, dos son biarticulados. El número va con la letra de un
+// operador que tiene ese tipo de bus, y el consecutivo no se repite.
+const esBi=turno=>turno%5===0||turno%5===3
+export const numeroInterno=(turno,bi)=>{
+ const letra=(bi?'BT':'TN')[(turno/5|0)%2]
+ return letra+(letra==='T'?1000+turno:letra==='B'?100+turno:String(turno).padStart(3,'0'))
+}
 const dif=(a,b)=>atan2(sin(a-b),cos(a-b))
 
 export function flotaTM(capa,crear,altura,offsetPuente){
@@ -34,7 +41,7 @@ export function flotaTM(capa,crear,altura,offsetPuente){
   for(let i=0;i<n;i++){
    const s=(i+.37*(flota.length%5)/5)*ciclo.cada
    while(s>=r.base+r.largo)r=red[r.sigue]
-   const q={r,d:s-r.base,indice:0,turno:flota.length,puesto:i,v:0,tope:13.6+i%4*.55,p:0,apertura:0,x:0,z:0,a:0,b:0,offset:0,
+   const q={r,d:s-r.base,indice:0,turno:flota.length,bi:esBi(flota.length),puesto:i,v:0,tope:13.6+i%4*.55,p:0,apertura:0,x:0,z:0,a:0,b:0,offset:0,
     activo:false,disponible:false,modelo:null,ocupa:null,cola:0,terca:0,espera:0,estadia:espera,tm:true,salud:100}
    ciclo.buses.push(q);flota.push(q)
   }
@@ -82,15 +89,15 @@ export function flotaTM(capa,crear,altura,offsetPuente){
  function guardar(q){
   if(!q.modelo)return
   if(q.salon===2)q.modelo.interior?.(1)
-  const {grupo,rotulo}=q.modelo
+  const {grupo,rotulo}=q.modelo,clave=rotulo+(q.bi?' bi':'')
   grupo.visible=false;grupo.removeFromParent()
-  if(!bodega.has(rotulo))bodega.set(rotulo,[])
-  bodega.get(rotulo).push(q.modelo)
+  if(!bodega.has(clave))bodega.set(clave,[])
+  bodega.get(clave).push(q.modelo)
   q.modelo=null;q.obj=undefined
  }
  function crearModelo(q){
   if(q.modelo)return
-  const rotulo=`${q.r.ruta} ${q.r.destino}`,m=bodega.get(rotulo)?.pop()??crear(6000+q.turno,rotulo)
+  const rotulo=`${q.r.ruta} ${q.r.destino}`,m=bodega.get(rotulo+(q.bi?' bi':''))?.pop()??crear(numeroInterno(q.turno,q.bi),rotulo,q.bi)
   m.rotulo=rotulo;m.grupo.visible=false;m.conductor?.(q.tomado?0:1);q.salon=1
   q.modelo=m;q.obj=m.grupo;q.tomar=tomar;q.devolver=devolver
  }
@@ -107,7 +114,7 @@ export function flotaTM(capa,crear,altura,offsetPuente){
   if(i>=0)vehiculos.splice(i,1)
   retirar(q)
  }
- const libre=q=>!vehiculos.some(t=>t!==q&&abs(t.x-q.x)<24&&abs(t.z-q.z)<24&&hypot(t.x-q.x,t.z-q.z)<21&&cos(t.a-q.a)>.5)
+ const libre=q=>!vehiculos.some(t=>t!==q&&abs(t.x-q.x)<31&&abs(t.z-q.z)<31&&hypot(t.x-q.x,t.z-q.z)<28.5&&cos(t.a-q.a)>.5)
  // `yaRodando`: al aparecer en un sitio nuevo parte de la flota ya está en su parada.
  function activar(q,yaRodando){
   const d0=q.d
@@ -122,12 +129,12 @@ export function flotaTM(capa,crear,altura,offsetPuente){
     q.offset=cotaEn(q.r,d)
     if(detener){
      q.indice++;q.estadia=espera;q.p=2+(q.turno*37%100)/100*(espera-3)
-     q.ocupa=parada.puesto;parada.puesto.bus=q;q.cola=20
+     q.ocupa=parada.puesto;parada.puesto.bus=q;q.cola=20+sobrante(q)
     }
     vehiculos.push(q)
     return true
    }
-   q.d-=26
+   q.d-=32
   }
   q.d=d0
   return false
@@ -169,8 +176,8 @@ export function flotaTM(capa,crear,altura,offsetPuente){
   porX.sort(compararX)
   let desde=0,hasta=0
   for(const q of porX){
-   while(q.x-porX[desde].x>44)desde++
-   while(hasta<porX.length&&porX[hasta].x-q.x<=44)hasta++
+   while(q.x-porX[desde].x>52)desde++
+   while(hasta<porX.length&&porX[hasta].x-q.x<=52)hasta++
    q.desdeX=desde;q.hastaX=hasta
   }
  }
@@ -180,9 +187,9 @@ export function flotaTM(capa,crear,altura,offsetPuente){
   const u=sin(q.a),v=-cos(q.a)
   for(let k=q.desdeX;k<q.hastaX;k++){
    const t=porX[k],dx=t.x-q.x,dz=t.z-q.z
-   if(t===q||t.v<1.5||abs(dz)>44||!mismoNivel(q,t)||cos(t.a-q.a)<.69)continue
+   if(t===q||t.v<1.5||abs(dz)>52||!mismoNivel(q,t)||cos(t.a-q.a)<.69)continue
    const largo=dx*u+dz*v,ancho=abs(dz*u-dx*v)
-   if(largo>-34&&largo<14&&ancho>1.2&&ancho<4.6)return true
+   if(largo>-42&&largo<22&&ancho>1.2&&ancho<4.6)return true
   }
   return false
  }
@@ -200,8 +207,8 @@ export function flotaTM(capa,crear,altura,offsetPuente){
   let espacio=falta,tope=min(q.tope,lim[i]),cruce=Infinity
   if(parada&&falta<75){
    const {puesto}=parada,otro=puesto.bus
-   if(otro&&otro!==q&&otro.activo&&!otro.tomado)espacio=min(espacio,max(0,falta-22))
-   else if(falta<50&&!q.ocupa){puesto.bus=q;q.ocupa=puesto;q.cola=falta+20}
+   if(otro&&otro!==q&&otro.activo&&!otro.tomado)espacio=min(espacio,max(0,falta-22-sobrante(otro)))
+   else if(falta<50&&!q.ocupa){puesto.bus=q;q.ocupa=puesto;q.cola=falta+20+sobrante(q)}
   }
   const u=sin(q.a),v=-cos(q.a)
   const dx=p.x-q.x,dz=p.z-q.z,d=dx*u+dz*v
@@ -220,14 +227,14 @@ export function flotaTM(capa,crear,altura,offsetPuente){
   }
   for(let k=q.desdeX;k<q.hastaX;k++){
    const t=porX[k],dx=t.x-q.x,dz=t.z-q.z
-   if(t===q||abs(dz)>44||!mismoNivel(q,t))continue
+   if(t===q||abs(dz)>52||!mismoNivel(q,t))continue
    const adelante=dx*u+dz*v,ancho=dz*u-dx*v,c=cos(t.a-q.a)
    if(adelante<=0)continue
    // Con el paso ganado solo cuenta quien va delante por el mismo carril.
    if(q.paso>0&&(c<.96||abs(ancho)>1.5))continue
    // Con 2,71 m entre ejes un bus adelanta al que está arrimado en el andén.
    // Al que ya arrancó y vuelve al carril no se le pasa: se le sigue.
-   if(c>.69){if(abs(ancho)<2.66+(t.p<=0&&t.v>.4&&adelante>9?t.corrido||0:0))espacio=min(espacio,max(0,adelante-21.2))}
+   if(c>.69){if(abs(ancho)<2.66+(t.p<=0&&t.v>.4&&adelante>9?t.corrido||0:0))espacio=min(espacio,max(0,adelante-21.2-sobrante(t)))}
    // Cruce entre troncales: cede el de turno mayor, sin trabarse.
    else if(c>-.6&&adelante<34&&abs(ancho)<1.6+10.5*sqrt(1-c*c)&&q.terca<(q.turno>t.turno?9:2.5))cruce=min(cruce,max(0,adelante-15))
   }
@@ -261,7 +268,7 @@ export function flotaTM(capa,crear,altura,offsetPuente){
    q.d=parada.d;q.p=q.estadia;q.v=0;q.espera=0;q.indice++
    // Quien sale de un andén y para en el siguiente a pocos metros conserva uno.
    if(q.ocupa!==parada.puesto){soltarPuesto(q);q.ocupa=parada.puesto}
-   parada.puesto.bus=q;q.cola=20
+   parada.puesto.bus=q;q.cola=20+sobrante(q)
   }
   if(q.d>q.r.largo){
    const continuo=q.r.continuo
@@ -310,7 +317,16 @@ export function flotaTM(capa,crear,altura,offsetPuente){
    if(salon!==q.salon||texto!==q.aviso)interior(salon,texto)
    q.salon=salon;q.aviso=texto
   }
-  animar(dt,q.v,limitar(dif(q.a,q.b),-.67,.67),q.apertura,d2<95**2)
+  // El último cuerpo toma su propia pendiente: a 13 m del primer eje la vía ya es otra.
+  let cabeceo=0
+  const giro2=limitar(dif(q.b,q.c??q.b),-.67,.67)
+  if(q.bi&&d2<150**2){
+   const c=q.c??q.b,px=x-TERCERO*sin(q.b),pz=z+TERCERO*cos(q.b),ux=px-ATRAS*sin(c),uz=pz+ATRAS*cos(c)
+   const cota=(q.tomado?offsetPuente(ux,uz,c,q.offset):cotaRuta(q.r,q.d-TERCERO-ATRAS,ux,uz,c,q.offset))||apoyado
+   const pivote=altura(x,z)+q.offset-TERCERO*sin(inclinacion)
+   cabeceo=limitar(atan2(pivote-altura(ux,uz)-cota,ATRAS)-inclinacion,-.12,.12)
+  }
+  animar(dt,q.v,limitar(dif(q.a,q.b),-.67,.67),q.apertura,d2<95**2,giro2,cabeceo)
  }
  function actualizar(p,dt,autos=[],propio=null){
   // Al bajar se puede volver a abordar. Devolver el bus a su servicio cuando
@@ -353,7 +369,7 @@ export function flotaTM(capa,crear,altura,offsetPuente){
  function bloqueo(x,z,r,desnivel=0,excepto=null){
   for(const q of disponibles){
    const dx=x-q.x,dz=z-q.z
-   if(q===excepto||!q.disponible||abs(dx)>11+r||abs(dz)>11+r||abs(q.offset-desnivel)>2.45)continue
+   if(q===excepto||!q.disponible||abs(dx)>16+r||abs(dz)>16+r||abs(q.offset-desnivel)>2.45)continue
    for(const [X,Z,a,l] of cajas(q)){
     const dx=x-X,dz=z-Z,u=sin(a),v=cos(a)
     if(abs(dx*u-dz*v)<l+r&&abs(dx*v+dz*u)<MEDIO+.03+r)return true
