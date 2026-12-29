@@ -5,7 +5,7 @@ import {celdasCerramientos} from './cerramientosIndice.js'
 import {celdasParqueo} from './lotesParqueoIndice.js'
 import {celdasCasas} from './casasIndice.js'
 import {celdasHuellas,huellasFoto,traerHuellas} from './huellasFoto.js'
-import {registrarLote} from './cupos.js'
+import {registrarLote,vedar} from './cupos.js'
 export let plazasUnicentro,interior127
 // Franjas de la Avenida La Esperanza donde la losa junto al bordillo va en pasto.
 export let andenVerde
@@ -227,6 +227,12 @@ const conjuntos=[
  [enCeldas('-13_-23 -12_-23 -12_-24 -11_-23 -11_-24'),()=>import('./clubCarmel.js'),'dibujar'],
  // Canal Córdoba y Carrera 54, de la 153 a la 163B.
  [enCeldas('-13_-23 -13_-24 -13_-25 -14_-24 -14_-25 -14_-26 -14_-27 -15_-27'),()=>import('./canalCordoba.js'),'dibujar'],
+ // Calle 166 de la Carrera 54 a la 55A: colegio con parque, casas, calle; y la Calle 165 con sus conjuntos.
+ [enCeldas('-15_-26 -15_-27'),()=>import('./colegio166.js'),'dibujar'],
+ [enCeldas('-14_-26 -14_-27 -15_-26 -15_-27'),()=>import('./casas166Oriente.js'),'dibujar'],
+ [enCeldas('-15_-26 -16_-26'),()=>import('./casas166Occidente.js'),'dibujar'],
+ [enCeldas('-14_-27 -15_-26 -15_-27 -16_-26 -16_-27'),()=>import('./via166.js'),'dibujar'],
+ [enCeldas('-14_-26 -15_-25 -15_-26 -16_-25 -16_-26'),()=>import('./calle165.js'),'dibujar'],
  // Shaio, Marly, Reina Sofía, Méderi, San José, San José Infantil y Méderi Barrios Unidos.
  [enCeldas('-12_-4 3_19 -6_-11 -1_27 2_35 2_36 1_36 -8_10 -8_11 -7_10'),()=>import('./clinicasPrivadas.js'),'dibujar'],
  // Hospitales del norte y occidente: LaCardio, Militar, Suba y Engativá.
@@ -462,6 +468,7 @@ export function prepararSede(id){
   if(mod.interior127)interior127=mod.interior127
   if(mod.andenVerde)andenVerde=mod.andenVerde
   for(const lote of mod.parqueaderos??[])registrarLote(lote)
+  for(const zona of mod.sinParquear??[])vedar(zona)
   if(mod.plazasUnicentro)plazasUnicentro=mod.plazasUnicentro
   if(mod.plazasPredio&&!plazasPredios.includes(mod.plazasPredio[0]))plazasPredios.push(...mod.plazasPredio)
   if(mod.apoyoMonumento)apoyoMonumento=mod.apoyoMonumento
